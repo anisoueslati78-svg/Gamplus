@@ -31,7 +31,10 @@
 </main>
 <footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong></p></footer>
 <script>
-const WA='https://wa.me/21698466656';
+window.WA=window.WA||'https://wa.me/21698466656';
+</script>
+<script>
+
 let BRAND='';
 async function j(url){return (await fetch(url)).json()}
 async function loadBrands(){
@@ -46,7 +49,7 @@ async function loadRefs(p=1){
   const rows=d.items.map(c=>{
     const st=c.s?'<span class="badge-ok">✓ Disponible</span>':'<span class="badge-ask">Sur commande</span>';
     const wa=WA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.o||c.r)+' ('+c.b+')');
-    return `<div class="refrow"><div><strong>${c.t}</strong><br><small style="color:#64748b">Réf : ${c.o||c.r}</small></div>${st}<a class="btn btn-wa" style="margin:0" target="_blank" href="${wa}">Commander</a></div>`;
+    return `<div class="refrow"><div><strong><a style="color:var(--navy)" href="piece.html?ref=${encodeURIComponent(c.r)}">${c.t}</a></strong><br><small style="color:#64748b">Réf : ${c.o||c.r}</small></div>${st}<a class="btn btn-wa" style="margin:0" target="_blank" href="${wa}">Commander</a></div>`;
   }).join('');
   document.getElementById('refs').innerHTML=rows||'<p style="color:#64748b">Aucune référence pour ce filtre.</p>';
   const pages=Math.ceil(d.total/50);

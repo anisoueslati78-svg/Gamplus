@@ -77,7 +77,7 @@ footer a{color:var(--orange);text-decoration:none}
 <a class="wa-float" href="https://wa.me/21698466656">💬</a>
 <script src="app.js?v=6"></script>
 <script>
-const WA='https://wa.me/21698466656';
+
 let CAT='';
 async function j(u){return (await fetch(u)).json()}
 function show(fam){
@@ -99,7 +99,7 @@ async function loadRefs(p=1){
   document.getElementById('sel').textContent=CAT+' — '+d.total+' référence(s)';
   document.getElementById('refs').innerHTML=d.items.map(c=>{
     const wa=WA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.o||c.r)+' ('+c.b+')');
-    return `<div class="rescard"><div style="flex:1"><div class="t">${c.t}</div><div class="meta">Réf : ${c.o||c.r} · ${c.b} · ${c.s?'🟢 Disponible':'Sur commande'}</div></div><div>${c.p?`<span class="price">${c.p} TND</span>`:'<small style="color:#6B7280">Prix sur demande</small>'}</div><a class="wa" target="_blank" href="${wa}">Commander</a></div>`;
+    return `<div class="rescard"><div style="flex:1"><div class="t"><a style="color:var(--navy);font-weight:700" href="piece.html?ref=${encodeURIComponent(c.r)}">${c.t}</a></div><div class="meta">Réf : ${c.o||c.r} · ${c.b} · ${c.s?'🟢 Disponible':'Sur commande'}</div></div><div>${c.p?`<span class="price">${c.p} TND</span>`:'<small style="color:#6B7280">Prix sur demande</small>'}</div><a class="wa" target="_blank" href="${wa}">Commander</a></div>`;
   }).join('');
   const pages=Math.ceil(d.total/50);
   document.getElementById('pager').innerHTML=pages>1?Array.from({length:Math.min(pages,15)},(_,i)=>`<button class="fambtn" style="display:inline-block;width:auto;padding:8px 14px;background:#1E293B;color:#fff;border:none;border-radius:8px;margin:3px;cursor:pointer" onclick="loadRefs(${i+1})">${i+1}</button>`).join(' '):'';
@@ -108,6 +108,8 @@ async function loadRefs(p=1){
 }
 function pick(c){CAT=c;loadRefs(1)}
 loadTree();
+  const ucat=new URLSearchParams(location.search).get('cat');
+  if(ucat){const t=setInterval(()=>{if(typeof pick==='function'&&document.getElementById('sel')){clearInterval(t);pick(ucat);}},300);setTimeout(()=>clearInterval(t),8000);}
 </script>
 </body>
 </html>

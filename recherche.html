@@ -253,5 +253,9 @@ setMode('ref');
     const gq=document.getElementById('global-q');if(gq)__attachSuggest(gq,x=>filterCatalogue());
   });
 })();
+  document.addEventListener('DOMContentLoaded',()=>{
+    const uq=new URLSearchParams(location.search).get('q');
+    if(uq){const el=document.getElementById('q');if(el){el.value=uq;setTimeout(run,300);}}
+  });
 </script></body>
 </html>
