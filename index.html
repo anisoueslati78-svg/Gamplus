@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAM+ — Pièces auto pour votre véhicule | La bonne référence du premier coup</title>
+<meta name="description" content="GAM+ — Pièces de rechange origine & adaptable : trouvez la pièce compatible avec votre véhicule (modèle, OEM, matricule, VIN). Grand Tunis 24h · Régions 48h. WhatsApp 98 466 656.">
+<script>globalThis.__LIGHTVELA_RELEASE_ID__="__LIGHTVELA_RELEASE_ID__";</script>
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--white:#fff;--gray:#F3F4F6;--gray-dark:#374151}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--gray-dark);background:var(--gray)}
+/* ===== compact header ===== */
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.logo-wrap{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.logo-wrap img{height:34px;border-radius:6px}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:.5px}
+.brand span{color:var(--orange)}
+.topbar .spacer{flex:1}
+.icon-btn{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:7px 11px;border-radius:8px;cursor:pointer;font-size:1rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.icon-btn.primary{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:800}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:.75rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+/* burger menu */
+#menu-panel{display:none;background:var(--navy-dark);border-top:1px solid #1f2b4d;padding:10px 14px 16px}
+#menu-panel.open{display:block}
+#menu-panel a{display:block;color:#E5E7EB;text-decoration:none;padding:10px 8px;border-radius:8px;font-size:.95rem}
+#menu-panel a:hover{background:var(--navy);color:#fff}
+@media(min-width:900px){
+  #menu-panel{display:none}
+  .burger{display:none}
+  .desktop-nav{display:flex!important;gap:2px}
+}
+.desktop-nav{display:none;flex-wrap:wrap}
+.desktop-nav a{color:#E5E7EB;text-decoration:none;padding:7px 10px;border-radius:6px;font-size:.88rem}
+.desktop-nav a:hover{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+/* ===== hero + vehicle gateway (Oscaro-style) ===== */
+.hero{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);color:#fff;border-radius:14px;padding:26px 18px;text-align:center;margin-bottom:14px}
+.hero h1{font-size:1.45rem;margin-bottom:8px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p.sub{opacity:.9;max-width:620px;margin:0 auto 16px;font-size:.92rem}
+.veh-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto}
+.veh-cta a{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:16px 10px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem}
+.veh-cta a .big{font-size:1.8rem}
+.veh-cta a small{font-weight:400;opacity:.8;font-size:.75rem}
+.veh-cta a.hl{background:var(--orange);border-color:var(--orange);color:var(--navy-dark)}
+.veh-cta a.hl small{opacity:.85}
+@media(max-width:560px){.veh-cta{grid-template-columns:1fr}}
+/* trust strip */
+.trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.trust span{background:#fff;border:1px solid #E5E7EB;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--navy)}
+/* search box */
+.search-box{background:#fff;border-radius:12px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:22px}
+.search-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.search-tabs button{padding:8px 13px;border:1px solid #D1D5DB;background:#fff;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+.search-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:200px;padding:12px;border:1px solid #D1D5DB;border-radius:8px;font-size:.95rem}
+.search-row button[type=submit]{background:var(--orange);border:none;color:var(--navy-dark);font-weight:800;padding:12px 22px;border-radius:8px;cursor:pointer}
+.hint{font-size:.78rem;color:#6B7280;margin-top:8px}
+/* section titles */
+.section-title{font-size:1.2rem;color:var(--navy-dark);margin:26px 0 14px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+/* families (SEO) */
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.fam-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);text-decoration:none;color:var(--navy-dark)}
+.fam-card .ic{font-size:1.5rem}
+.fam-card h3{font-size:.95rem;color:var(--navy);margin:6px 0 4px}
+.fam-card p{font-size:.75rem;color:#6B7280;line-height:1.5}
+.fam-card .more{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:700;color:var(--orange)}
+/* brand pills */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills a{background:#fff;border:1px solid #D1D5DB;border-radius:999px;padding:8px 15px;font-weight:700;font-size:.82rem;color:#1F2937;text-decoration:none}
+.pills a:hover,.pills a:active{background:var(--navy);border-color:var(--navy);color:#fff}
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
+.card .fam{font-size:.72rem;color:var(--navy);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.card h3{font-size:.98rem;color:var(--navy-dark)}
+.card .ref{font-size:.8rem;color:#6B7280;font-family:monospace}
+.card .veh{font-size:.8rem;color:#6B7280}
+.card .price{font-size:1.05rem;font-weight:800;color:var(--navy)}
+.card .price small{font-weight:400;font-size:.72rem;color:#6B7280}
+.badge{display:inline-block;background:#D1FAE5;color:#065F46;font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700;align-self:flex-start}
+.card .actions{display:flex;gap:6px;margin-top:auto}
+.btn{padding:9px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700;font-size:.82rem;text-decoration:none;text-align:center;display:inline-block}
+.btn-wa{background:#25D366;color:#fff}
+.btn-add{background:var(--navy);color:#fff}
+/* whatsapp photo CTA */
+.wa-card{display:flex;align-items:center;gap:14px;background:#25D366;color:#fff;border-radius:14px;padding:18px;margin:24px 0;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+.wa-card .ic{font-size:2.2rem}
+.wa-card h3{font-size:1.05rem;margin-bottom:4px}
+.wa-card p{font-size:.85rem;opacity:.95}
+/* location light bar */
+.loc-bar{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.loc-bar strong{color:var(--navy)}
+.loc-bar small{color:#6B7280;display:block}
+/* footer */
+footer{background:var(--navy-dark);color:#9CA3AF;padding:26px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px}
+footer h4{color:#fff;font-size:.9rem;margin-bottom:8px}
+footer a{color:#F59E0B;text-decoration:none}
+footer .cols{display:flex;gap:40px;flex-wrap:wrap}
+footer ul{list-style:none}
+footer li{margin:4px 0;font-size:.85rem}
+footer li a{color:#9CA3AF}
+footer li a:hover{color:#F59E0B}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:99}
+/* cart drawer */
+#cart-drawer{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:200;display:none}
+#cart-drawer.open{display:block}
+.cart-panel{position:absolute;top:0;right:0;width:min(400px,100%);height:100%;background:#fff;display:flex;flex-direction:column}
+.cart-panel h3{background:var(--navy);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.cart-panel h3 button{background:transparent;border:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.cart-items{flex:1;overflow-y:auto;padding:14px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding:10px 0;font-size:.88rem;gap:8px}
+.cart-item button{background:#FEE2E2;color:#B91C1C;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700}
+.cart-total{padding:14px;border-top:2px solid #E5E7EB;font-weight:800;font-size:1.05rem}
+.cart-checkout{padding:14px;display:flex;flex-direction:column;gap:8px}
+.cart-checkout input{padding:11px;border:1px solid #D1D5DB;border-radius:8px;font-size:.9rem}
+.cart-checkout button{background:#25D366;color:#fff;border:none;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:.95rem}
+.cart-note{font-size:.75rem;color:#6B7280;text-align:center}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.hero h1{font-size:1.2rem}}
+/* banner carousel (Oscaro-style) */
+.carousel{position:relative;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);aspect-ratio:1080/450;background:#0F172A}
+.carousel .track{display:flex;height:100%;transition:transform .5s ease}
+.carousel .slide{min-width:100%;height:100%}
+.carousel .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carousel .c-dot{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.carousel .c-dot button{width:11px;height:11px;border-radius:50%;border:none;background:rgba(255,255,255,.45);cursor:pointer}
+.carousel .c-dot button.on{background:var(--orange)}
+.carousel .c-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,23,42,.55);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;z-index:5}
+.carousel .c-prev{left:10px}.carousel .c-next{right:10px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="logo-wrap" href="index.html"><img src="assets/logo_dark.jpg" alt="GAM+"><span class="brand" dir="ltr">GAM<span>+</span></span></a>
+    <nav class="desktop-nav">
+      <a href="catalogue.html">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a>
+      <a href="familles.html">Familles</a>
+      <a href="asiatiques.html">Asiatiques</a>
+      <a href="partenariat.html">Espace PRO</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+    <button class="icon-btn primary" onclick="openCart()">🛒 <span id="cart-count">0</span></button>
+    <button class="icon-btn burger" onclick="document.getElementById('menu-panel').classList.toggle('open')">☰</button>
+  </div>
+  <div id="menu-panel">
+    <a href="index.html">🏠 Accueil / الرئيسية</a>
+    <a href="vehicule2.html">🚗 Mon véhicule — سيارتي</a>
+    <a href="catalogue.html">📦 Catalogue — الكتالوغ</a>
+    <a href="familles.html">🧩 Familles de pièces — عائلات القطع</a>
+    <a href="asiatiques.html">🌏 Véhicules asiatiques — الآسيوية</a>
+    <a href="browse.html">🏭 Marques — الماركات</a>
+    <a href="recherche.html">🔍 Recherche avancée</a>
+    <a href="partenariat.html">🤝 Espace PRO — فضاء المهنيين</a>
+    <a href="apropos.html">ℹ️ Qui sommes-nous — من نحن</a>
+    <a href="contact.html">✉️ Contact — اتصل بنا</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>Identifiez votre véhicule — <em>la bonne référence du premier coup</em></h1>
+    <p class="sub">Pièces auto origine &amp; adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.</p>
+    <div class="veh-cta">
+      <a class="hl" href="vehicule2.html"><span class="big">🚗</span>Mon véhicule<small>سيارتي — باللائحة أو باللوحة</small></a>
+      <a href="familles.html"><span class="big">🧩</span>Par famille de pièce<small>حسب عائلة القطعة</small></a>
+    </div>
+  </div>
+
+
+  <div class="carousel" id="promo-carousel">
+    <div class="track" id="car-track">
+      <a class="slide" href="vehicule2.html"><img src="assets/banners/gamplus_b1.png" alt="La bonne référence du premier coup"></a>
+      <a class="slide" href="catalogue.html"><img src="assets/banners/gamplus_b2.png" alt="Livraison Grand Tunis 24h · Régions 48h"></a>
+      <a class="slide" href="https://wa.me/21698466656?text=Bonjour%20GAM%2B%2C%20voici%20la%20photo%20de%20la%20pi%C3%A8ce%20que%20je%20cherche" target="_blank"><img src="assets/banners/gamplus_b3.png" alt="Photo vers référence via WhatsApp"></a>
+      <a class="slide" href="/marque/MAHINDRA"><img src="assets/banners/gamplus_b4.png" alt="Mahindra premier catalogue en Tunisie"></a>
+      <a class="slide" href="apropos.html"><img src="assets/banners/gamplus_b5.png" alt="Prix transparents"></a>
+      <a class="slide" href="catalogue.html?q=filtre"><img src="assets/banners/gamplus_b6.png" alt="Opération vidange et freinage"></a>
+    </div>
+    <button class="c-arrow c-prev" onclick="carGo(-1)">‹</button>
+    <button class="c-arrow c-next" onclick="carGo(1)">›</button>
+    <div class="c-dot" id="car-dots"></div>
+  </div>
+  <script>
+  (function(){
+    var track=document.getElementById('car-track');
+    var dots=document.getElementById('car-dots');
+    var n=track.children.length, i=0, timer;
+    for(var k=0;k<n;k++){var b=document.createElement('button');b.onclick=function(){i=[].indexOf.call(dots.children,this);carShow();};dots.appendChild(b);}
+    function carShow(){track.style.transform='translateX(-'+(i*100)+'%)';[].forEach.call(dots.children,function(d,j){d.className=j===i?'on':'';});}
+    window.carGo=function(d){i=(i+d+n)%n;carShow();reset();};
+    function reset(){clearInterval(timer);timer=setInterval(function(){i=(i+1)%n;carShow();},5000);}
+    carShow();reset();
+  })();
+  </script>
+  <div class="trust">
+    <span>✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue</span>
+    <span>🚚 Grand Tunis 24h · Régions 48h</span>
+    <span>💬 Réponse WhatsApp rapide</span>
+  </div>
+
+  <div class="search-box">
+    <div class="search-tabs" id="search-tabs">
+      <button data-tab="model" class="active" data-i18n="tab_model">Modèle</button>
+      <button data-tab="oem" data-i18n="tab_oem">Réf. OEM</button>
+      <button data-tab="matricule" data-i18n="tab_matricule">Matricule / Carte grise</button>
+      <button data-tab="vin" data-i18n="tab_vin">VIN</button>
+    </div>
+    <form class="search-row" onsubmit="return doSearch(event)">
+      <input id="search-input" type="text" data-i18n-ph="search_ph" placeholder="Ex : 1610489680 ou plaquettes…">
+      <button type="submit" data-i18n="search_btn">Rechercher</button>
+    </form>
+    <div class="hint" id="search-hint" data-i18n="search_hint_model">Ex : Clio 4, 208, D-Max…</div>
+  </div>
+
+  <h2 class="section-title">Toutes les familles de pièces</h2>
+  <div class="fam-grid">
+    <a class="fam-card" href="catalogue.html?q=plaquettes"><span class="ic">🛑</span><h3>Freinage</h3><p>Plaquettes · Disques · Étriers · Tambours</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=filtre"><span class="ic">🧽</span><h3>Filtration</h3><p>Huile · Air · Carburant · Habitation</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=distribution"><span class="ic">⚙️</span><h3>Distribution</h3><p>Kits · Courroies · Poulies · Tendeurs</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=amortisseur"><span class="ic">🔧</span><h3>Suspension</h3><p>Amortisseurs ·Triangles · Rotules</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=batterie"><span class="ic">🔋</span><h3>Électricité</h3><p>Batteries · Alternateurs · Démarreurs</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=echappement"><span class="ic">💨</span><h3>Échappement</h3><p>Silencieux · Catalyseurs · FAP</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=embrayage"><span class="ic">🔩</span><h3>Embrayage</h3><p>Kits · Mécanismes · Butées</p><span class="more">Voir plus ›</span></a>
+    <a class="fam-card" href="catalogue.html?q=phare"><span class="ic">💡</span><h3>Optiques</h3><p>Phares · Ampoules · Clignotants</p><span class="more">Voir plus ›</span></a>
+  </div>
+
+  <h2 class="section-title">Marques les plus demandées</h2>
+  <div class="pills">
+    <a href="/marque/RENAULT">RENAULT</a><a href="/marque/DACIA">DACIA</a><a href="/marque/PEUGEOT">PEUGEOT</a><a href="/marque/CITRO%C3%8BN">CITROËN</a><a href="/marque/VOLKSWAGEN">VOLKSWAGEN</a><a href="/marque/FIAT">FIAT</a><a href="/marque/HYUNDAI">HYUNDAI</a><a href="/marque/KIA">KIA</a><a href="/marque/TOYOTA">TOYOTA</a><a href="/marque/ISUZU">ISUZU</a><a href="/marque/SUZUKI">SUZUKI</a><a href="/marque/NISSAN">NISSAN</a><a href="/marque/CHERY">CHERY</a><a href="/marque/MAHINDRA">MAHINDRA</a>
+  </div>
+
+  <h2 class="section-title" data-i18n="featured">Pièces sélectionnées</h2>
+  <div class="grid" id="products"></div>
+  <div style="text-align:center;margin-top:18px"><a class="btn btn-add" href="catalogue.html" data-i18n="see_all">Voir tout le catalogue</a></div>
+
+  <a class="wa-card" href="https://wa.me/21698466656?text=Bonjour%20GAM%2B%2C%20voici%20la%20photo%20de%20la%20pi%C3%A8ce%20que%20je%20cherche" target="_blank">
+    <span class="ic">📷</span>
+    <span>
+      <h3>Vous n'avez pas trouvé la référence ?</h3>
+      <p>Prenez la pièce en photo et envoyez-la sur WhatsApp — on vous répond avec la référence exacte et le prix. ما لقيتش المرجع؟ صوّر القطعة وابعتها على واتساب</p>
+    </span>
+  </a>
+
+  <div class="loc-bar">
+    <div>
+      <strong>📍 Ben Arous — GAM+</strong>
+      <small>Siège en cours d'ouverture · Lun–Sam : 08:00–18:00</small>
+    </div>
+    <a class="btn btn-wa" style="margin:0" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=Ben+Arous,+Tunisie">🧭 Itinéraire</a>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <div class="cols">
+      <div>
+        <h4>GAM+ — Général Auto Moderne Plus</h4>
+        <ul>
+          <li>Ben Arous, Tunisie — siège en cours d'ouverture</li>
+          <li>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explorer</h4>
+        <ul>
+          <li><a href="vehicule2.html">Mon véhicule</a></li>
+          <li><a href="familles.html">Familles de pièces</a></li>
+          <li><a href="asiatiques.html">Véhicules asiatiques</a></li>
+          <li><a href="browse.html">Marques</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>GAM+</h4>
+        <ul>
+          <li><a href="apropos.html">Qui sommes-nous</a></li>
+          <li><a href="partenariat.html">Espace PRO / Partenariat</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/21698466656" aria-label="WhatsApp">💬</a>
+
+<div id="cart-drawer">
+  <div class="cart-panel">
+    <h3><span data-i18n="cart">Panier</span><button onclick="closeCart()">✕</button></h3>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total" id="cart-total"></div>
+    <div class="cart-checkout">
+      <input id="cust-name" placeholder="Nom / الاسم / Name">
+      <input id="cust-veh" placeholder="Véhicule (ex : Clio 4 2016) / المركبة / Vehicle">
+      <button onclick="checkoutWhatsApp()" data-i18n="order_wa">Commander via WhatsApp</button>
+      <div class="cart-note" data-i18n="cod_note">Paiement à la livraison (COD) — confirmation par téléphone avant expédition.</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=6"></script>
+<script>renderCartBadge();initI18n();</script>
+
+<style>
+.suggest-wrap{position:relative;flex:1;min-width:220px}
+.suggest-box{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #E5E7EB;border-radius:0 0 12px 12px;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:150;max-height:320px;overflow-y:auto}
+.suggest-box div{padding:10px 14px;cursor:pointer;border-bottom:1px solid #F3F4F6;font-size:.9rem}
+.suggest-box div:hover{background:#EFF6FF;color:var(--navy,#1E3A8A)}
+.suggest-box .sub{color:#6B7280;font-size:.76rem;margin-top:2px}
+</style>
+<script>
+(function(){
+  window.__attachSuggest=function(input,onChange){
+    if(!input||input.dataset.sg) return; input.dataset.sg='1';
+    const wrap=document.createElement('div');wrap.className='suggest-wrap';
+    input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+    const box=document.createElement('div');box.className='suggest-box';box.style.display='none';
+    wrap.appendChild(box);
+    let t=null;
+    input.addEventListener('input',()=>{
+      clearTimeout(t);
+      t=setTimeout(async()=>{
+        const q=input.value.trim();
+        if(q.length<2){box.style.display='none';return;}
+        try{
+          const d=await (await fetch('/api/suggest?q='+encodeURIComponent(q))).json();
+          const s=d.suggestions||[];
+          if(!s.length){box.style.display='none';return;}
+          box.innerHTML=s.map((x,i)=>`<div data-i="${i}"><strong>${x.label}</strong><div class="sub">${x.sub||''}</div></div>`).join('');
+          box.style.display='block';
+          box.querySelectorAll('div').forEach(el=>el.onclick=()=>{
+            box.style.display='none';input.value=s[+el.dataset.i].q;
+            if(onChange)onChange(s[+el.dataset.i].q);else input.dispatchEvent(new Event('change'));
+          });
+        }catch(e){}
+      },250);
+    });
+    input.addEventListener('blur',()=>setTimeout(()=>box.style.display='none',300));
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    const f=document.getElementById('filter');if(f)__attachSuggest(f,x=>filterCatalogue());
+    const q=document.getElementById('q');if(q)__attachSuggest(q,x=>run());
+    const sq=document.getElementById('search-q');if(sq)__attachSuggest(sq);
+    const gq=document.getElementById('global-q');if(gq)__attachSuggest(gq,x=>filterCatalogue());
+  });
+})();
+</script></body>
+</html>

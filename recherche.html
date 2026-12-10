@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recherche multi-sites — GAM+</title>
+<meta name="description" content="Recherchez une référence ou un véhicule sur tous les sites de pièces en un clic — le hub GAM+.">
+<script>globalThis.__LIGHTVELA_RELEASE_ID__="__LIGHTVELA_RELEASE_ID__";</script>
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.4rem;margin-bottom:6px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.sub{color:#6B7280;font-size:.9rem;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{padding:9px 16px;border:1px solid #D1D5DB;background:#fff;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.search-row input{flex:1;min-width:220px;padding:14px;border:2px solid var(--navy);border-radius:10px;font-size:1rem}
+.search-row button{background:var(--orange);border:none;color:var(--navy-dark);font-weight:800;padding:14px 24px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.hint{font-size:.8rem;color:#6B7280;margin-bottom:20px}
+.results{display:none}
+.results h2{color:var(--navy);font-size:1.05rem;margin:18px 0 10px}
+.site-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.site-card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px;border-right:4px solid var(--navy)}
+.site-card h3{font-size:.95rem;color:var(--navy-dark)}
+.site-card p{font-size:.78rem;color:#6B7280;flex:1}
+.site-card a{background:var(--navy);color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.85rem}
+.site-card a.wa{background:#25D366}
+.site-card a:hover{opacity:.88}
+.openall{background:var(--orange);color:var(--navy-dark);border:none;font-weight:800;padding:12px 20px;border-radius:10px;cursor:pointer;font-size:.9rem;margin-top:14px}
+.note{background:#fff;border-radius:12px;padding:14px;margin-top:20px;font-size:.8rem;color:#4B5563;border-right:4px solid var(--orange);line-height:1.6}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#F59E0B;text-decoration:none}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="recherche.html" class="active">Recherche</a>
+      <a href="apropos.html">Qui sommes-nous</a>
+      <a href="partenariat.html">Espace PRO</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1>🔍 Recherche multi-sites</h1>
+  <p class="sub">Le hub GAM+ : une seule recherche, tous les sites de pièces — comparez sans ouvrir 4 onglets.</p>
+
+  <div class="tabs">
+    <button id="tab-ref" class="active" onclick="setMode('ref')">Référence / OEM</button>
+    <button id="tab-veh" onclick="setMode('veh')">Véhicule (modèle)</button>
+    <button id="tab-plate" onclick="setMode('plate')">N° d'immatriculation</button>
+  </div>
+
+  <div class="search-row">
+    <input id="q" type="text" placeholder="Ex : 1610489680 · Clio 4 · 9967 TU 12" onkeydown="if(event.key==='Enter')run()">
+    <button type="button" id="micbtn" onclick="voiceSearch()" title="Recherche vocale" style="background:#0F172A;color:#F59E0B;border:none;padding:14px 18px;border-radius:10px;cursor:pointer;font-size:1.1rem">🎙️</button>
+    <button onclick="run()">Rechercher</button>
+  </div>
+  <script>
+  function voiceSearch(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){alert('Votre navigateur ne supporte pas la recherche vocale — utilisez Chrome.');return;}
+    const btn=document.getElementById('micbtn'),inp=document.getElementById('q');
+    const langs=['ar-TN','fr-FR'];let li=0;
+    const rec=new SR();rec.lang=langs[li];rec.interimResults=false;rec.maxAlternatives=3;
+    btn.textContent='👂';btn.disabled=true;
+    rec.onresult=e=>{
+      const alts=[...e.results[0]];
+      const best=alts.find(a=>/\d{4,}/.test(a.transcript.replace(/[\s\-\.]/g,'')))||alts[0];
+      inp.value=best.transcript;
+      // Arabic numerals words -> if result looks like a sentence, still try run()
+      run();
+    };
+    rec.onerror=e=>{btn.textContent='🎙️';btn.disabled=false;if(e.error==='not-allowed')alert('Autorisez le microphone.');};
+    rec.onend=()=>{btn.textContent='🎙️';btn.disabled=false;};
+    rec.start();
+  }
+  </script>
+  <div class="hint" id="hint">✅ Compatibilité confirmée avant facturation · Collez la référence constructive ou équipementier (OEM, Bosch, Valeo, TRW…)</div>
+
+  <div class="results" id="results">
+    <h2 id="res-title"></h2>
+    <div class="site-grid" id="site-grid"></div>
+    <button class="openall" onclick="openAll()">⚡ Ouvrir tous les sites</button>
+  </div>
+
+  <div class="note">
+    💡 <strong>Astuce PRO :</strong> la référence OEM la plus précise donne le meilleur résultat. Pour une plaque d'immatriculation, Vidange.tn identifie le véhicule — ensuite cherchez la référence trouvée sur les autres sites. GAM+ ajoute chaque jour de nouvelles références vérifiées à son catalogue.
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <div><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong><br>Ben Arous, Tunisie — siège en cours d'ouverture<br>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></div>
+    <div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a></div>
+  </div>
+</footer>
+<script src="app.js?v=6"></script>
+<script>
+let MODE='ref', LAST='';
+function setMode(m){
+  MODE=m;
+  ['ref','veh','plate'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('active',x===m));
+  const hints={ref:'Collez la référence constructive ou équipementier (OEM, Bosch, Valeo, TRW…)',
+    veh:'Ex : Clio 4 · 208 · D-Max · Symbol… (marque + modèle, ajoutez l\'année si possible)',
+    plate:'Ex : 9967 TU 12 — le format tunisien (numéro série · lettre · année)'};
+  document.getElementById('hint').textContent=hints[m];
+}
+function buildLinks(q){
+  const e=encodeURIComponent(q);
+  const g='https://www.google.com/search?q='+e+'+pi%C3%A8ce+d%C3%A9tach%C3%A9e+tunisie';
+  if(MODE==='plate'){
+    return [
+      {n:'Vidange.tn',d:'Identification du véhicule par plaque — recherche tunisienne',u:'https://vidange.tn/'},
+      {n:'Google',d:'Recherche plaque + véhicule',u:'https://www.google.com/search?q='+e},
+      {n:'9at3a.tn',d:'Marketplace tunisienne de pièces — publiez votre demande',u:'https://9at3a.tn/'},
+      {n:'WhatsApp GAM+',d:'Envoyez-nous la plaque + la carte grise : on identifie la pièce pour vous',u:'https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, immatriculation : '+q+' — je cherche la pièce exacte. البحث برقم اللوحة: '+q),wa:true}
+    ];
+  }
+  if(MODE==='veh'){
+    return [
+      {n:'Oscaro',d:'Pièces par véhicule — prix affichés, stock, France/Belgique',u:'https://www.oscaro.com/recherche?text='+e},
+      {n:'Autodoc',d:'Grand catalogue européen — adaptables pas chers',u:'https://www.autodoc.fr/search?keyword='+e},
+      {n:'Mister-Auto',d:'Comparateur de pièces par véhicule',u:'https://www.mister-auto.com/recherche?q='+e},
+      {n:'Google',d:'Recherche large véhicule + pièce',u:g},
+      {n:'WhatsApp GAM+',d:'Envoyez le modèle : on vous répond avec la référence exacte et le meilleur prix',u:'https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, véhicule : '+q+' — référence et prix svp. الموديل: '+q),wa:true}
+    ];
+  }
+  return [
+    {n:'Oscaro',d:'Référence directe — prix affichés et stock',u:'https://www.oscaro.com/recherche?text='+e},
+    {n:'Autodoc',d:'Référence croisée — marques adaptables (Ridex, STARK…)',u:'https://www.autodoc.fr/search?keyword='+e},
+    {n:'Google',d:'Référence + toutes les boutiques',u:'https://www.google.com/search?q=%22'+e+'%22+pi%C3%A8ce'},
+    {n:'WhatsApp GAM+',d:'On vérifie la référence sur 2 sources et on vous rappelle avec le meilleur prix tunisien',u:'https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, référence : '+q+' — disponibilité et prix svp. المرجع: '+q),wa:true}
+  ];
+}
+let LINKS=[];
+async function run(){
+  const q=document.getElementById('q').value.trim();
+  if(!q)return;
+  LAST=q; LINKS=buildLinks(q);
+  document.getElementById('res-title').textContent='Résultats pour : « '+q+' »';
+  document.getElementById('site-grid').innerHTML=LINKS.map(l=>
+    '<div class="site-card"><h3>'+(l.wa?'💬 ':'🌐 ')+l.n+'</h3><p>'+l.d+'</p><a target="_blank" href="'+l.u+'">Ouvrir la recherche</a></div>').join('');
+  document.getElementById('results').style.display='block';
+  // live search (phase 2)
+  liveSearch(q);
+}
+async function liveSearch(q){
+  const grid=document.getElementById('site-grid');
+  const ph=document.createElement('div');ph.className='site-card';ph.id='live-ph';ph.innerHTML='<h3>⚡ Recherche GAM+ en direct…</h3><p>Vidange.tn et autres sources tunisiennes — marques, prix, photos.</p>';
+  grid.prepend(ph);
+  try{
+    const r=await fetch('/api/search?mode='+MODE+'&q='+encodeURIComponent(q));
+    const d=await r.json();
+    const ph2=document.getElementById('live-ph'); if(ph2)ph2.remove();
+    if(!d.results || !d.results.length){
+      const z=document.createElement('div');z.style.gridColumn='1/-1';
+      z.innerHTML='<div class="site-card" style="border-right-color:var(--orange)"><h3>⚡ Recherche GAM+ en direct</h3><p>Cette référence n\'est pas encore indexée chez nos sources tunisiennes ouvertes — envoyez-la sur WhatsApp : on la vérifie sur 2 sources et on vous répond avec le meilleur prix. هذا المرجع غير مفهرس حاليًا — أرسله لنا على واتساب ونتحقق منه ونحضّره لك.</p><a class="wa" target="_blank" href="https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, référence introuvable sur le site : '+q+' — disponibilité et prix svp. المرجع: '+q)+'">💬 Demander cette référence</a></div>';
+      grid.prepend(z);
+      return;
+    }
+    // our verified catalogue matches first
+    const mine=(typeof PRODUCTS!=='undefined')?PRODUCTS.filter(p=>productMatches(p,q)):[];
+    const wrap=document.createElement('div');wrap.style.gridColumn='1/-1';
+    if(mine.length){
+      wrap.innerHTML+='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">✅ Catalogue vérifié GAM+ ('+mine.length+') — 2 sources</h2><div class="grid">'+mine.map(cardHTML).join('')+'</div>';
+    }
+    wrap.innerHTML='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">⚡ Résultats en direct ('+d.results.length+') — marque · prix · photo</h2>'+
+      '<div class="grid">'+d.results.map(p=>cardLive(p)).join('')+'</div>';
+    grid.prepend(wrap);
+  }catch(e){const p2=document.getElementById('live-ph');if(p2)p2.querySelector('p').textContent='Recherche directe indisponible pour le moment — utilisez les sites ci-dessous.';}
+}
+function cardLive(p){
+  const img=p.image?'<img src="'+p.image+'" alt="'+p.title+'" style="width:100%;height:130px;object-fit:contain;border-radius:8px;background:#fff">':'';
+  const stock=p.stock?'<span class="badge" style="background:#D1FAE5;color:#065F46;font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700">✓ En stock</span>':'<span style="font-size:.72rem;color:#B91C1C;font-weight:700">⚠ Hors stock</span>';
+  const brand=p.brand?'<span style="font-size:.72rem;color:#6B7280">Marque : <strong>'+p.brand+'</strong></span>':'';
+  const ref=p.ref?'<span style="font-size:.72rem;color:#6B7280">Réf. : <strong>'+p.ref+'</strong></span>':'';
+  return '<div class="site-card" style="border-right-color:var(--orange)">'+img+
+    '<h3 style="font-size:.88rem">'+p.title+'</h3>'+stock+brand+ref+
+    '<div style="font-weight:800;color:var(--navy);font-size:1rem">'+p.price+'</div>'+
+    '<a target="_blank" href="'+p.url+'">Voir sur '+p.source+'</a></div>';
+}
+function openAll(){LINKS.filter(l=>!l.wa).forEach(l=>window.open(l.u,'_blank'))}
+setMode('ref');
+</script>
+
+<style>
+.suggest-wrap{position:relative;flex:1;min-width:220px}
+.suggest-box{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #E5E7EB;border-radius:0 0 12px 12px;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:150;max-height:320px;overflow-y:auto}
+.suggest-box div{padding:10px 14px;cursor:pointer;border-bottom:1px solid #F3F4F6;font-size:.9rem}
+.suggest-box div:hover{background:#EFF6FF;color:var(--navy,#1E3A8A)}
+.suggest-box .sub{color:#6B7280;font-size:.76rem;margin-top:2px}
+</style>
+<script>
+(function(){
+  window.__attachSuggest=function(input,onChange){
+    if(!input||input.dataset.sg) return; input.dataset.sg='1';
+    const wrap=document.createElement('div');wrap.className='suggest-wrap';
+    input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+    const box=document.createElement('div');box.className='suggest-box';box.style.display='none';
+    wrap.appendChild(box);
+    let t=null;
+    input.addEventListener('input',()=>{
+      clearTimeout(t);
+      t=setTimeout(async()=>{
+        const q=input.value.trim();
+        if(q.length<2){box.style.display='none';return;}
+        try{
+          const d=await (await fetch('/api/suggest?q='+encodeURIComponent(q))).json();
+          const s=d.suggestions||[];
+          if(!s.length){box.style.display='none';return;}
+          box.innerHTML=s.map((x,i)=>`<div data-i="${i}"><strong>${x.label}</strong><div class="sub">${x.sub||''}</div></div>`).join('');
+          box.style.display='block';
+          box.querySelectorAll('div').forEach(el=>el.onclick=()=>{
+            box.style.display='none';input.value=s[+el.dataset.i].q;
+            if(onChange)onChange(s[+el.dataset.i].q);else input.dispatchEvent(new Event('change'));
+          });
+        }catch(e){}
+      },250);
+    });
+    input.addEventListener('blur',()=>setTimeout(()=>box.style.display='none',300));
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    const f=document.getElementById('filter');if(f)__attachSuggest(f,x=>filterCatalogue());
+    const q=document.getElementById('q');if(q)__attachSuggest(q,x=>run());
+    const sq=document.getElementById('search-q');if(sq)__attachSuggest(sq);
+    const gq=document.getElementById('global-q');if(gq)__attachSuggest(gq,x=>filterCatalogue());
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identifiez votre véhicule — GAM+</title>
+<meta name="description" content="Identifiez votre véhicule par marque, famille et type (motorisation) — pièces compatibles garanties chez GAM+.">
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.35rem;margin-bottom:6px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.sub{color:#6B7280;font-size:.92rem;margin-bottom:18px}
+.tip{background:#FEF9C3;border:1px solid var(--orange);border-radius:10px;padding:10px 14px;font-size:.85rem;color:#854D0E;margin-bottom:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem}
+.tabs button.active{background:var(--navy);color:#fff}
+.steps{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px}
+.dd-trigger{flex:1;padding:16px;border:2px solid #E5E7EB;border-radius:14px;font-size:1.05rem;background:#fff;color:#374151;text-align:left;cursor:pointer;font-family:inherit}
+.dd-trigger:disabled{opacity:.45;background:var(--gray)}
+.dd-trigger.placeholder{color:#9CA3AF}
+.go{background:var(--navy);color:#fff;border:none;font-size:1.4rem;padding:0 22px;border-radius:14px;cursor:pointer}
+.go:disabled{opacity:.45}
+.searchrow{width:100%;padding:13px;border:2px solid #E5E7EB;border-radius:12px;font-size:.95rem}
+.selected{background:#EFF6FF;border:2px solid var(--navy);border-radius:12px;padding:14px;margin-top:16px;display:none}
+.selected .go2{display:block;width:100%;background:var(--orange);color:var(--navy-dark);border:none;font-weight:800;padding:14px;border-radius:10px;cursor:pointer;font-size:1rem;margin-top:10px}
+.dd{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:300;display:none;align-items:flex-end;justify-content:center}
+.dd.open{display:flex}
+.dd-panel{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:85vh;display:flex;flex-direction:column;padding:16px}
+.dd-panel h3{color:var(--navy-dark);font-size:1.05rem;margin-bottom:10px;text-align:center}
+.dd-panel input{width:100%;padding:12px;border:2px solid var(--orange);border-radius:10px;font-size:1rem;margin-bottom:8px;font-family:inherit}
+.dd-list{overflow-y:auto;flex:1}
+.dd-list button{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:none;border-bottom:1px solid #F3F4F6;padding:14px 10px;font-size:1rem;color:#374151;cursor:pointer;text-align:left;font-family:inherit}
+.dd-list button .radio{width:20px;height:20px;border:2px solid #9CA3AF;border-radius:50%;flex-shrink:0}
+.dd-list button.sel{background:#EFF6FF}
+.dd-list button.sel .radio{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 3px #fff}
+.dd-close{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:.95rem;margin-top:10px;cursor:pointer}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px;text-align:center}
+footer a{color:var(--orange);text-decoration:none}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}h1{font-size:1.15rem}}
+    .dd-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 2px}
+    .dd-chips button{background:#F3F4F6;border:1px solid #D1D5DB;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.8rem;color:#1F2937;cursor:pointer}
+    .dd-chips button:active{background:#1E3A8A;color:#fff}
+  </style>
+</head>
+<body>
+<header><div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="vehicule2.html" class="active">🚗 Mon véhicule</a>
+      <a href="familles.html">Familles</a>
+      <a href="asiatiques.html">🇨🇳 Asiatiques</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="partenariat.html">Espace PRO</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div></header>
+<main>
+<h1>Identifiez votre véhicule</h1>
+<p class="sub">Choisissez votre marque, votre famille de modèle puis le type exact (motorisation & dates). Les pièces affichées ensuite seront compatibles avec votre véhicule.</p>
+<div class="tip">💡 <strong>Astuce :</strong> les marques les plus demandées en Tunisie s'affichent en premier — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…</div>
+<div class="tabs">
+  <button id="tab-plate" onclick="switchTab('plate')">Immatriculation</button>
+  <button id="tab-model" class="active" onclick="switchTab('model')">Modèle ou VIN</button>
+</div>
+<div id="panel-plate" style="display:none">
+  <div class="tip">
+  <input class="searchrow" id="plate-input" placeholder="Ex. 123 TU 4567">
+  <button class="go2" id="plate-go" style="margin-top:10px">Trouver mes pièces →</button>
+  <p style="margin-top:8px;font-size:.85rem;color:#6B7280">En Tunisie, la plaque ne contient pas le modèle — envoyez-nous la carte grise sur WhatsApp et nous identifions votre véhicule exactement (réponse rapide).</p>
+  </div>
+</div>
+<div id="panel-model">
+  <div class="steps">
+    <div class="row">
+      <button class="dd-trigger placeholder" id="sel-brand" onclick="openDD('brand')">Marque ▾</button>
+    </div>
+    <div class="row">
+      <button class="dd-trigger placeholder" id="sel-fam" disabled onclick="openDD('fam')">Famille ▾</button>
+      <button class="go" id="go" disabled onclick="goSearch()">→</button>
+    </div>
+    <div class="row">
+      <button class="dd-trigger placeholder" id="sel-type" disabled onclick="openDD('type')">Type ▾</button>
+    </div>
+    <input class="searchrow" id="vin" placeholder="Ou collez votre VIN (17 caractères) — optionnel">
+  </div>
+  <div class="selected" id="selbox">
+    <strong id="selline" style="color:var(--navy-dark)"></strong>
+    <button class="go2" onclick="goSearch()">Voir les pièces compatibles →</button>
+  </div>
+</div>
+</main>
+<footer>
+<strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous, Tunisie — Rue de France · 📞 <a href="https://wa.me/21698466656">98 466 656</a>
+</footer>
+<div class="dd" id="dd" onclick="if(event.target===this)closeDD()">
+  <div class="dd-panel">
+    <h3 id="dd-title">Marque</h3>
+    <div id="dd-chips" class="dd-chips"></div>
+    <input id="dd-q" placeholder="Filtrer…" oninput="renderDD()">
+    <div class="dd-list" id="dd-list"></div>
+    <button class="dd-close" onclick="closeDD()">Fermer</button>
+  </div>
+</div>
+<script src="app.js?v=6"></script>
+<script>
+let BRAND='',FAM='',TYPE='';
+let BRANDS=[],FAMS=[],TYPES=[];
+let DD_MODE='';
+const vnorm=s=>(s||'').toUpperCase().replace(/[^A-Z0-9Ë]/g,'');
+async function j(u){return (await fetch(u)).json()}
+function switchTab(t){
+  document.getElementById('tab-plate').classList.toggle('active',t==='plate');
+  document.getElementById('tab-model').classList.toggle('active',t==='model');
+  document.getElementById('panel-plate').style.display=t==='plate'?'block':'none';
+  document.getElementById('panel-model').style.display=t==='model'?'block':'none';
+}
+function setTrigger(id,txt,ph){const el=document.getElementById(id);el.textContent=txt+' ▾';el.classList.toggle('placeholder',ph);}
+async function init(){ BRANDS=(await j('/api/vehicles')).brands||[]; }
+const POPULAR=['RENAULT','DACIA','PEUGEOT','CITRO\u00CBN','VOLKSWAGEN','FIAT','HYUNDAI','KIA','TOYOTA','ISUZU','SUZUKI','NISSAN','CHERY','MAHINDRA'];
+function openDD(mode){
+  DD_MODE=mode;
+  const chips=document.getElementById('dd-chips');
+  chips.style.display=mode==='brand'?'flex':'none';
+  chips.innerHTML=mode==='brand'?POPULAR.filter(b=>BRANDS.includes(b)).map(b=>'<button onclick="pickDD(\''+b+'\')">'+b+'</button>').join(''):'';
+  document.getElementById('dd-title').textContent=mode==='brand'?'Marques les plus populaires':mode==='fam'?(BRAND+' — Familles'):(FAM+' — Types');
+  DD_ITEMS=mode==='brand'?BRANDS:mode==='fam'?FAMS:TYPES;
+  document.getElementById('dd-q').value='';
+  renderDD();
+  document.getElementById('dd').classList.add('open');
+}
+function renderDD(){
+  const q=(document.getElementById('dd-q').value||'').trim().toLowerCase();
+  let items=DD_ITEMS;
+  if(q) items=items.filter(i=>vnorm(i).includes(vnorm(q)));
+  const cur=DD_MODE==='brand'?BRAND:DD_MODE==='fam'?FAM:TYPE;
+  document.getElementById('dd-list').innerHTML=items.map(i=>`<button onclick="pickDD(this.dataset.v)" data-v="${i.replace(/"/g,'&quot;')}"><span>${i}</span><span class="radio"></span></button>`).join('')||'<p style="color:#6B7280;padding:14px">Aucun résultat</p>';
+}
+async function pickDD(v){
+  document.getElementById('dd').classList.remove('open');
+  if(DD_MODE==='brand'){
+    BRAND=v;FAM='';TYPE='';
+    setTrigger('sel-brand',BRAND,false);
+    setTrigger('sel-fam','Famille',true);document.getElementById('sel-fam').disabled=false;
+    setTrigger('sel-type','Type',true);document.getElementById('sel-type').disabled=true;
+    FAMS=(await j('/api/vehicles?brand='+encodeURIComponent(BRAND))).familles||[];
+  } else if(DD_MODE==='fam'){
+    FAM=v;TYPE='';
+    setTrigger('sel-fam',FAM,false);
+    setTrigger('sel-type','Type',true);document.getElementById('sel-type').disabled=false;
+    TYPES=(await j('/api/vehicles?brand='+encodeURIComponent(BRAND)+'&famille='+encodeURIComponent(FAM))).types||[];
+  } else {
+    TYPE=v;
+    setTrigger('sel-type',TYPE,false);
+  }
+  const ok=BRAND&&FAM&&TYPE;
+  document.getElementById('go').disabled=!ok;
+  const box=document.getElementById('selbox');
+  if(ok){box.style.display='block';document.getElementById('selline').textContent='✅ Votre véhicule : '+BRAND+' · '+FAM+' · '+TYPE;}
+  else box.style.display='none';
+}
+function closeDD(){document.getElementById('dd').classList.remove('open')}
+function goSearch(){
+  if(!BRAND||!TYPE)return;
+  const veh=BRAND+' '+TYPE;
+  localStorage.setItem('gamplus_veh',veh);
+  location.href='catalogue.html?veh='+encodeURIComponent(veh);
+}
+function plateGo(){
+  const v=(document.getElementById('plate-input').value||'').trim();
+  const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, ma plaque : '+v+' — je vous envoie la carte grise pour identifier les pièces compatibles.');
+  localStorage.setItem('gamplus_plate',v);
+  window.open(ask,'_blank');
+}
+document.getElementById('plate-go').onclick=plateGo;
+init();
+</script>
+</body>
+</html>

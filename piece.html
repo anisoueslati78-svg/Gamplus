@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pièce — GAM+</title>
+  <link rel="canonical" id="canon" href="https://gamplus.pages.dev/piece.html">
+  <meta name="description" id="metadesc" content="GAM+ — pièces auto origine & adaptable, livraison Tunisie">
+  <meta property="og:type" content="product">
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover{background:var(--navy);color:#fff}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden}
+.top{display:flex;gap:20px;padding:20px;flex-wrap:wrap}
+.top img.pic{width:280px;max-width:100%;height:auto;border-radius:12px;background:#fff;border:1px solid #E5E7EB;object-fit:contain}
+.top .info{flex:1;min-width:260px}
+h1{color:var(--navy-dark);font-size:1.25rem;line-height:1.35}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:.75rem;margin:8px 4px 0 0}
+.badge.oem{background:var(--orange);color:var(--navy-dark);font-weight:700}
+.price{font-size:1.7rem;font-weight:800;color:#166534;margin:10px 0 2px}
+.stock{font-size:.9rem;font-weight:600}
+.veh{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.88rem;color:var(--navy)}
+.veh b{display:block;color:var(--navy-dark);margin-bottom:4px}
+.meta{color:#6B7280;font-size:.82rem;margin-top:8px;line-height:1.7}
+.trustline{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.trustline span{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:.75rem;font-weight:700;border-radius:999px;padding:4px 10px}
+.picwrap{width:280px;max-width:100%;min-height:200px;border-radius:12px;border:1px solid #E5E7EB;background:#F9FAFB;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#9CA3AF}
+.picwrap .ph-ic{font-size:3rem}
+.picwrap .ph-t{font-size:.75rem;text-align:center;padding:0 12px}
+.crumbs{font-size:.82rem;color:#6B7280;margin-bottom:12px}
+.crumbs a{color:var(--navy);text-decoration:none}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.actions a{padding:12px 22px;border-radius:10px;font-weight:800;text-decoration:none;font-size:.92rem}
+.actions .wa{background:#25D366;color:#fff}
+.actions .search{background:var(--navy);color:#fff}
+.delivery{font-size:.82rem;color:#854D0E;background:#FEF9C3;border-radius:8px;padding:8px 12px;margin-top:12px;display:inline-block}
+section{margin-top:22px}
+section h2{color:var(--navy-dark);font-size:1.05rem;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px;margin-bottom:12px}
+.eqrow{background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 1px 5px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;font-size:.88rem}
+.eqrow .t{font-weight:700;color:var(--navy-dark)}
+.eqrow .m{color:#6B7280;font-size:.8rem}
+.eqrow .p{font-weight:800;color:#166534}
+.empty{text-align:center;padding:50px;color:#6B7280}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px;text-align:center}
+footer a{color:var(--orange);text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:99}
+@media(max-width:640px){.topbar{justify-content:center}h1{font-size:1.05rem}.top{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a>
+      <a href="familles.html">Familles</a>
+      <a href="asiatiques.html">🇨🇳 Asiatiques</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="partenariat.html">Espace PRO</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div></header>
+<main id="main">
+<div class="empty">Chargement…</div>
+</main>
+<footer><div class="inner">
+<strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous, Tunisie — Rue de France · 📞 <a href="https://wa.me/21698466656">98 466 656</a>
+</div></footer>
+<a class="wa-float" href="https://wa.me/21698466656">💬</a>
+<script src="app.js?v=6">
+function printFiche(PD){
+  const h = PD.hit;
+  const wa = 'https://wa.me/21698466656';
+  const eqs = (PD.equivalences||[]).map(c => '<tr><td>' + (c.b||'') + '</td><td>' + (c.t||'') + '</td><td>' + (c.r||'—') + '</td><td>' + (c.origin==='origine'?'Origine':'Adaptable') + '</td></tr>').join('');
+  const vehs = ((h.v||'') || '').split(';').filter(Boolean).map(v=>'<li>'+v.trim()+'</li>').join('');
+  const w = window.open('', '_blank');
+  w.document.write('<html dir="ltr"><head><meta charset="utf-8"><title>Fiche ' + (h.r||'') + ' — GAM+</title><style>body{font-family:Georgia,serif;max-width:720px;margin:30px auto;color:#111827} h1{font-size:1.3rem;border-bottom:3px solid #1E3A8A;padding-bottom:6px} .logo{font-weight:900;color:#1E3A8A;font-size:1.1rem} td,th{border:1px solid #D1D5DB;padding:6px 10px;font-size:.85rem} th{background:#1E3A8A;color:#fff} table{border-collapse:collapse;width:100%} .meta b{display:inline-block;min-width:120px} footer{margin-top:24px;font-size:.8rem;color:#6B7280;border-top:1px solid #D1D5DB;padding-top:8px} @media print{button{display:none}}</style></head><body><div class="logo">GAM+ · Général Auto Moderne Plus</div><h1>Fiche article — ' + (h.t||'') + '</h1><div class="meta"><p><b>Référence :</b> ' + (h.r||'') + '</p><p><b>OEM / Origine :</b> ' + (h.o||'—') + '</p><p><b>Marque :</b> ' + (h.b||'') + '</p><p><b>Famille :</b> ' + (h.c||'') + '</p><p><b>Prix :</b> Prix indicatif — confirmé avant facturation</p><p><b>Disponibilité :</b> ' + (h.s ? 'Disponible' : 'Sur commande (import)') + '</p></div>' + (vehs ? '<h3>Compatibilité</h3><ul>' + vehs + '</ul>' : '') + (eqs ? '<h3>Références liées — Origine ⇄ Adaptable</h3><table><tr><th>Marque</th><th>Désignation</th><th>Réf.</th><th>Type</th></tr>' + eqs + '</table>' : '') + '<footer>GAM+ — gamplus.pages.dev · WhatsApp ' + wa.slice(-13) + ' · Sources vérifiées ×2 · Fiche générée le ' + new Date().toLocaleDateString('fr-TN') + '</footer><script>print()<\/script></body></html>');
+  w.document.close();
+}
+</script>
+<script>
+const PWA='https://wa.me/21698466656';
+const ref=new URLSearchParams(location.search).get('ref')||'';
+const fmtP=v=>new Intl.NumberFormat('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}).format(v)+' TND';
+function d1(off){return ddate(off)}
+function d2(off){return ddate(off)}
+function ddate(off){const x=new Date();x.setDate(x.getDate()+off);return x.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
+function rowEq(c){
+  const wa=PWA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.r||'')+' ('+c.b+')');
+  const link=c.nref?('piece.html?ref='+encodeURIComponent(c.nref)):'';
+  const tag=c.origin==='origine'?'<span class="badge" style="padding:2px 8px;font-size:.68rem">OEM / Origine</span>':'<span class="badge" style="padding:2px 8px;font-size:.68rem;background:#EFF6FF;color:#1E3A8A">Adaptable</span>';
+  return `<div class="eqrow"><div style="flex:1"><div class="t">${link?`<a style="color:var(--navy);text-decoration:none" href="${link}">${c.t}</a>`:c.t}</div><div class="m">${c.b} · Réf : ${c.r||'—'} · ${c.s?'🟢 Disponible':'Sur commande'} ${tag}</div></div><div>${c.p?`<span class="p">${fmtP(c.p)}<small style="display:block;color:#9CA3AF;font-size:.62rem">indicatif</small></span>`:'<small>Prix sur demande</small>'}</div><a class="wa" style="padding:8px 14px;font-size:.8rem;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;background:#25D366" target="_blank" href="${wa}">Commander</a></div>`;
+}
+(async()=>{
+  const PD=await (await fetch('/api/piece?ref='+encodeURIComponent(ref))).json(); window.PD=PD;
+  const m=document.getElementById('main');
+  if(!PD.hit){m.innerHTML='<div class="empty">Référence introuvable — <a href="recherche.html">essayez la recherche</a> ou WhatsApp 98 466 656</div>';return;}
+  const h=PD.hit;
+  document.title=h.t+' — Réf '+(h.ref||'')+' — GAM+';
+  document.getElementById('canon').href='https://gamplus.pages.dev/piece.html?ref='+encodeURIComponent(h.ref||ref);
+  document.getElementById('metadesc').content=(h.t+' — '+h.b+' — réf '+(h.ref||'')+(h.oem?' (OEM '+h.oem+')':'')+'. Prix, compatibilité véhicules et équivalences adaptables chez GAM+, livraison partout en Tunisie.').slice(0,300);
+  const ld={"@context":"https://schema.org","@type":"Product",name:h.t,sku:h.ref||'',brand:{"@type":"Brand",name:h.b||'GAM+'},image:h.img?[h.img]:[],description:(h.v?('Compatibilité : '+h.v+'. '):'')+'Pièce '+h.b+' — GAM+ Ben Arous, livraison Tunisie.'};
+  if(h.p)ld.offers={"@type":"Offer",priceCurrency:'TND',price:Number(h.p).toFixed(3),availability:h.s?'https://schema.org/InStock':'https://schema.org/PreOrder'};
+  if(h.oem)ld.mpn=h.oem;
+  const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
+  const wa=PWA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+h.t+' — réf. '+(h.ref||'')+(h.b?' ('+h.b+')':''));
+  const famIc=(()=>{const c=(h.c||'').toLowerCase();
+    if(c.includes('frein'))return['🛑','Freinage'];
+    if(c.includes('filtr')||c.includes('filtre'))return['🧽','Filtration'];
+    if(c.includes('distrib'))return['⚙️','Distribution'];
+    if(c.includes('amort')||c.includes('susp'))return['🔧','Suspension'];
+    if(c.includes('batt')||c.includes('altern')||c.includes('élect')||c.includes('electr'))return['🔋','Électricité'];
+    if(c.includes('échapp')||c.includes('echapp')||c.includes('silenc'))return['💨','Échappement'];
+    if(c.includes('embray'))return['🔩','Embrayage'];
+    if(c.includes('phare')||c.includes('optique')||c.includes('ampoul'))return['💡','Optiques'];
+    return['🚗','Pièce auto'];})();
+  const crumbBrand=(h.b||'').replace(/\s*OEM\s*$/i,'');
+  const crumb=`<div class="crumbs"><a href="/">🏠 Accueil</a>${crumbBrand?` › <a href="/marque/${encodeURIComponent(crumbBrand)}">${crumbBrand}</a>`:''} › ${h.t}</div>`;
+  m.innerHTML=`
+  ${crumb}
+  <div class="card"><div class="top">
+    ${h.img?`<img class="pic" src="${h.img}" alt="${h.t}" onerror="this.outerHTML='<div class=picwrap><span class=ph-ic>${famIc[0]}</span><span class=ph-t>${h.t}</span><span style=font-size:.7rem>Photo disponible sur demande — WhatsApp 98 466 656</span></div>'">`:`<div class="picwrap"><span class="ph-ic">${famIc[0]}</span><span class="ph-t">${h.t}</span><span style="font-size:.7rem">Photo disponible sur demande — WhatsApp 98 466 656</span></div>`}
+    <div class="info">
+      <h1>${h.t}</h1>
+      <div>
+        <span class="badge">${h.b||'—'}</span>
+        <span class="badge">${h.g?'🇨🇳 Asiatique':'Origine / Adaptable'}</span>
+        ${h.oem?`<span class="badge oem">OEM : ${h.oem}</span>`:''}
+      </div>
+      <div class="trustline"><span>✅ Vérifié sur 2 sources</span><span>🚚 Grand Tunis 24h</span><span>💬 Réponse WhatsApp rapide</span></div>
+      <div class="price">${h.p?fmtP(h.p)+'<small style="display:block;color:#9CA3AF;font-size:.7rem;font-weight:400">Prix indicatif — confirmé avant facturation</small>':'<span style="font-size:1rem;color:#6B7280">Prix sur demande — confirmé avant facturation</span>'}</div>
+      <div class="stock">${h.s?'🟢 Disponible':'🟡 Sur commande'}</div>
+      ${h.v?`<div class="veh"><b>🚗 Compatibilité — véhicules concernés :</b>${h.v}</div>`:''}
+      <div class="meta">Réf : <b>${h.ref||'—'}</b>${h.oem?' · OEM : <b>'+h.oem+'</b>':''}${h.c?` · Famille : <a style='color:var(--navy);font-weight:700' href="catalogue.html?q=${encodeURIComponent(h.c)}">${h.c}</a>${PD.famCount?` <small>(${PD.famCount} réf.)</small>`:''}`:''}</div>
+      <div class="delivery">📅 Livraison Grand Tunis ${d1(1)} · Régions ${d2(2)} · ✅ Compatibilité confirmée avant facturation</div>
+      <div class="actions">
+        <a class="wa" target="_blank" href="${wa}">Commander sur WhatsApp</a>
+        <a class="search" onclick="addToCartRef('${(h.ref||ref||'').replace(/'/g,"")}','${(h.t||'').replace(/'/g,"")}','${(h.b||'').replace(/'/g,"")}',${h.p||0},'${(h.v||'').slice(0,60).replace(/'/g,"")}')">🛒 Ajouter au panier</a>
+        <a class="search" href="recherche.html?q=${encodeURIComponent(h.ref||'')}">Comparer la référence</a>
+      </div>
+    </div>
+  </div></div>
+  ${PD.equivalences.some(e=>e.s)?`<div class="altalert" style="margin:10px 0;padding:10px 14px;background:#ECFDF5;border:1px solid #10B981;border-radius:12px;font-size:.85rem;color:#065F46;font-weight:700">✅ Alternative adaptable disponible — ${(() => { const a=PD.equivalences.filter(e=>e.s).sort((x,y)=>(x.p||0)-(y.p||0))[0]; return (a.p?'à partir de '+fmtP(a.p)+' (indicatif) · ':'')+'réf '+(a.r||'')+(a.nref?' <a style="color:#059669" href="piece.html?ref='+encodeURIComponent(a.nref)+'">voir la pièce</a>':''); })()}</div>`:''}
+  <button id="ficheBtn" style="margin:10px 0;padding:10px 18px;background:var(--navy);color:#fff;border:0;border-radius:12px;font-weight:800;font-size:.9rem;width:100%;cursor:pointer" onclick="printFiche(PD)">📄 Fiche B2B / PDF</button>
+  ${PD.equivalences.length?`<section><h2>Références liées — Origine ⇄ Adaptable (même famille, compatibilité vérifiée)</h2>${PD.equivalences.map(rowEq).join('')}</section>`:''}
+  <section><h2>Besoin de certitude ?</h2>
+  <div class="card" style="padding:16px;font-size:.9rem;color:#4B5563">Envoyez-nous une photo de la pièce ou votre carte grise sur WhatsApp — nous confirmons la référence exacte avant facturation. GAM+ : la bonne pièce du premier coup.</div></section>`;
+})();
+
+function printFiche(PD){
+  const h = PD.hit;
+  const wa = 'https://wa.me/21698466656';
+  const eqs = (PD.equivalences||[]).map(c => '<tr><td>' + (c.b||'') + '</td><td>' + (c.t||'') + '</td><td>' + (c.r||'—') + '</td><td>' + (c.origin==='origine'?'Origine':'Adaptable') + '</td></tr>').join('');
+  const vehs = ((h.v||'') || '').split(';').filter(Boolean).map(v=>'<li>'+v.trim()+'</li>').join('');
+  const w = window.open('', '_blank');
+  w.document.write('<html dir="ltr"><head><meta charset="utf-8"><title>Fiche ' + (h.r||'') + ' — GAM+</title><style>body{font-family:Georgia,serif;max-width:720px;margin:30px auto;color:#111827} h1{font-size:1.3rem;border-bottom:3px solid #1E3A8A;padding-bottom:6px} .logo{font-weight:900;color:#1E3A8A;font-size:1.1rem} td,th{border:1px solid #D1D5DB;padding:6px 10px;font-size:.85rem} th{background:#1E3A8A;color:#fff} table{border-collapse:collapse;width:100%} .meta b{display:inline-block;min-width:120px} footer{margin-top:24px;font-size:.8rem;color:#6B7280;border-top:1px solid #D1D5DB;padding-top:8px} @media print{button{display:none}}</style></head><body><div class="logo">GAM+ · Général Auto Moderne Plus</div><h1>Fiche article — ' + (h.t||'') + '</h1><div class="meta"><p><b>Référence :</b> ' + (h.r||'') + '</p><p><b>OEM / Origine :</b> ' + (h.o||'—') + '</p><p><b>Marque :</b> ' + (h.b||'') + '</p><p><b>Famille :</b> ' + (h.c||'') + '</p><p><b>Prix :</b> Prix indicatif — confirmé avant facturation</p><p><b>Disponibilité :</b> ' + (h.s ? 'Disponible' : 'Sur commande (import)') + '</p></div>' + (vehs ? '<h3>Compatibilité</h3><ul>' + vehs + '</ul>' : '') + (eqs ? '<h3>Références liées — Origine ⇄ Adaptable</h3><table><tr><th>Marque</th><th>Désignation</th><th>Réf.</th><th>Type</th></tr>' + eqs + '</table>' : '') + '<footer>GAM+ — gamplus.pages.dev · WhatsApp ' + wa.slice(-13) + ' · Sources vérifiées ×2 · Fiche générée le ' + new Date().toLocaleDateString('fr-TN') + '</footer><script>print()<\/script></body></html>');
+  w.document.close();
+}
+</script>
+</body>
+</html>

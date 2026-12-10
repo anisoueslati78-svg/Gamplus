@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue par marque — GAM+</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:18px 0}
+.brandbtn{background:#1E293B;color:#fff;border:2px solid #334155;border-radius:10px;padding:12px;cursor:pointer;text-align:center}
+.brandbtn b{display:block;color:#F59E0B;font-size:1.05rem}
+.brandbtn small{color:#94a3b8}
+.brandbtn.active{border-color:#F59E0B;background:#0B1220}
+.refrow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;margin-bottom:8px;flex-wrap:wrap}
+.badge-ok{background:#dcfce7;color:#166534;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.badge-ask{background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+#browsebar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#browsebar input{flex:1;min-width:220px;padding:12px;border:1px solid #cbd5e1;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo-wrap"><a href="index.html"><img src="assets/logo_dark.jpg" alt="GAM+"></a><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+<nav><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="vehicule2.html">🚗 Mon véhicule</a><a href="familles.html">Familles</a><a href="asiatiques.html">🇨🇳 Asiatiques</a><a href="recherche.html">Recherche</a><a href="browse.html">Marques</a><a href="partenariat.html">Espace PRO</a><a href="contact.html">Contact</a></nav></header>
+<main class="container">
+<h1 class="section-title">Catalogue par marque — <span style="color:#F59E0B">170 000+ références</span></h1>
+<p style="color:#475569">Choisissez une marque, puis filtrez. Commande en 1 clic sur WhatsApp — nous confirmons la compatibilité avant facturation.</p>
+<div id="browsebar"><input id="q" placeholder="Filtrer par référence ou mot (ex : plaquette, 1610489680…)"><button class="btn btn-add" onclick="loadRefs()">Filtrer</button></div>
+<div id="brands" class="brandgrid"></div>
+<h2 id="sel" class="section-title" style="display:none"></h2>
+<div id="refs"></div>
+<div id="pager" style="text-align:center;margin:16px"></div>
+</main>
+<footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong></p></footer>
+<script>
+const WA='https://wa.me/21698466656';
+let BRAND='';
+async function j(url){return (await fetch(url)).json()}
+async function loadBrands(){
+  const d=await j('/api/browse');
+  document.getElementById('brands').innerHTML=d.brands.map(b=>`<button class="brandbtn" data-b="${b.name}" onclick="pick('${b.name.replace(/'/g,"\\'")}')"><b>${b.name}</b><small>${b.count} réf.</small></button>`).join('');
+}
+async function loadRefs(p=1){
+  const q=document.getElementById('q').value.trim();
+  const d=await j('/api/browse?brand='+encodeURIComponent(BRAND)+'&page='+p+'&q='+encodeURIComponent(q));
+  document.getElementById('sel').style.display='block';
+  document.getElementById('sel').textContent=BRAND+' — '+d.total+' référence(s)';
+  const rows=d.items.map(c=>{
+    const st=c.s?'<span class="badge-ok">✓ Disponible</span>':'<span class="badge-ask">Sur commande</span>';
+    const wa=WA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.o||c.r)+' ('+c.b+')');
+    return `<div class="refrow"><div><strong>${c.t}</strong><br><small style="color:#64748b">Réf : ${c.o||c.r}</small></div>${st}<a class="btn btn-wa" style="margin:0" target="_blank" href="${wa}">Commander</a></div>`;
+  }).join('');
+  document.getElementById('refs').innerHTML=rows||'<p style="color:#64748b">Aucune référence pour ce filtre.</p>';
+  const pages=Math.ceil(d.total/50);
+  document.getElementById('pager').innerHTML=pages>1?Array.from({length:Math.min(pages,15)},(_,i)=>`<button class="brandbtn" style="display:inline-block;width:auto;padding:8px 14px" onclick="loadRefs(${i+1})">${i+1}</button>`).join(' '):'';
+  document.querySelectorAll('.brandbtn').forEach(b=>{if(b.dataset.b===BRAND)b.classList.add('active')});
+}
+function pick(b){BRAND=b;document.querySelectorAll('.brandbtn').forEach(x=>x.classList.remove('active'));loadRefs(1)}
+loadBrands();
+</script>
+</body>
+</html>

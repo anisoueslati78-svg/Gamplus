@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace PRO — Partenariat & gros | GAM+</title>
+<meta name="description" content="Espace PRO GAM+ : prix de gros réservés aux professionnels — mécaniciens, magasins, garages. Inscription validée par le gérant.">
+<script>globalThis.__LIGHTVELA_RELEASE_ID__="__LIGHTVELA_RELEASE_ID__";</script>
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.5rem;margin-bottom:16px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.page{background:#fff;border-radius:14px;padding:26px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:20px;line-height:1.7}
+.page h2{color:var(--navy);font-size:1.05rem;margin:14px 0 8px}
+.page p{margin-bottom:10px;font-size:.93rem}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.benefit{background:var(--gray);border-radius:10px;padding:14px}
+.benefit h4{color:var(--navy);font-size:.9rem;margin-bottom:4px}
+.benefit p{font-size:.82rem;margin:0;color:#4B5563}
+form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+form input,form select,form textarea{padding:12px;border:1px solid #D1D5DB;border-radius:8px;font-size:.92rem;font-family:inherit}
+form button{background:var(--orange);border:none;color:var(--navy-dark);font-weight:800;padding:14px;border-radius:8px;cursor:pointer;font-size:.95rem}
+.note{font-size:.75rem;color:#6B7280;text-align:center}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#F59E0B;text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Accueil</a>
+      <a href="catalogue.html" data-i18n="nav_catalogue">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a><a href="familles.html">Familles</a><a href="asiatiques.html">🇨🇳 Asiatiques</a><a href="recherche.html">Recherche</a><a href="browse.html">Marques</a>
+      <a href="apropos.html" data-i18n="nav_about">Qui sommes-nous</a>
+      <a href="partenariat.html" class="active" data-i18n="nav_pro">Espace PRO</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1 data-i18n="pro_title">Espace PRO — Prix de gros pour les professionnels</h1>
+  <div class="page">
+    <p data-i18n="pro_intro">Vous êtes mécanicien, magasin de pièces, garage ou gestionnaire de flotte ? Rejoignez l'espace PRO de GAM+ et accédez au tarif de gros réservé aux professionnels.</p>
+    <div class="benefits">
+      <div class="benefit"><h4>🏷️ <span data-i18n="b1">Tarif de gros</span></h4><p data-i18n="b1d">Grille PRO distincte, jamais affichée publiquement.</p></div>
+      <div class="benefit"><h4>⚡ <span data-i18n="b2">Pièces rares</span></h4><p data-i18n="b2d">On trouve ce que vous ne trouvez pas — c'est notre métier.</p></div>
+      <div class="benefit"><h4>💰 <span data-i18n="b3">Paiement souple</span></h4><p data-i18n="b3d">Cash avec remise, ou échéancier progressif selon l'ancienneté — sans intérêts.</p></div>
+      <div class="benefit"><h4>📈 <span data-i18n="b4">Priorité</span></h4><p data-i18n="b4d">Alertes stock et priorité de traitement sur vos demandes.</p></div>
+    </div>
+    <h2 data-i18n="form_t">Demande d'inscription (validée par le gérant)</h2>
+    <form onsubmit="return proSubmit(event)">
+      <input id="p-shop" required placeholder="Nom du commerce / اسم المحل / Shop name *">
+      <input id="p-mf" placeholder="Matricule fiscal / الرقم الجبائي / Tax ID">
+      <input id="p-phone" required placeholder="Téléphone / الهاتف / Phone *">
+      <select id="p-type">
+        <option data-i18n="s1">Mécanicien / garage</option>
+        <option data-i18n="s2">Magasin de pièces</option>
+        <option data-i18n="s3">Gestionnaire de flotte / transport</option>
+        <option data-i18n="s4">Autre / fournisseur</option>
+      </select>
+      <textarea id="p-msg" rows="3" placeholder="Votre message / رسالتك / Your message"></textarea>
+      <button data-i18n="pro_send">Envoyer la demande via WhatsApp</button>
+      <div class="note" data-i18n="pro_note">L'inscription est validée manuellement par le gérant — vous recevrez vos identifiants PRO sur WhatsApp.</div>
+    </form>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <div><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong><br><span data-i18n="addr">Ben Arous, Tunisie — siège en cours d'ouverture</span><br>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></div>
+    <div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a> · <a href="https://linkedin.com/" target="_blank">LinkedIn</a></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/21698466656">💬</a>
+<script src="app.js?v=5"></script>
+<script>
+APP_PAGE_PRO={
+ pro_title:{fr:"Espace PRO — Prix de gros pour les professionnels",ar:"فضاء PRO — أسعار الجملة للمهنيين",en:"PRO area — Wholesale prices for professionals"},
+ pro_intro:{fr:"Vous êtes mécanicien, magasin de pièces, garage ou gestionnaire de flotte ? Rejoignez l'espace PRO de GAM+ et accédez au tarif de gros réservé aux professionnels.",ar:"أنت ميكانيكي أو محل قطع أو مرآب أو مسير أسطول؟ انضم إلى فضاء PRO واحصل على تعرفة الجملة المخصصة للمهنيين.",en:"Mechanic, parts shop, garage or fleet manager? Join the GAM+ PRO area and access the wholesale tariff reserved for professionals."},
+ b1:{fr:"Tarif de gros",ar:"تعرفة الجملة",en:"Wholesale tariff"},b1d:{fr:"Grille PRO distincte, jamais affichée publiquement.",ar:"جدول PRO منفصل لا يُعرض عمومًا أبدًا.",en:"Separate PRO grid, never shown publicly."},
+ b2:{fr:"Pièces rares",ar:"القطع النادرة",en:"Rare parts"},b2d:{fr:"On trouve ce que vous ne trouvez pas — c'est notre métier.",ar:"نجد ما لا تجده أنت — هذه حرفتنا.",en:"We find what you can't — that's our craft."},
+ b3:{fr:"Paiement souple",ar:"دفع مرن",en:"Flexible payment"},b3d:{fr:"Cash avec remise, ou échéancier progressif selon l'ancienneté — sans intérêts.",ar:"كاش بخصم، أو أقساط متدرجة حسب الأقدمية — بلا فوائد.",en:"Cash with discount, or progressive schedule by seniority — no interest."},
+ b4:{fr:"Priorité",ar:"الأولوية",en:"Priority"},b4d:{fr:"Alertes stock et priorité de traitement sur vos demandes.",ar:"تنبيهات المخزون وأولوية معالجة طلباتك.",en:"Stock alerts and priority handling of your requests."},
+ form_t:{fr:"Demande d'inscription (validée par le gérant)",ar:"طلب تسجيل (يوافق عليه المسيّر)",en:"Registration request (validated by the manager)"},
+ s1:{fr:"Mécanicien / garage",ar:"ميكانيكي / مرآب",en:"Mechanic / garage"},
+ s2:{fr:"Magasin de pièces",ar:"محل قطع",en:"Parts shop"},
+ s3:{fr:"Gestionnaire de flotte / transport",ar:"مسير أسطول / نقل",en:"Fleet manager / transport"},
+ s4:{fr:"Autre / fournisseur",ar:"آخر / مورد",en:"Other / supplier"},
+ pro_send:{fr:"Envoyer la demande via WhatsApp",ar:"أرسل الطلب عبر واتساب",en:"Send request via WhatsApp"},
+ pro_note:{fr:"L'inscription est validée manuellement par le gérant — vous recevrez vos identifiants PRO sur WhatsApp.",ar:"يُوافق على التسجيل يدويًا من المسيّر — ستتلقى بيانات PRO على واتساب.",en:"Registration is manually validated by the manager — you'll receive your PRO credentials on WhatsApp."}
+};
+document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(APP_PAGE_PRO[k])el.innerHTML=(LANG==='ar'&&APP_PAGE_PRO[k].ar)||APP_PAGE_PRO[k].fr});
+function proSubmit(e){
+  e.preventDefault();
+  const shop=document.getElementById('p-shop').value,phone=document.getElementById('p-phone').value;
+  const type=document.getElementById('p-type').options[document.getElementById('p-type').selectedIndex].text;
+  const mf=document.getElementById('p-mf').value,msg=document.getElementById('p-msg').value;
+  const m='🏪 Demande Espace PRO GAM+\nCommerce : '+shop+'\nTéléphone : '+phone+(mf?'\nMatricule fiscal : '+mf:'')+'\nType : '+type+(msg?'\nMessage : '+msg:'');
+  window.open('https://wa.me/21698466656?text='+encodeURIComponent(m),'_blank');
+  return false;
+}
+initI18n();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pièces chinoises, coréennes, japonaises & indiennes — GAM+</title>
+<meta name="description" content="Le spécialiste tunisien des pièces asiatiques : Chery, Geely, BYD, Changan, Hyundai, Kia, Toyota, Suzuki, Isuzu, Tata… Compatibilité confirmée avant facturation.">
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.4rem;margin-bottom:6px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.sub{color:#6B7280;font-size:.92rem;margin-bottom:20px}
+.group{margin:26px 0}
+.group h2{color:var(--navy);font-size:1.1rem;border-bottom:2px solid var(--orange);padding-bottom:6px}
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.brandcard{background:#fff;border:2px solid #E5E7EB;border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.brandcard b{display:block;font-size:1.05rem;color:var(--navy-dark)}
+.brandcard small{color:#6B7280}
+.brandcard:hover,.brandcard.sel{border-color:var(--orange)}
+.results h2{color:var(--navy);font-size:1.05rem;margin:18px 0 10px}
+.rescard{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--orange);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rescard .t{font-weight:700;color:var(--navy-dark)}
+.rescard .meta{font-size:.8rem;color:#6B7280}
+.rescard .veh{font-size:.8rem;color:var(--navy);font-weight:600}
+.rescard .price{font-weight:800;color:#166534}
+.rescard a.wa{background:#25D366;color:#fff;text-align:center;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.85rem}
+.rescard a.wa:hover{opacity:.88}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:var(--orange);text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:99}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a><a href="familles.html">Familles</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a><a href="asiatiques.html" class="active">🇨🇳 Asiatiques</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="partenariat.html">Espace PRO</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div>
+</header>
+<main>
+<h1>Pièces — voitures chinoises, coréennes, japonaises & indiennes</h1>
+<p class="sub">Le spécialiste tunisien des pièces asiatiques : Chery, Geely, BYD, Changan, Hyundai, Kia, Toyota, Suzuki, Isuzu, Tata… Recherchez par marque, voyez la compatibilité exacte 🚗 et commandez sur WhatsApp. Compatibilité confirmée avant facturation ✅</p>
+
+<div class="group"><h2>🇨🇳 Chinoises</h2>
+<div class="brandgrid">
+  <div class="brandcard" onclick="pick('chery',this)"><b>Chery</b><small>Tiggo · QQ · Arrizo</small></div>
+  <div class="brandcard" onclick="pick('geely',this)"><b>Geely</b><small>Emgrand · GX3 · Coolray</small></div>
+  <div class="brandcard" onclick="pick('byd',this)"><b>BYD</b><small>F3 · Song · Han</small></div>
+  <div class="brandcard" onclick="pick('changan',this)"><b>Changan</b><small>CS35 · Alsvin · Hunter</small></div>
+  <div class="brandcard" onclick="pick('dfsk',this)"><b>DFSK</b><small>Super Cab · C31/C32</small></div>
+  <div class="brandcard" onclick="pick('baic',this)"><b>BAIC</b><small>M20 · X25</small></div>
+  <div class="brandcard" onclick="pick('jac',this)"><b>JAC</b><small>J5 · S2 · T6</small></div>
+  <div class="brandcard" onclick="pick('haval',this)"><b>Haval / GWM</b><small>H2 · H6 · Jolion</small></div>
+  <div class="brandcard" onclick="pick('jetour',this)"><b>Jetour</b><small>X70 · Dashing</small></div>
+</div></div>
+
+<div class="group"><h2>🇰🇷 Coréennes</h2>
+<div class="brandgrid">
+  <div class="brandcard" onclick="pick('hyundai',this)"><b>Hyundai</b><small>i10 · Accent · Tucson</small></div>
+  <div class="brandcard" onclick="pick('kia',this)"><b>Kia</b><small>Picanto · Rio · Sportage</small></div>
+  <div class="brandcard" onclick="pick('ssangyong',this)"><b>SsangYong</b><small>Actyon · Korando</small></div>
+</div></div>
+
+<div class="group"><h2>🇯🇵 Japonaises</h2>
+<div class="brandgrid">
+  <div class="brandcard" onclick="pick('toyota',this)"><b>Toyota</b><small>Yaris · Corolla · Hilux</small></div>
+  <div class="brandcard" onclick="pick('nissan',this)"><b>Nissan</b><small>Micra · Qashqai · Navara</small></div>
+  <div class="brandcard" onclick="pick('suzuki',this)"><b>Suzuki</b><small>Swift · Dzire · Jimny</small></div>
+  <div class="brandcard" onclick="pick('mitsubishi',this)"><b>Mitsubishi</b><small>L200 · Pajero · Attrage</small></div>
+  <div class="brandcard" onclick="pick('isuzu',this)"><b>Isuzu</b><small>D-Max · NPR</small></div>
+  <div class="brandcard" onclick="pick('mazda',this)"><b>Mazda</b><small>2 · 3 · BT-50</small></div>
+  <div class="brandcard" onclick="pick('honda',this)"><b>Honda</b><small>Civic · CR-V</small></div>
+</div></div>
+
+<div class="group"><h2>🇮🇳 Indiennes</h2>
+<div class="brandgrid">
+  <div class="brandcard" onclick="pick('tata',this)"><b>Tata</b><small>Indica · Xenon</small></div>
+  <div class="brandcard" onclick="pick('mahindra',this)"><b>Mahindra</b><small>Scorpio · Bolero</small></div>
+</div></div>
+
+<div class="results" id="results">
+<h2 id="sel"></h2>
+<div id="refs"></div>
+</div>
+</main>
+<footer><div class="inner">
+<div><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong><br>Ben Arous, Tunisie — Rue de France<br>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></div>
+<div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/21698466656">💬</a>
+<script src="app.js?v=6"></script>
+<script>
+const WA='https://wa.me/21698466656';
+async function pick(b, el){
+  document.querySelectorAll('.brandcard').forEach(x=>x.classList.remove('sel'));
+  if(el) el.classList.add('sel');
+  document.getElementById('results').style.display='block';
+  document.getElementById('sel').textContent='Recherche : '+b.toUpperCase()+' — résultats en direct…';
+  document.getElementById('refs').innerHTML='';
+  const veh=new URLSearchParams(location.search).get('veh')||'';
+  const d=await (await fetch('/api/search?group='+encodeURIComponent(b)+'&q='+encodeURIComponent(veh.split(' ').slice(-1)[0]||''))).json();
+  const res=d.results||[];
+  document.getElementById('sel').textContent='Recherche : '+b.toUpperCase()+' — '+res.length+' affichés / '+(d.groupTotal||res.length)+' au catalogue';
+  document.getElementById('refs').innerHTML=res.map(r=>{
+    const ref=r.ref||r.reference;
+    const wa=WA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+r.title+(ref?' — réf. '+ref:'')+(r.brand?' ('+r.brand+')':''));
+    const price=r.price&&r.price!=='Prix sur demande'?`<span class="price">${r.price}</span>`:`<small style="color:#6B7280">Prix sur demande</small>`;
+    const veh=r.vehicles?`<div class="veh">🚗 Compatibilité : ${r.vehicles}</div>`:'';
+    return `<div class="rescard"><div style="flex:1"><div class="t">${r.title}</div>${veh}<div class="meta">${ref?'Réf : '+ref+' · ':''}${r.brand||''} · ${r.inStock?'🟢 Disponible':'Sur commande'}</div></div><div>${price}</div><a class="wa" style="background:var(--navy)" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Détails</a><a class="wa" target="_blank" href="${wa}">Commander</a></div>`;
+  }).join('')||'<p style="color:#6B7280">Références en cours d\'enrichissement — envoyez votre demande sur WhatsApp, nous la sourçons.</p>';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

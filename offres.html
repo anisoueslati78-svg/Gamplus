@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offres du moment — GAM+</title>
+<meta name="description" content="Offres et nouveautés GAM+ : promotions, arrivages, nouveautés catalogue.">
+<script>globalThis.__LIGHTVELA_RELEASE_ID__="__LIGHTVELA_RELEASE_ID__";</script>
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.5rem;margin-bottom:16px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.page{background:#fff;border-radius:14px;padding:26px;box-shadow:0 2px 8px rgba(0,0,0,.06);line-height:1.7}
+.offer{background:var(--gray);border-radius:10px;padding:16px;margin-bottom:12px;border-right:4px solid var(--orange)}
+.offer h3{color:var(--navy);font-size:1rem;margin-bottom:6px}
+.offer p{font-size:.88rem;color:#4B5563;margin:0}
+.badge{display:inline-block;background:var(--orange);color:var(--navy-dark);font-size:.7rem;padding:2px 10px;border-radius:10px;font-weight:800;margin-bottom:6px}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:#F59E0B;text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html" data-i18n="nav_home">Accueil</a>
+      <a href="catalogue.html" data-i18n="nav_catalogue">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a><a href="familles.html">Familles</a><a href="asiatiques.html">🇨🇳 Asiatiques</a><a href="recherche.html">Recherche</a><a href="browse.html">Marques</a>
+      <a href="apropos.html" data-i18n="nav_about">Qui sommes-nous</a>
+      <a href="partenariat.html" data-i18n="nav_pro">Espace PRO</a>
+      <a href="contact.html" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1 data-i18n="offres_title">Offres du moment</h1>
+  <div class="page" id="offers">
+    <div class="offer">
+      <span class="badge">🎉 LANCEMENT</span>
+      <h3 data-i18n="o1t">Ouverture GAM+ — les premiers clients gagnent</h3>
+      <p data-i18n="o1d">À l'ouverture du magasin de Ben Arous : remise de lancement sur la première commande, et parrainage récompensé (crédit d'achat halal pour vous et votre filleul).</p>
+    </div>
+    <div class="offer">
+      <span class="badge">🔄 ÉCHANGE</span>
+      <h3 data-i18n="o2t">L'ancien contre le nouveau</h3>
+      <p data-i18n="o2d">Alternateurs et démarreurs d'occasion : échangez votre pièce défectueuse contre une pièce reconditionnée — prix réduit, garantie incluse.</p>
+    </div>
+    <div class="offer">
+      <span class="badge">🔔 RAPPEL</span>
+      <h3 data-i18n="o3t">Rappel de maintenance gratuit</h3>
+      <p data-i18n="o3d">Inscrivez-vous : nous vous rappelons gratuitement les échéances de vidange, distribution et freins selon votre véhicule.</p>
+    </div>
+    <p style="margin-top:16px"><small data-i18n="offres_note">Les offres évoluent — les promotions actives sont toujours annoncées ici et sur nos réseaux sociaux.</small></p>
+  </div>
+</main>
+<footer>
+  <div class="inner">
+    <div><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong><br><span data-i18n="addr">Ben Arous, Tunisie — siège en cours d'ouverture</span><br>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></div>
+    <div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a> · <a href="https://linkedin.com/" target="_blank">LinkedIn</a></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/21698466656">💬</a>
+<script src="app.js?v=5"></script>
+<script>
+APP_PAGE_OFFRES={
+ offres_title:{fr:"Offres du moment",ar:"عروض الفترة",en:"Current offers"},
+ o1t:{fr:"Ouverture GAM+ — les premiers clients gagnent",ar:"افتتاح GAM+ — العملاء الأوائل يكسبون",en:"GAM+ opening — first clients win"},
+ o1d:{fr:"À l'ouverture du magasin de Ben Arous : remise de lancement sur la première commande, et parrainage récompensé (crédit d'achat halal pour vous et votre filleul).",ar:"مع افتتاح محل بن عروس: خصم افتتاح على أول طلب، وتكافأ التوصية (رصيد شراء حلال لك ولمن أوصيت به).",en:"At the Ben Arous store opening: launch discount on your first order, and rewarded referrals (halal purchase credit for you and your referral)."},
+ o2t:{fr:"L'ancien contre le nouveau",ar:"القدم مقابل الجديد",en:"Trade in the old for the new"},
+ o2d:{fr:"Alternateurs et démarreurs d'occasion : échangez votre pièce défectueuse contre une pièce reconditionnée — prix réduit, garantie incluse.",ar:"مولدات ومحركات بدء مستعملة: بادل قطعتك المعطوبة بقطعة مُجددة — سعر مخفض وضمان مشمول.",en:"Used alternators and starters: trade your defective part for a reconditioned one — reduced price, warranty included."},
+ o3t:{fr:"Rappel de maintenance gratuit",ar:"تذكير الصيانة مجانًا",en:"Free maintenance reminder"},
+ o3d:{fr:"Inscrivez-vous : nous vous rappelons gratuitement les échéances de vidange, distribution et freins selon votre véhicule.",ar:"سجّل معنا: نذكّرك مجانًا بمواعيد تغيير الزيت والتوقيت والفرامل حسب مركبتك.",en:"Sign up: we remind you for free of oil change, timing belt and brakes deadlines for your vehicle."},
+ offres_note:{fr:"Les offres évoluent — les promotions actives sont toujours annoncées ici et sur nos réseaux sociaux.",ar:"العروض تتغير — العروض النشطة تُعلن دائمًا هنا وعلى شبكاتنا الاجتماعية.",en:"Offers evolve — active promotions are always announced here and on our social media."}
+};
+document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(APP_PAGE_OFFRES[k])el.innerHTML=(LANG==='ar'&&APP_PAGE_OFFRES[k].ar)||APP_PAGE_OFFRES[k].fr});
+initI18n();
+</script>
+</body>
+</html>

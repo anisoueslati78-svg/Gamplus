@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue par famille — GAM+</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap;gap:8px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.15rem}.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#E5E7EB;text-decoration:none;padding:8px 12px;border-radius:6px;font-size:.9rem}
+nav a:hover,nav a.active{background:var(--navy);color:#fff}
+.lang-sel{display:flex;gap:2px}
+.lang-sel button{background:transparent;border:1px solid #4B5563;color:#E5E7EB;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:.8rem}
+.lang-sel button.active{background:var(--orange);border-color:var(--orange);color:var(--navy-dark);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:24px 16px}
+h1{color:var(--navy-dark);font-size:1.4rem;margin-bottom:6px;border-bottom:3px solid var(--orange);display:inline-block;padding-bottom:4px}
+.sub{color:#6B7280;font-size:.92rem;margin-bottom:20px}
+.mega{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:18px 0}
+.famcard{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:3px solid var(--navy)}
+.famcard h3{color:var(--navy);margin:0 0 10px;font-size:1.05rem;display:flex;justify-content:space-between}
+.famcard h3 small{color:#6B7280;font-weight:400}
+.catlist{display:flex;flex-wrap:wrap;gap:6px}
+.catlist a{background:var(--gray);color:#374151;border-radius:999px;padding:4px 12px;font-size:.8rem;text-decoration:none;border:1px solid #E5E7EB;cursor:pointer}
+.catlist a:hover,.catlist a.sel{border-color:var(--orange);color:var(--navy)}
+.catlist a b{color:var(--orange);font-weight:700}
+.results h2{color:var(--navy);font-size:1.05rem;margin:18px 0 10px}
+.rescard{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--orange);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rescard .t{font-weight:700;color:var(--navy-dark)}
+.rescard .meta{font-size:.8rem;color:#6B7280}
+.rescard .price{font-weight:800;color:#166534}
+.rescard a.wa{background:#25D366;color:#fff;text-align:center;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.85rem}
+footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40px}
+footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer a{color:var(--orange);text-decoration:none}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:99}
+[dir=rtl]{text-align:right}
+@media(max-width:640px){.topbar{justify-content:center}h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+    <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="vehicule2.html">🚗 Mon véhicule</a><a href="familles.html" class="active">Familles</a>
+      <a href="asiatiques.html">🇨🇳 Asiatiques</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="partenariat.html">Espace PRO</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang-sel">
+      <button onclick="setLang('fr')" id="l-fr" class="active">FR</button>
+      <button onclick="setLang('ar')" id="l-ar">ع</button>
+      <button onclick="setLang('en')" id="l-en">EN</button>
+    </div>
+  </div></header>
+<main class="container">
+<h1 class="section-title">Toutes les pièces auto — <span style="color:#F59E0B">486 familles</span></h1>
+<p style="color:#475569">Structure complète du catalogue : 170 000+ références classées par famille puis par catégorie. Cliquez une catégorie pour voir les références, prix et disponibilité.</p>
+<div id="mega" class="mega"><p style="color:#64748b">Chargement…</p></div>
+<h2 id="sel" class="section-title" style="display:none"></h2>
+<div id="refs"></div>
+<div id="pager" style="text-align:center;margin:16px"></div>
+</main>
+<footer><div class="inner">
+<div><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong><br>Ben Arous, Tunisie — Rue de France<br>📞 / WhatsApp : <a href="https://wa.me/21698466656">98 466 656</a></div>
+<div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/21698466656">💬</a>
+<script src="app.js?v=6"></script>
+<script>
+const WA='https://wa.me/21698466656';
+let CAT='';
+async function j(u){return (await fetch(u)).json()}
+function show(fam){
+  document.querySelectorAll('.famcard').forEach(c=>c.style.outline=c.dataset.f===fam?'3px solid #F59E0B':'');
+}
+async function loadTree(){
+  const d=await j('/api/cats');
+  const el=document.getElementById('mega');
+  el.innerHTML=Object.entries(d.familles).map(([f,cats])=>{
+    const total=Object.values(cats).reduce((a,b)=>a+b,0);
+    const links=Object.entries(cats).slice(0,14).map(([c,n])=>`<a onclick="pick('${c.replace(/'/g,"\\'")}')" href="javascript:void(0)">${c.length>26?c.slice(0,26)+'…':c} <b>${n}</b></a>`).join('');
+    return `<div class="famcard" data-f="${f}"><h3>${f}<small>${total} réf</small></h3><div class="catlist">${links}</div></div>`;
+  }).join('');
+  window._tree=d.familles;
+}
+async function loadRefs(p=1){
+  const d=await j('/api/cats?cat='+encodeURIComponent(CAT)+'&page='+p);
+  document.getElementById('sel').style.display='block';
+  document.getElementById('sel').textContent=CAT+' — '+d.total+' référence(s)';
+  document.getElementById('refs').innerHTML=d.items.map(c=>{
+    const wa=WA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.o||c.r)+' ('+c.b+')');
+    return `<div class="rescard"><div style="flex:1"><div class="t">${c.t}</div><div class="meta">Réf : ${c.o||c.r} · ${c.b} · ${c.s?'🟢 Disponible':'Sur commande'}</div></div><div>${c.p?`<span class="price">${c.p} TND</span>`:'<small style="color:#6B7280">Prix sur demande</small>'}</div><a class="wa" target="_blank" href="${wa}">Commander</a></div>`;
+  }).join('');
+  const pages=Math.ceil(d.total/50);
+  document.getElementById('pager').innerHTML=pages>1?Array.from({length:Math.min(pages,15)},(_,i)=>`<button class="fambtn" style="display:inline-block;width:auto;padding:8px 14px;background:#1E293B;color:#fff;border:none;border-radius:8px;margin:3px;cursor:pointer" onclick="loadRefs(${i+1})">${i+1}</button>`).join(' '):'';
+  show(CAT);
+  window.scrollTo({top:document.getElementById('sel').offsetTop-20,behavior:'smooth'});
+}
+function pick(c){CAT=c;loadRefs(1)}
+loadTree();
+</script>
+</body>
+</html>

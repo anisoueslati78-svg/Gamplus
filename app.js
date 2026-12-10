@@ -1,0 +1,236 @@
+/* GAM+ site — i18n + catalogue + cart + search */
+const WA = "https://wa.me/21698466656";
+
+/* ---- product data (verified refs; prices shown as public indicative) ---- */
+const PRODUCTS = [
+ {id:1, fam:"Freinage", fr:"Plaquettes de frein avant", en:"Front brake pads", ar:"فحمات الفرامل الأمامية", oem:"1610489680", eq:"1682206780 · Valeo 301464A · TRW GDB2025 · ATE 13.0460-7202.2", veh:"Peugeot 208 I 1.2 VTi 82ch (2013-2019)", price:null, note:"Prix sur demande — mise à jour bientôt"},
+ {id:2, fam:"Filtration", fr:"Filtre à huile", en:"Oil filter", ar:"فلتر الزيت", oem:"152089599R", eq:"152085488R · Bosch F 026 407 176 · Purflux LS946", veh:"Renault Clio 4 / Captur / Sandero 1.5 dCi (K9K)", price:null, note:"Prix sur demande — mise à jour bientôt"},
+ {id:3, fam:"Distribution", fr:"Kit de distribution", en:"Timing belt kit", ar:"طقم توقيت المحرك", oem:"130C14613R", eq:"Gates KTB886 · Bosch 1 987 946 705 · SKF VKMA 06136", veh:"Renault Clio 4 1.5 dCi (K9K 612/626)", price:null, note:"Prix sur demande — mise à jour bientôt"},
+ {id:4, fam:"Freinage", fr:"Plaquettes de frein avant", en:"Front brake pads", ar:"فحمات الفرامل الأمامية", oem:"8-97947-571-0", eq:"8-98079-104-0 · Bosch 0 986 460 070 · Jurid 573467J · Remsa 1407.00", veh:"Isuzu D-Max 2.5 163ch TFS86 (2012-2019)", price:null, note:"Prix sur demande — mise à jour bientôt"}
+];
+
+/* ---- i18n ---- */
+const I18N = {
+ fr:{nav_home:"Accueil",nav_catalogue:"Catalogue",nav_about:"Qui sommes-nous",nav_pro:"Espace PRO",nav_contact:"Contact",
+ findus_title:"Nous trouver",shop_addr:"📍 Rue de France, Ben Arous — GAM+",shop_hours:"Lun–Sam : 08:00–18:00 · Dim : Fermé",shop_dir:"🧭 Itinéraire",open_now:"🟢 Ouvert maintenant",closed_now:"🔴 Fermé actuellement",
+ hero_title:"La bonne référence du premier coup — <em>au meilleur prix disponible</em>",
+ hero_sub:"GAM+ — Général Auto Moderne Plus : pièces de rechange origine & adaptable, comparées entre nos fournisseurs partenaires. Livraison Grand Tunis 24h · Régions 48h.",
+ tab_oem:"Réf. OEM",tab_model:"Modèle",tab_matricule:"Matricule / Carte grise",tab_vin:"VIN",
+ search_ph:"Ex : 1610489680 ou plaquettes…",search_btn:"Rechercher",
+ search_hint_oem:"Réf. constructeur ou équipementier (ex. 1610489680, Valeo 301464A)",
+ search_hint_model:"Ex : Clio 4, 208, D-Max…",search_hint_matricule:"Entrez votre matricule OU envoyez la photo de la carte grise sur WhatsApp — on vous répond avec la référence exacte.",
+ search_hint_vin:"17 caractères (ex. VF1RFB0056XXXXXXX)",
+ featured:"Pièces sélectionnées",see_all:"Voir tout le catalogue",principles_title:"Nos principes",
+ p1_t:"Précision de la référence",p1_d:"Chaque référence est vérifiée sur 2 sources indépendantes avant sa mise en ligne.",
+ p2_t:"Transparence des prix",p2_d:"Le prix affiché = le meilleur prix disponible chez nos fournisseurs + notre marge. Rien de caché.",
+ p3_t:"Rapidité 24h/48h",p3_d:"Grand Tunis en 24h, régions en 48h, confirmation WhatsApp avant expédition.",
+ p4_t:"Honnêteté commerciale",p4_d:"L'équité est le fondement de notre entreprise : pas de pièce douteuse, pas de promesse non tenue.",
+ partner_t:"🤝 Partenariat — la porte est ouverte",
+ partner_d:"Mécaniciens, magasins de pièces, garages, fournisseurs : vous voulez grandir avec nous ? Notre espace PRO (prix de gros) et nos contrats de partenariat vous attendent.",
+ partner_cta:"Découvrir le partenariat",cart:"Panier",order_wa:"Commander via WhatsApp",
+ cod_note:"Paiement à la livraison (COD) — confirmation par téléphone avant expédition.",
+ add:"Ajouter au panier",ask_wa:"Demander sur WhatsApp",empty_cart:"Votre panier est vide.",
+ total:"Total",results:"Résultats",no_results:"Aucun résultat — envoyez votre demande sur WhatsApp, on la trouve pour vous.",
+ more:"Plus de détails",catalogue_title:"Catalogue des pièces",matricule_btn:"Envoyer la photo sur WhatsApp",
+ vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp"},
+ ar:{nav_home:"الرئيسية",nav_catalogue:"الكتالوغ",nav_about:"من نحن",nav_pro:"فضاء المهنيين",nav_contact:"اتصل بنا",
+ findus_title:"موقعنا",shop_addr:"📍 شارع فرنسا، بن عروس — GAM+",shop_hours:"الاثنين–السبت: 08:00–18:00 · الأحد: مغلق",shop_dir:"🧭 الاتجاهات",open_now:"🟢 مفتوح الآن",closed_now:"🔴 مغلق الآن",
+ hero_title:"المرجع الصحيح من المرة الأولى — <em>بأرخص سعر متوفر</em>",
+ hero_sub:"GAM+ — قطع غيار أصلية ومعتمدة، مُقارنة بين موردينا. التوصيل: تونس الكبرى 24 ساعة · الولايات 48 ساعة.",
+ tab_oem:"مرجع OEM",tab_model:"الموديل",tab_matricule:"رقم اللوحة / البطاقة الرمادية",tab_vin:"رقم الهيكل VIN",
+ search_ph:"مثال: 1610489680 أو plaquettes…",search_btn:"بحث",
+ search_hint_oem:"مرجع المصنع أو المُكوِّن (مثال: 1610489680، Valeo 301464A)",
+ search_hint_model:"مثال: Clio 4، 208، D-Max…",search_hint_matricule:"أدخل رقم لوحتك أو أرسل صورة البطاقة الرمادية على واتساب — نجيبك بالمرجع الدقيق.",
+ search_hint_vin:"17 حرفًا",featured:"قطع مختارة",see_all:"عرض كل الكتالوغ",principles_title:"مبادئنا",
+ p1_t:"دقة المرجع",p1_d:"كل مرجع يُتحقق منه من مصدرين مستقلين قبل نشره.",
+ p2_t:"شفافية الأسعار",p2_d:"السعر المعروض = أرخص سعر متوفر عند موردينا + هامشنا. لا شيء مخفي.",
+ p3_t:"السرعة 24/48 ساعة",p3_d:"تونس الكبرى 24 ساعة، الولايات 48 ساعة، تأكيد واتساب قبل الشحن.",
+ p4_t:"صدق التجارة",p4_d:"العدل أساس عملنا: لا قطعة مشكوك فيها، ولا وعد لا نفي به.",
+ partner_t:"🤝 الشراكة — الباب مفتوح",
+ partner_d:"ميكانيكيون، محلات قطع، مرآبات، موردون: تريدون أن تكبروا معنا؟ فضاء PRO بأسعار الجملة وعقود الشراكة بانتظاركم.",
+ partner_cta:"اكتشف الشراكة",cart:"السلة",order_wa:"اطلب عبر واتساب",
+ cod_note:"الدفع عند الاستلام — تأكيد هاتفي قبل الشحن.",
+ add:"أضف إلى السلة",ask_wa:"اطلب عبر واتساب",empty_cart:"سلتك فارغة.",
+ total:"المجموع",results:"النتائج",no_results:"لا نتائج — أرسل طلبك على واتساب وسنجده لك.",
+ more:"تفاصيل أكثر",catalogue_title:"كتالوغ القطع",matricule_btn:"أرسل الصورة على واتساب",
+ vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب"},
+ en:{nav_home:"Home",nav_catalogue:"Catalogue",nav_about:"About us",nav_pro:"PRO area",nav_contact:"Contact",
+ findus_title:"Find us",shop_addr:"📍 Rue de France, Ben Arous — GAM+",shop_hours:"Mon–Sat: 08:00–18:00 · Sun: Closed",shop_dir:"🧭 Directions",open_now:"🟢 Open now",closed_now:"🔴 Closed now",
+ hero_title:"The right reference the first time — <em>at the best available price</em>",
+ hero_sub:"GAM+ — original & aftermarket spare parts, compared across our partner suppliers. Delivery: Grand Tunis 24h · Regions 48h.",
+ tab_oem:"OEM ref.",tab_model:"Model",tab_matricule:"Plate / Gray card",tab_vin:"VIN",
+ search_ph:"e.g. 1610489680 or plaquettes…",search_btn:"Search",
+ search_hint_oem:"Manufacturer or OEM reference (e.g. 1610489680, Valeo 301464A)",
+ search_hint_model:"e.g. Clio 4, 208, D-Max…",search_hint_matricule:"Enter your plate number OR send the gray card photo on WhatsApp — we reply with the exact reference.",
+ search_hint_vin:"17 characters",featured:"Selected parts",see_all:"See full catalogue",principles_title:"Our principles",
+ p1_t:"Reference accuracy",p1_d:"Every reference is verified on 2 independent sources before publication.",
+ p2_t:"Price transparency",p2_d:"Displayed price = best available supplier price + our margin. Nothing hidden.",
+ p3_t:"Speed 24h/48h",p3_d:"Grand Tunis 24h, regions 48h, WhatsApp confirmation before shipping.",
+ p4_t:"Business honesty",p4_d:"Fairness is the foundation of our company: no doubtful part, no broken promise.",
+ partner_t:"🤝 Partnership — the door is open",
+ partner_d:"Mechanics, parts shops, garages, suppliers: want to grow with us? Our PRO area (wholesale prices) and partnership contracts await you.",
+ partner_cta:"Discover the partnership",cart:"Cart",order_wa:"Order via WhatsApp",
+ cod_note:"Cash on delivery (COD) — phone confirmation before shipping.",
+ add:"Add to cart",ask_wa:"Ask on WhatsApp",empty_cart:"Your cart is empty.",
+ total:"Total",results:"Results",no_results:"No result — send your request on WhatsApp, we'll find it for you.",
+ more:"More details",catalogue_title:"Parts catalogue",matricule_btn:"Send the photo on WhatsApp",
+ vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp"}
+};
+let LANG = localStorage.getItem('gamplus_lang') || 'fr';
+
+function t(k){return (I18N[LANG] && I18N[LANG][k]) || I18N.fr[k] || k}
+function setLang(l){LANG=l;localStorage.setItem('gamplus_lang',l);applyI18n()}
+function applyI18n(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = (LANG==='ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll('.lang-sel button').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('l-'+LANG); if(btn)btn.classList.add('active');
+  const tabs=document.getElementById('search-tabs'); if(tabs) switchHint(tabs.querySelector('.active')?.dataset.tab||'oem');
+  if(document.getElementById('products')) loadProducts('products');
+}
+function initI18n(){applyI18n()}
+
+/* ---- search ---- */
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-\s.\u066c]/g,'')}
+function productMatches(p,f){
+  const hay=norm([p.fr,p.en,p.ar,p.oem,p.veh,p.fam,p.eq||''].join(' '));
+  const toks=norm(f).split(' ').filter(Boolean);
+  return toks.every(t=>hay.includes(t));
+}
+function switchHint(tab){
+  const h=document.getElementById('search-hint'); if(!h)return;
+  const map={oem:'search_hint_oem',model:'search_hint_model',matricule:'search_hint_matricule',vin:'search_hint_vin'};
+  h.innerHTML=t(map[tab]||'search_hint_oem');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#search-tabs button'); if(!b)return;
+  document.querySelectorAll('#search-tabs button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); switchHint(b.dataset.tab);
+});
+function doSearch(e){
+  e.preventDefault();
+  const tab=document.querySelector('#search-tabs .active')?.dataset.tab||'oem';
+  const q=(document.getElementById('search-input').value||'').trim();
+  if(!q)return false;
+  if(tab==='oem'||tab==='model'){
+    const url='catalogue.html?q='+encodeURIComponent(q)+'&mode='+tab;
+    window.location.href=url;
+  } else if(tab==='matricule'){
+    window.open(WA+'?text='+encodeURIComponent('Bonjour GAM+, matricule : '+q+' — je cherche la pièce exacte. السلام عليكم، رقم اللوحة: '+q),"_blank");
+  } else {
+    window.open(WA+'?text='+encodeURIComponent('Bonjour GAM+, VIN : '+q+' — référence exacte svp.'),"_blank");
+  }
+  return false;
+}
+
+/* ---- products ---- */
+function cardHTML(p){
+  const name = LANG==='en' ? (p.fr+' / '+p.en) : p.fr;
+  const veh = p.veh;
+  const price = p.price ? p.price+' TND' : '<small>'+p.note+'</small>';
+  const detail=encodeURIComponent('Bonjour GAM+, je demande : '+p.fr+' ('+p.en+') — réf. '+p.oem+' pour '+veh);
+  return `<div class="card" data-search="${(p.fr+' '+p.en+' '+p.oem+' '+p.veh+' '+p.fam+' '+p.ar).toLowerCase()}">
+    <span class="fam">${p.fam}</span>
+    <h3>${name}</h3>
+    <span class="badge">✓ 2 sources vérifiées</span>
+    <span class="ref">OEM : ${p.oem}</span>
+    <span class="veh">🚗 ${veh}</span>
+    <span class="price">${price}</span>
+    <div class="actions">
+      <button class="btn btn-add" onclick="addToCart(${p.id})">${t('add')}</button>
+      <a class="btn btn-wa" target="_blank" href="${WA}?text=${detail}">${t('ask_wa')}</a>
+    </div>
+  </div>`;
+}
+function liveCardHTML(r){
+  const price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
+  const stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
+  const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
+  return `<div class="card">
+    <span class="fam">${r.source||'live'}</span>
+    <h3>${r.title}</h3>
+    ${stock}
+    ${r.ref||r.reference?`<span class="ref">Réf : ${r.ref||r.reference}</span>`:''}
+    <span class="veh">🏷 ${r.brand||''}</span>
+    <span class="price">${price}</span>
+    <div class="actions">
+      <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Voir</a>
+      <a class="btn btn-add" onclick="addToCartRef('${esc(r.ref||r.reference)}','${esc(r.title)}','${esc(r.brand)}',${r.priceNum||0},'${esc(String(r.vehicles||'').slice(0,60))}')">🛒 Panier</a>
+      <a class="btn btn-wa" target="_blank" href="${WA}?text=${detail}">${t('ask_wa')}</a>
+    </div>
+  </div>`;
+}
+function fetchLive(filter,el){
+  const veh=new URLSearchParams(location.search).get('veh')||'';
+  fetch('/api/search?q='+encodeURIComponent(filter)+'&mode=ref'+(veh?'&veh='+encodeURIComponent(veh):''))
+    .then(r=>r.json())
+    .then(d=>{
+      const res=(d.results||[]).slice(0,24);
+      if(res.length){
+        el.innerHTML='<div class="empty-state"><b>'+res.length+' résultat(s) en direct de nos sources — demande sur WhatsApp pour commander :</b></div>'+res.map(liveCardHTML).join('');
+      }
+    }).catch(()=>{});
+}
+function loadProducts(containerId,filter){
+  const el=document.getElementById(containerId); if(!el)return;
+  let list=PRODUCTS;
+  if(filter) list=PRODUCTS.filter(p=>productMatches(p,filter));
+  if(filter) fetchLive(filter,el); // live refs always: static demo cards never short-circuit the real catalogue
+  if(!list.length && filter){
+    const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, je cherche : '+filter+' — référence et prix svp. السلام عليكم، نبحث على: '+filter+' — المرجع والسعر من فضلكم.');
+    el.innerHTML='<div class="empty-state">'+t('no_results')+'<br><small>'+filter+'</small><br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">'+t('ask_wa')+'</a></div>';
+    fetchLive(filter,el);
+    return;
+  }
+  el.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty-state">'+t('no_results')+'<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+WA+'">WhatsApp</a></div>';
+}
+
+/* ---- cart ---- */
+function getCart(){try{return JSON.parse(localStorage.getItem('gamplus_cart')||'[]')}catch(e){return[]}}
+function saveCart(c){localStorage.setItem('gamplus_cart',JSON.stringify(c));renderCartBadge()}
+function addToCart(id){const c=getCart();if(!c.includes(id))c.push(id);saveCart(c);openCart()}
+function addToCartRef(ref,title,brand,price,veh){
+  const c=getCart().filter(x=>typeof x==='object');
+  if(c.some(x=>x.ref===ref)) {openCart();return}
+  c.push({ref,title,brand:brand||'',price:price||null,veh:veh||''});
+  saveCart(c); openCart();
+}
+function removeFromCart(id){
+  const c=getCart().filter(x=>(typeof x==='object'?x.ref:x)!==id);
+  saveCart(c);renderCartItems();
+}
+function renderCartBadge(){const el=document.getElementById('cart-count');if(el)el.textContent=getCart().length}
+function openCart(){document.getElementById('cart-drawer').classList.add('open');renderCartItems()}
+function closeCart(){document.getElementById('cart-drawer').classList.remove('open')}
+function fmtPrice(v){return new Intl.NumberFormat('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}).format(v)+' TND'}
+function esc(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+function renderCartItems(){
+  const box=document.getElementById('cart-items');if(!box)return;
+  const c=getCart();
+  if(!c.length){box.innerHTML='<div class="empty-state">'+t('empty_cart')+'</div>';document.getElementById('cart-total').textContent='';return}
+  let total=0;
+  box.innerHTML=c.map(x=>{
+    if(typeof x==='object'){
+      if(x.price)total+=x.price;
+      return `<div class="cart-item"><div><strong>${x.title}</strong><br><small>${x.brand} · réf. ${x.ref}${x.veh?' · '+x.veh:''}</small></div><button onclick="removeFromCart('${esc(x.ref)}')">✕</button></div>`;
+    }
+    const p=PRODUCTS.find(y=>y.id===x); if(!p)return '';
+    return `<div class="cart-item"><div><strong>${p.fr}</strong><br><small>${p.oem} · ${p.veh}</small></div><button onclick="removeFromCart(${p.id})">✕</button></div>`;
+  }).join('');
+  document.getElementById('cart-total').textContent = t('total')+' : '+c.length+' article(s)'+(total?' — '+fmtPrice(total)+' (indicatif)':'');
+}
+function checkoutWhatsApp(){
+  const c=getCart();
+  if(!c.length)return;
+  const name=document.getElementById('cust-name')?.value||'';
+  const veh=document.getElementById('cust-veh')?.value||'';
+  let total=0;
+  const lines=c.map(x=>{
+    if(typeof x==='object'){ if(x.price)total+=x.price; return '• '+x.title+' — marque '+(x.brand||'?')+' — réf. '+x.ref+(x.price?' ('+fmtPrice(x.price)+' indicatif)':''); }
+    const p=PRODUCTS.find(y=>y.id===x); return p?'• '+p.fr+' — réf. '+p.oem:'';
+  }).filter(Boolean).join('\n');
+  const msg='🛒 Commande GAM+\n'+(name?'Nom : '+name+'\n':'')+(veh?'Véhicule : '+veh+'\n':'')+lines+(total?'\nTotal indicatif : '+fmtPrice(total):'')+'\n— Paiement à la livraison (COD)\n— Prix confirmés avant facturation';
+  window.open(WA+'?text='+encodeURIComponent(msg),'_blank');
+}
