@@ -65,7 +65,7 @@ export async function onRequestGet({params}){
   const T=tree();
   const models=T[brand];
   if(!models){
-    return new Response(head+`<div class="hero"><h1>Marque introuvable</h1><p>Voir toutes les marques sur la <a style="color:var(--orange)" href="/browse.html">liste des marques</a>.</p></div>`+foot,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=86400'}});
+    return new Response(head+`<div class="hero"><h1>Marque introuvable</h1><p>Voir toutes les marques sur la <a style="color:var(--orange)" href="/browse.html">liste des marques</a>.</p></div>`+foot,{status:404,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   }
   const pops=POPULAR.filter(b=>b!==brand&&T[b]).map(b=>`<a class="mdl" href="/marque/${encodeURIComponent(b)}"><b>${esc(b)}</b><span class="go">Voir ›</span></a>`).join('');
   const mdlRows=Object.entries(models).map(([m,types])=>{
