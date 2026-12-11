@@ -99,7 +99,7 @@ export async function onRequestGet({ request }) {
         const groups = Object.entries(famsMeta).map(([g, mm]) => {
           const byLabel = {};
           for (const [f, n] of mm.entries()) {
-            const label = (sm && sm[g]) ? Object.keys(sm).find(k => sm[k].includes(f)) || f : f;
+            const label = (sm && sm[g]) ? Object.keys(sm[g]).find(k => sm[g][k].includes(f)) || f : f;
             byLabel[label] = (byLabel[label] || 0) + n;
           }
           const so = (smOrder && smOrder[g]) || [];
