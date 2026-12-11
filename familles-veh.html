@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Familles de pièces — GAM+</title>
+<title>Familles moyennes — GAM+</title>
 <meta name="description" content="Choisissez la famille de pièces pour votre véhicule — freinage, filtration, suspension… GAM+ Ben Arous.">
 <style>
 :root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
@@ -43,7 +43,7 @@ footer a{color:#fff;text-decoration:none}
 </div></header>
 <main>
   <div class="crumb"><a href="/">Accueil</a> › <a href="vehicule2.html">Mon véhicule</a> › <span>Familles</span></div>
-  <h1>🧰 Familles de pièces pour votre véhicule</h1>
+  <h1>🧰 Familles moyennes pour votre véhicule</h1>
   <div class="vehline" id="vehline">Chargement…</div>
   <div id="groups"><div class="loading">⏳ Analyse du catalogue pour votre véhicule…</div></div>
 </main>
@@ -71,7 +71,7 @@ document.getElementById('vehline').textContent='🚗 '+veh;
           <b>${g.g}</b><span class="tot">${g.total} réf.</span>
         </div>
         <div class="grp-b">
-          ${g.fams.map(f=>`<div class="fam"><a href="catalogue.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(f.c)}">${f.c}</a><span class="n">${f.n} réf.</span><span class="go">›</span></div>`).join('')}
+          ${g.fams.map(f=>`<div class="fam"><a href="famille.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(f.c)}">${f.c}</a><span class="n">${f.n} réf.</span><span class="go">›</span></div>`).join('')}
         </div>
       </div>`).join('');
     el.insertAdjacentHTML('beforeend',`<p style="font-size:.8rem;color:#6B7280;margin-top:10px">Total : ${d.total} référence(s) compatible(s) avec ${veh} — comptage catalogue GAM+ vérifié.</p>`);
