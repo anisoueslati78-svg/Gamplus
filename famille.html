@@ -53,6 +53,9 @@ document.title='Petites familles : '+cat+' — GAM+';
 const RULES=[
   [/\bavant\b/i,'avant'],[/\barri(è|e)re\b/i,'arrière'],[/\bgauche\b/i,'gauche'],
   [/\bdroite\b/i,'droite'],[/\bkit d.accessoires\b/i,'kit accessoires'],
+  [/\bkit disque.+plaquette|disque.+et.+plaquette/i,'kit disques+plaquettes'],
+  [/\bkit de r(é|e)paration\b/i,'kit réparation'],[/\bajusteur\b/i,'ajusteur'],
+  [/\bressort\b/i,'ressort'],[/\bfrein à main\b/i,'frein à main'],
   [/\bjeu de\b/i,'jeu'],[/\bcapteur\b/i,'capteur'],[/\bc(â|a)ble\b/i,'câble']
 ];
 function petiteLabel(title,fam){
@@ -82,12 +85,14 @@ function petiteLabel(title,fam){
       const pos=l=>l.includes('avant')?0:l.includes('arrière')?1:l.includes('kit')?2:l.includes('générique')?9:5;
       return pos(a)-pos(b)||groups[b].length-groups[a].length;
     });
-    el.innerHTML=order.map(lab=>{
+    const LIMIT=5;
+    el.innerHTML=order.map((lab,i)=>{
       const g=groups[lab];
-      const q=lab.includes('— avant')?'avant':lab.includes('— arrière')?'arrière':lab.includes('— gauche')?'gauche':lab.includes('— droite')?'droite':'';
+      const q=lab.includes('— avant')?'avant':lab.includes('— arrière')?'arrière':lab.includes('— gauche')?'gauche':lab.includes('— droite')?'droite':lab.includes('— frein à main')?'frein à main':'';
       const href='catalogue.html?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat)+(q?'&q='+encodeURIComponent(q):'');
-      return '<div class="pf"><b><a href="'+href+'">'+lab+'</a></b><span class="n">'+g.length+' réf.</span><span class="go">›</span></div>';
-    }).join('');
+      const hide=i>=LIMIT?' style="display:none" class="pf-more"':'';
+      return '<div class="pf"'+(i>=LIMIT?' data-more="1"':'')+'><b><a href="'+href+'">'+lab+'</a></b><span class="n">'+g.length+' réf.</span><span class="go">›</span></div>';
+    }).join('')+(order.length>LIMIT?'<div class="voirplus" id="voirplus" style="text-align:center;margin:14px 0"><button onclick="document.querySelectorAll(\'.pf[data-more]\').forEach(e=>e.style.display=\'flex\');this.parentNode.remove()" style="background:#fff;border:1px solid #D1D5DB;border-radius:10px;padding:11px 22px;font-weight:800;color:#1E3A8A;cursor:pointer;font-size:.95rem">› Voir plus ('+(order.length-LIMIT)+')</button></div>':'');
     el.insertAdjacentHTML('beforeend','<p style="font-size:.8rem;color:#6B7280;margin-top:10px">Total : '+items.length+' référence(s) — comptage catalogue GAM+ vérifié.</p>');
   }catch(e){
     el.innerHTML='<div class="loading">Erreur de chargement — réessayez.</div>';
