@@ -63,7 +63,12 @@ export async function onRequestGet({ request }) {
           });
         }
       }
-      if (vcat) items = items.filter(c => (c.c || '') === vcat || (c.cgrp || '') === vcat);
+      if (vcat) {
+        const { sm } = famSmallCfg();
+        const moySources = sm && sm[Object.keys(sm).find(k => Object.keys(sm[k]).includes(vcat))];
+        const sources = moySources ? moySources[vcat] : null;
+        items = items.filter(c => sources ? sources.includes(c.c || '') : ((c.c || '') === vcat || (c.cgrp || '') === vcat));
+      }
       if (words.length) items = items.filter(c => words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase().includes(stem(w))));
       // enrich via compat_map: refs whose verified compat includes the base model
       // (gated: skip when index already returned 48 — saves CPU on the 503 guard)
@@ -83,7 +88,8 @@ export async function onRequestGet({ request }) {
           if (!BYREF) BYREF = new Map(cat.map(c => [normRef(c.r), c]));
       const byRef = BYREF;
           const extraItems = extra.map(r => byRef.get(r)).filter(Boolean);
-          for (const c of extraItems) { if (words.length && !words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '')).toLowerCase().includes(stem(w)))) continue; items.push(c); }
+          const catOk = c => sources ? sources.includes(c.c || '') : (vcat ? ((c.c || '') === vcat || (c.cgrp || '') === vcat) : true);
+          for (const c of extraItems) { if (!catOk(c)) continue; if (words.length && !words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '')).toLowerCase().includes(stem(w)))) continue; items.push(c); }
           if (extraItems.length) sources.push('Compat vérifiée (+' + extraItems.length + ' réf)');
         }
         }
