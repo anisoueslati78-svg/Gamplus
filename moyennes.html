@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familles moyennes — GAM+</title>
+<meta name="description" content="Familles moyennes de pièces — choisissez la sous-famille : plaquettes, disques, hydraulique… GAM+ Ben Arous.">
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.2rem}.brand span{color:var(--orange)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.crumb{font-size:.85rem;color:#6B7280;margin:6px 0 14px}
+.crumb a{color:var(--navy);text-decoration:none;font-weight:700}
+h1{color:var(--navy-dark);font-size:1.25rem;margin-bottom:4px}
+.sub{color:#6B7280;font-size:.9rem;margin-bottom:16px}
+.moy{background:#fff;border-radius:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(15,23,42,.08);display:flex;align-items:center;gap:14px;padding:16px;border-left:4px solid var(--navy)}
+.moy .ic{font-size:1.6rem}
+.moy b{flex:1;color:#111827;font-size:1.02rem;text-decoration:none}
+.moy b a{color:#111827;text-decoration:none}
+.moy .n{background:var(--navy);color:#fff;border-radius:10px;padding:3px 10px;font-size:.8rem;font-weight:700}
+.moy .go{color:var(--orange);font-weight:800}
+.loading{text-align:center;padding:40px;color:#6B7280}
+footer{background:var(--navy-dark);color:#94A3B8;text-align:center;padding:16px;font-size:.85rem;margin-top:24px}
+footer a{color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <a class="logo-wrap" href="/"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></a>
+  <nav><a style="color:#fff;text-decoration:none" href="catalogue.html">Catalogue</a></nav>
+</div></header>
+<main>
+  <div class="crumb"><a href="/">Accueil</a> › <span id="crumb-fam">…</span> › <span>Familles moyennes</span></div>
+  <h1 id="h1">🧰 Familles moyennes</h1>
+  <div class="sub" id="sub">Aucun véhicule sélectionné — la compatibilité s\u2019affiche dans chaque pièce. <a href="vehicule2.html">Identifier mon véhicule ›</a></div>
+  <div id="list"><div class="loading">⏳ Chargement des familles moyennes…</div></div>
+</main>
+<footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
+<script>
+window.WA=window.WA||'https://wa.me/21698466656';
+const cat=new URLSearchParams(location.search).get('cat')||'Freinage';
+document.getElementById('crumb-fam').textContent=cat;
+document.getElementById('h1').textContent='🧰 '+cat+' — Familles moyennes';
+document.title='Familles moyennes : '+cat+' — GAM+';
+(async()=>{
+  const el=document.getElementById('list');
+  try{
+    let cfg=null,d=null;
+    for(let a=0;a<3&&(!cfg||!d);a++){
+      try{ if(!cfg){ const r=await fetch('/api/fammap'); if(r.ok) cfg=await r.json(); }
+           const r2=await fetch('/api/search?cat='+encodeURIComponent(cat)+'&groups=1'); if(r2.ok) d=await r2.json(); }catch(e){}
+      if(!cfg||!d) await new Promise(r=>setTimeout(r,600*(a+1)));
+    }
+    if(!d||!d.groups||!d.groups.length){
+      el.innerHTML='<div class="loading">Aucune famille indexée pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
+      return;
+    }
+    const sm=(cfg&&cfg.sm&&cfg.sm[cat])||{};
+    const so=(cfg&&cfg.smOrder&&cfg.smOrder[cat])||[];
+    const sidx=f=>{const i=so.indexOf(f);return i<0?999:i;};
+    // build moyennes: merge raw familles per sm config
+    const byLabel={};
+    for(const g of d.groups){
+      if(g.g!==cat) continue;
+      for(const f of g.fams){
+        const label=Object.keys(sm).find(k=>sm[k].includes(f.c))||f.c;
+        byLabel[label]=(byLabel[label]||0)+f.n;
+      }
+    }
+    if(!Object.keys(byLabel).length){ for(const g of d.groups){ if(g.g===cat) continue; } }
+    let entries=Object.entries(byLabel);
+    if(!entries.length){ // family without sm config: show its raw familles directly
+      for(const g of d.groups){ for(const f of g.fams){ byLabel[f.c]=(byLabel[f.c]||0)+f.n; } }
+      entries=Object.entries(byLabel);
+    }
+    entries.sort((a,b)=>sidx(a[0])-sidx(b[0])||b[1]-a[1]);
+    el.innerHTML=entries.map(([label,n])=>{
+      const href='famille.html?cat='+encodeURIComponent(label);
+      return '<div class="moy"><span class="ic">🔩</span><b><a href="'+href+'">'+label+'</a></b><span class="n">'+n+' réf.</span><span class="go">›</span></div>';
+    }).join('');
+    el.insertAdjacentHTML('beforeend','<p style="font-size:.8rem;color:#6B7280;margin-top:10px">Total : '+d.total+' référence(s) — comptage catalogue GAM+ vérifié.</p>');
+  }catch(e){
+    el.innerHTML='<div class="loading">Erreur de chargement — réessayez.</div>';
+  }
+})();
+</script>
+</body>
+</html>

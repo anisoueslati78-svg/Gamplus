@@ -46,8 +46,8 @@ footer a{color:#fff;text-decoration:none}
 window.WA=window.WA||'https://wa.me/21698466656';
 const P=new URLSearchParams(location.search);
 const veh=P.get('veh')||'', cat=P.get('cat')||'';
-document.getElementById('vehline').textContent='🚗 '+veh+' — '+cat;
-document.getElementById('crumb-back').href='familles-veh.html?veh='+encodeURIComponent(veh);
+document.getElementById('vehline').textContent=(veh?'🚗 '+veh+' — ':'')+cat;
+document.getElementById('crumb-back').href=veh?('familles-veh.html?veh='+encodeURIComponent(veh)):'moyennes.html?cat='+encodeURIComponent(cat);
 document.title='Petites familles : '+cat+' — GAM+';
 // petite-famille rules: positional words split the moyenne family
 const RULES=[
@@ -67,7 +67,7 @@ function petiteLabel(title,fam){
   try{
     let d=null;
     for(let a=0;a<3&&!d;a++){
-      try{ const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat)+'&q=');
+      const u=(veh?'/api/search?veh='+encodeURIComponent(veh):'/api/search')+'&cat='+encodeURIComponent(cat)+'&q=';
         if(r.ok) d=await r.json(); }catch(e){}
       if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
     }

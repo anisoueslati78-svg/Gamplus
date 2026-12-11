@@ -161,6 +161,28 @@ export async function onRequestGet({ request }) {
       return json({ results, sources, groupTotal: inG.length });
     } catch (e) { /* fallthrough */ }
   }
+  // cat-only browse (no veh, no q): index refs of a big family or moyenne — powers moyennes.html
+  if (!q && vcat) {
+    try {
+      const cat = loadCatalogue();
+      const { sm } = famSmallCfg();
+      const bigKey = Object.keys(sm).find(k => k === vcat);
+      const moyKey = bigKey ? null : Object.keys(sm).find(k => Object.keys(sm[k]).includes(vcat));
+      const sources = moyKey ? sm[moyKey][vcat] : null;
+      const items = cat.filter(c => bigKey ? (FM2()[c.c || ''] || 'Autres pièces') === vcat : sources ? sources.includes(c.c || '') : ((c.c || '') === vcat || (c.cgrp || '') === vcat));
+      function FM2() { return loadFamMeta(); }
+      if (wantGroups) {
+        const FM = FM2();
+        const famsMeta = {};
+        for (const c of items) { const m = FM[c.c || ''] || 'Autres pièces'; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
+        const ord = famOrder();
+        const oidx = g => { const i = ord.indexOf(g); return i < 0 ? 999 : i; };
+        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
+        return json({ vehicle: '', total: items.length, groups });
+      }
+      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande', priceNum: c.p || 0, inStock: !!c.s, stock: !!c.s, brand: c.b, vehicles: c.v || '' })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
+    } catch (e) { /* fallthrough */ }
+  }
   if (!q) return json({ results: [], sources: [] });
   const mode = url.searchParams.get('mode') || 'ref';
   // --- our catalogue (bundled, 170k+ refs) — exact/norm-ref match first ---

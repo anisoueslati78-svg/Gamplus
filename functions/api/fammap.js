@@ -1,5 +1,6 @@
-// GET /api/fammap — { map: {famille: grande}, order: [grandes] } for client-side breadcrumbs
-import { loadFamMeta, famOrder } from '../famille_meta.mjs';
+// GET /api/fammap — taxonomy config for client pages: map, order, sm, smOrder
+import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
 export function onRequestGet() {
-  return Response.json({ map: loadFamMeta(), order: famOrder() });
+  const { sm, smOrder } = famSmallCfg();
+  return Response.json({ map: loadFamMeta(), order: famOrder(), sm: sm || {}, smOrder: smOrder || {} });
 }
