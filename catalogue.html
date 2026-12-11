@@ -169,10 +169,11 @@ function filterCatalogue(){loadProducts('products',document.getElementById('filt
 <script>
 (function(){
   const veh=new URLSearchParams(location.search).get('veh');
+  const cat=new URLSearchParams(location.search).get('cat');
   if(!veh)return;
   const el=document.getElementById('products');
-  el.innerHTML='<div class="empty-state"><b>🚗 Pièces compatibles : '+veh+'</b></div><div id="veh-live"></div>';
-  fetch('/api/search?veh='+encodeURIComponent(veh)+'&q=')
+  el.innerHTML='<div class="empty-state"><b>🚗 '+veh+(cat?' — '+cat:'')+'</b>'+(cat?' <a style="color:var(--navy);font-weight:700" href="familles-veh.html?veh='+encodeURIComponent(veh)+'">← toutes les familles</a>':'')+'</div><div id="veh-live"></div>';
+  fetch('/api/search?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat||'')+'&q=')
     .then(r=>r.json()).then(d=>{
       const res=(d.results||[]).slice(0,48);
       const box=document.getElementById('veh-live');

@@ -27,6 +27,8 @@ export async function onRequestGet({ request }) {
   const q = (url.searchParams.get('q') || '').trim();
   const group = (url.searchParams.get('group') || '').trim().toLowerCase();
   const veh = (url.searchParams.get('veh') || '').trim();
+  const vcat = (url.searchParams.get('cat') || '').trim();
+  const wantGroups = url.searchParams.get('groups') === '1';
   const mode0 = url.searchParams.get('mode') || 'ref';
   const results = [];
   const sources = [];
@@ -58,6 +60,7 @@ export async function onRequestGet({ request }) {
           });
         }
       }
+      if (vcat) items = items.filter(c => (c.c || '') === vcat || (c.cgrp || '') === vcat);
       if (words.length) items = items.filter(c => words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase().includes(stem(w))));
       // enrich via compat_map: refs whose verified compat includes the base model
       // (gated: skip when index already returned 48 — saves CPU on the 503 guard)
@@ -82,6 +85,13 @@ export async function onRequestGet({ request }) {
         }
         }
       } catch (e) { /* compat skip */ }
+      if (wantGroups) {
+        // meta group via fg index into FAMS
+        let famsMeta = {};
+        for (const c of items) { const m = (typeof c.fg === 'number' && FAMS[c.fg]) ? FAMS[c.fg] : (c.cgrp || 'Autres'); if (!m) continue; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
+        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>b.total-a.total);
+        return json({ vehicle: veh, total: items.length, groups });
+      }
       items = items.slice(0, 48);
       sources.push('GAM+ Catalogue — véhicule (' + items.length + ' réf compatibles)');
       for (const c of items) {
