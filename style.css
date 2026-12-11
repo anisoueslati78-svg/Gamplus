@@ -1,0 +1,7 @@
+/* vehicule bar + compatibility card */
+#veh-bar .vehcompat{background:#FFF7E6;border:1px solid #FDE68A;border-radius:12px;max-width:1100px;margin:10px auto 0;padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#veh-bar .vehcompat-txt{flex:1;min-width:200px;font-size:.9rem;color:#374151}
+#veh-bar .vehcompat-btn{background:var(--navy,#1E3A8A);color:#fff;font-weight:800;padding:11px 18px;border-radius:10px;text-decoration:none;font-size:.9rem;white-space:nowrap}
+#veh-bar .vehbar{background:#0F172A;color:#E5E7EB;max-width:1100px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:14px;font-size:.88rem;border-radius:0 0 12px 12px;flex-wrap:wrap}
+#veh-bar .vehbar b{color:#fff}
+#veh-bar .vehbar a{color:#F59E0B;text-decoration:none;font-weight:700}

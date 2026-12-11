@@ -234,3 +234,21 @@ function checkoutWhatsApp(){
   const msg='🛒 Commande GAM+\n'+(name?'Nom : '+name+'\n':'')+(veh?'Véhicule : '+veh+'\n':'')+lines+(total?'\nTotal indicatif : '+fmtPrice(total):'')+'\n— Paiement à la livraison (COD)\n— Prix confirmés avant facturation';
   window.open(WA+'?text='+encodeURIComponent(msg),'_blank');
 }
+/* ===== vehicule bar + compatibility card (Oscaro-style) — injecté global ===== */
+(function(){
+  function vehBarInit(){
+    const hdr=document.querySelector('header');
+    if(!hdr||document.getElementById('veh-bar'))return;
+    const bar=document.createElement('div');bar.id='veh-bar';hdr.insertAdjacentElement('afterend',bar);
+    function render(){
+      let v=null;try{v=localStorage.getItem('gamplus_veh')}catch(e){}
+      if(!v){
+        bar.innerHTML='<div class="vehcompat"><div class="vehcompat-txt">🚗 <b>Assurez la compatibilité des pièces</b> en identifiant votre véhicule.</div><a href="vehicule2.html" class="vehcompat-btn">Identifier mon véhicule</a></div>';
+      }else{
+        bar.innerHTML='<div class="vehbar"><span>🚗 Votre véhicule : <b>'+v+'</b></span><a href="familles-veh.html?veh='+encodeURIComponent(v)+'">Voir les familles ›</a><a href="vehicule2.html">changer</a></div>';
+      }
+    }
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vehBarInit);else vehBarInit();
+})();
