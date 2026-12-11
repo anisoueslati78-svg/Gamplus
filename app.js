@@ -163,7 +163,11 @@ function liveCardHTML(r){
   </div>`;
 }
 function fetchLive(filter,el){
-  const veh=new URLSearchParams(location.search).get('veh')||'';
+  const P=new URLSearchParams(location.search);
+  const veh=P.get('veh')||'';
+  const cat=P.get('cat')||'';
+  // when browsing inside a famille (cat present), the veh+cat call is authoritative — no generic live fetch
+  if(cat)return;
   fetch('/api/search?q='+encodeURIComponent(filter)+'&mode=ref'+(veh?'&veh='+encodeURIComponent(veh):''))
     .then(r=>r.json())
     .then(d=>{
