@@ -95,7 +95,7 @@ function printFiche(PD){
 </script>
 <script>
 
-fetch('/api/fammap').then(r=>r.json()).then(d=>{window.__FAMMAP=d.map}).catch(()=>{});
+window.__FAMMAP_P=fetch('/api/fammap').then(r=>r.json()).then(d=>{window.__FAMMAP=d.map}).catch(()=>{});
 const PWA='https://wa.me/21698466656';
 const ref=new URLSearchParams(location.search).get('ref')||'';
 const fmtP=v=>new Intl.NumberFormat('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}).format(v)+' TND';
@@ -137,7 +137,12 @@ function rowEq(c){
   const famGr=(window.__FAMMAP&&window.__FAMMAP[h.c])||null;
   const gLink=famGr?` › <a href="familles.html?cat=${encodeURIComponent(famGr)}">${famGr}</a>`:'';
   const mLink=h.c?` › <a href="${pveh?'famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c):'catalogue.html?cat='+encodeURIComponent(h.c)}">${h.c}</a>`:'';
-  const crumb=`<div class="crumbs"><a href="/">🏠 Accueil</a>${gLink}${mLink} › ${h.t}</div>`;
+  const buildCrumb=(famGr)=>`<div class="crumbs"><a href="/">🏠 Accueil</a>${famGr?` › <a href="familles.html?cat=${encodeURIComponent(famGr)}">${famGr}</a>`:''}${h.c?` › <a href="${pveh?'famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c):'catalogue.html?cat='+encodeURIComponent(h.c)}">${h.c}</a>`:''} › ${h.t}</div>`;
+  const crumb=buildCrumb(famGr);
+  if(window.__FAMMAP_P&&!famGr) window.__FAMMAP_P.then(()=>{
+    const fg=(window.__FAMMAP&&window.__FAMMAP[h.c])||null;
+    if(fg){ const el=document.querySelector('.crumbs'); if(el) el.outerHTML=buildCrumb(fg); }
+  });
   m.innerHTML=`
   ${crumb}
   <div class="card"><div class="top">
