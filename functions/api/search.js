@@ -4,7 +4,7 @@ import { readFileSync } from 'fs';
 import { gunzipSync } from 'zlib';
 import { IDX_B64, FAMS } from '../catalogue_index.mjs';
 import { COMPAT_B64 } from '../compat_map.mjs';
-import { loadFamMeta, famOrder } from '../famille_meta.mjs';
+import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
 
 let CAT = null; // our catalogue index: array of {r,t,b,s,id}
 function loadCatalogue() {
@@ -23,6 +23,8 @@ function loadCompat() {
   return COMPAT;
 }
 
+const SYNONYMS = { patin: 'plaquette', patins: 'plaquette', plaquettes: 'plaquette' };
+
 export async function onRequestGet({ request }) {
   const url = new URL(request.url);
   const q = (url.searchParams.get('q') || '').trim();
@@ -38,7 +40,7 @@ export async function onRequestGet({ request }) {
     try {
       const cat = loadCatalogue();
       const vl = veh.toLowerCase();
-      const words = q ? q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3).map(w => w.replace(/s$/, '')) : [];
+      const words = q ? q.toLowerCase().split(/[^a-z0-9\u00c0-\u017f]+/).filter(w => w.length >= 3).map(w => { w = w.replace(/s$/, ''); return SYNONYMS[w] || w; }) : [];
       const stem = w => w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w);
       // veh is a full type e.g. "RENAULT CLIO IV (BH_) 1.2 16V"; compat stored as model e.g. "RENAULT CLIO IV (BH_)"
       const vn = veh.toUpperCase().replace(/\s+/g, ' ').trim();
@@ -93,7 +95,18 @@ export async function onRequestGet({ request }) {
         for (const c of items) { const m = FM[c.c || ''] || 'Autres pièces'; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
         const ord = famOrder();
         const oidx = g => { const i = ord.indexOf(g); return i < 0 ? 999 : i; };
-        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
+        const { sm, smOrder } = famSmallCfg();
+        const groups = Object.entries(famsMeta).map(([g, mm]) => {
+          const byLabel = {};
+          for (const [f, n] of mm.entries()) {
+            const label = (sm && sm[g]) ? Object.keys(sm).find(k => sm[k].includes(f)) || f : f;
+            byLabel[label] = (byLabel[label] || 0) + n;
+          }
+          const so = (smOrder && smOrder[g]) || [];
+          const sidx = f => { const i = so.indexOf(f); return i < 0 ? 999 : i; };
+          const fams = Object.entries(byLabel).map(([c, n]) => ({ c, n })).sort((a, b) => sidx(a.c) - sidx(b.c) || b.n - a.n);
+          return { g, total: fams.reduce((a, f) => a + f.n, 0), fams };
+        }).sort((a, b) => oidx(a.g) - oidx(b.g) || b.total - a.total);
         return json({ vehicle: veh, total: items.length, groups });
       }
       items = items.slice(0, 48);
