@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familles moyennes — GAM+</title>
+<style>
+:root{--navy:#1E3A8A;--navy-dark:#0F172A;--orange:#F59E0B;--gray:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#374151;background:var(--gray)}
+header{background:var(--navy-dark);color:#fff;position:sticky;top:0;z-index:100}
+.topbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{height:42px;border-radius:6px}
+.brand{font-weight:800;font-size:1.2rem}
+.brand span{color:var(--orange)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.crumb{font-size:.85rem;color:#6B7280;margin:6px 0 14px}
+.crumb a{color:var(--navy);text-decoration:none;font-weight:700}
+h1{color:var(--navy-dark);font-size:1.25rem;margin-bottom:4px}
+.vehline{color:#6B7280;font-size:.9rem;margin-bottom:16px}
+.fam{background:#fff;border-radius:12px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.fam a{color:#111827;text-decoration:none;font-weight:700;flex:1}
+.fam .n{color:#6B7280;font-size:.85rem;margin-right:10px}
+.fam .go{color:var(--orange);font-weight:800}
+.loading{text-align:center;padding:40px;color:#6B7280}
+footer{background:var(--navy-dark);color:#94A3B8;text-align:center;padding:16px;font-size:.85rem;margin-top:24px}
+footer a{color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <a class="logo-wrap" style="text-decoration:none;color:#fff" href="/"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></a>
+  <nav><a style="color:#fff;text-decoration:none" href="catalogue.html">Catalogue</a></nav>
+</div></header>
+<main>
+  <div class="crumb"><a href="/">Accueil</a> › <a href="vehicule2.html">Mon véhicule</a> › <a id="crumb-back" href="#">Familles</a> › <span id="crumb-fam">…</span></div>
+  <h1 id="h1">… — Familles moyennes</h1>
+  <div class="vehline" id="vehline">Chargement…</div>
+  <div id="fams"><div class="loading">⏳ Chargement…</div></div>
+</main>
+<footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
+<script>
+const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'🧽','Amortissement & Suspension':'🔧','Transmission, Embrayage & Direction':'🔩','Électricité & Éclairage':'💡','Carrosserie / Vitres / Peinture':'🚗','Climatisation':'❄️','Pneus & Roue':'🛞','Échappement':'💨','Joints et Étanchéité':'💧','Accessoires, Outillage & Entretien':'🧰','Autres pièces':'📦'};
+(async()=>{
+  const P=new URLSearchParams(location.search);
+  const veh=P.get('veh')||'';
+  const cat=P.get('cat')||'Freinage';
+  document.getElementById('vehline').textContent='🚗 '+veh;
+  document.getElementById('crumb-fam').textContent=cat;
+  document.getElementById('crumb-back').href='grandes-veh.html?veh='+encodeURIComponent(veh);
+  document.getElementById('h1').textContent=(ICONS[cat]||'🔩')+' '+cat+' — Familles moyennes';
+  document.title='Familles moyennes : '+cat+' — GAM+';
+  const el=document.getElementById('fams');
+  if(!veh){el.innerHTML='<div class="loading">Aucun véhicule — revenez à <a href="vehicule2.html">Mon véhicule</a>.</div>';return;}
+  let d=null;
+  for(let a=0;a<3&&!d;a++){
+    try{ const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&groups=1');
+      if(r.ok) d=await r.json(); }catch(e){}
+    if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
+  }
+  const grp=(d&&d.groups||[]).find(g=>g.g===cat);
+  if(!grp||!grp.fams||!grp.fams.length){
+    el.innerHTML='<div class="loading">Aucune pièce « '+cat+' » indexée pour ce véhicule pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
+    return;
+  }
+  el.innerHTML=grp.fams.map(f=>`<div class="fam">
+    <a href="famille.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(f.c)}">${f.c}</a>
+    <span class="n">${f.n} réf.</span><span class="go">›</span></div>`).join('')
+    +`<p style="font-size:.8rem;color:#6B7280;margin-top:10px">Total : ${grp.total} référence(s) — comptage catalogue GAM+ vérifié.</p>`;
+})();
+</script>
+</body>
+</html>
