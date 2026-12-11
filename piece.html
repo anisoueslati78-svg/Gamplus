@@ -141,7 +141,7 @@ function rowEq(c){
   m.innerHTML=`
   ${crumb}
   <div class="card"><div class="top">
-    ${h.img?`<img class="pic" src="${h.img}" alt="${h.t}" onerror="this.outerHTML='<div class=picwrap><span class=ph-ic>${famIc[0]}</span><span class=ph-t>${h.t}</span><span style=font-size:.7rem>Photo disponible sur demande — WhatsApp 98 466 656</span></div>'">`:`<div class="picwrap"><span class="ph-ic">${famIc[0]}</span><span class="ph-t">${h.t}</span><span style="font-size:.7rem">Photo disponible sur demande — WhatsApp 98 466 656</span></div>`}
+    ${h.img?`<img class="pic" src="${h.img}" alt="${(h.t||'').replace(/'/g,'’')}" onerror="this.outerHTML='<div class=picwrap><span class=ph-ic>${famIc[0]}</span><span class=ph-t>${(h.t||'').replace(/'/g,'’')}</span><span style=font-size:.7rem>Photo disponible sur demande — WhatsApp 98 466 656</span></div>'">`:`<div class="picwrap"><span class="ph-ic">${famIc[0]}</span><span class="ph-t">${h.t}</span><span style="font-size:.7rem">Photo disponible sur demande — WhatsApp 98 466 656</span></div>`}
     <div class="info">
       <h1>${h.t}</h1>
       <div>
