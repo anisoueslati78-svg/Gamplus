@@ -69,7 +69,7 @@ function petiteLabel(title,fam){
     for(let a=0;a<3&&!d;a++){
             const u=(veh?'/api/search?veh='+encodeURIComponent(veh):'/api/search')+'&cat='+encodeURIComponent(cat)+'&q=';
         try{ const r=await fetch(u);
-          if(r.ok) d=await r.json(); }catch(e){}
+          if(r.ok){ const j=await r.json(); if((j.results||[]).length||a===2) d=j; } }catch(e){}
       if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
     }
     const items=(d&&d.results)||[];
