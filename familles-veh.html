@@ -54,7 +54,12 @@ document.getElementById('vehline').textContent='🚗 '+veh;
 (async()=>{
   if(!veh){document.getElementById('groups').innerHTML='<div class="loading">Aucun véhicule — revenez à <a href="vehicule2.html">Mon véhicule</a>.</div>';return;}
   try{
-    const d=await (await fetch('/api/search?veh='+encodeURIComponent(veh)+'&groups=1')).json();
+    let d=null;
+    for(let a=0;a<3&&!d;a++){
+      try{ const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&groups=1');
+        if(r.ok) d=await r.json(); }catch(e){}
+      if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
+    }
     const el=document.getElementById('groups');
     if(!d.groups||!d.groups.length){
       el.innerHTML='<div class="loading">Aucune famille indexée pour ce véhicule pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
