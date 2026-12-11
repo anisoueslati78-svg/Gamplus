@@ -49,6 +49,8 @@ footer a{color:#fff;text-decoration:none}
 </main>
 <footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
 <script>
+const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'🧽','Amortissement & Suspension':'🔧','Transmission, Embrayage & Direction':'🔩','Électricité & Éclairage':'💡','Carrosserie / Vitres / Peinture':'🚗','Climatisation':'❄️','Pneus & Roue':'🛞','Échappement':'💨','Joints et Étanchéité':'💧','Accessoires, Outillage & Entretien':'🧰','Autres pièces':'📦'};
+
 const veh=new URLSearchParams(location.search).get('veh')||'';
 document.getElementById('vehline').textContent='🚗 '+veh;
 (async()=>{
@@ -68,7 +70,7 @@ document.getElementById('vehline').textContent='🚗 '+veh;
     el.innerHTML=d.groups.map((g,i)=>`
       <div class="grp${i<2?' open':''}">
         <div class="grp-h" onclick="this.parentNode.classList.toggle('open')">
-          <b>${g.g}</b><span class="tot">${g.total} réf.</span>
+          <b>${ICONS[g.g]||"🔩"} ${g.g}</b><span class="tot">${g.total} réf.</span>
         </div>
         <div class="grp-b">
           ${g.fams.map(f=>`<div class="fam"><a href="famille.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(f.c)}">${f.c}</a><span class="n">${f.n} réf.</span><span class="go">›</span></div>`).join('')}

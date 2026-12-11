@@ -43,10 +43,12 @@ footer a{color:#fff;text-decoration:none}
 </main>
 <footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
 <script>
+const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'🧽','Amortissement & Suspension':'🔧','Transmission, Embrayage & Direction':'🔩','Électricité & Éclairage':'💡','Carrosserie / Vitres / Peinture':'🚗','Climatisation':'❄️','Pneus & Roue':'🛞','Échappement':'💨','Joints et Étanchéité':'💧','Accessoires, Outillage & Entretien':'🧰','Autres pièces':'📦'};
+
 window.WA=window.WA||'https://wa.me/21698466656';
 const cat=new URLSearchParams(location.search).get('cat')||'Freinage';
 document.getElementById('crumb-fam').textContent=cat;
-document.getElementById('h1').textContent='🧰 '+cat+' — Familles moyennes';
+document.getElementById('h1').textContent=(ICONS[cat]||'🧰')+' '+cat+' — Familles moyennes';
 document.title='Familles moyennes : '+cat+' — GAM+';
 (async()=>{
   const el=document.getElementById('list');
