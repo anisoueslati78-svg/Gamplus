@@ -4,6 +4,7 @@ import { readFileSync } from 'fs';
 import { gunzipSync } from 'zlib';
 import { IDX_B64, FAMS } from '../catalogue_index.mjs';
 import { COMPAT_B64 } from '../compat_map.mjs';
+import { loadFamMeta, famOrder } from '../famille_meta.mjs';
 
 let CAT = null; // our catalogue index: array of {r,t,b,s,id}
 function loadCatalogue() {
@@ -86,10 +87,13 @@ export async function onRequestGet({ request }) {
         }
       } catch (e) { /* compat skip */ }
       if (wantGroups) {
-        // meta group via fg index into FAMS
+        // GAM+ taxonomy: big family <- small famille <- piece (user doctrine). Use FAM_META map.
+        const FM = loadFamMeta();
         let famsMeta = {};
-        for (const c of items) { const m = (typeof c.fg === 'number' && FAMS[c.fg]) ? FAMS[c.fg] : (c.cgrp || 'Autres'); if (!m) continue; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
-        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>b.total-a.total);
+        for (const c of items) { const m = FM[c.c || ''] || 'Autres pièces'; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
+        const ord = famOrder();
+        const oidx = g => { const i = ord.indexOf(g); return i < 0 ? 999 : i; };
+        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
         return json({ vehicle: veh, total: items.length, groups });
       }
       items = items.slice(0, 48);
