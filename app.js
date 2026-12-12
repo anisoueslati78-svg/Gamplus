@@ -285,4 +285,3 @@ function checkoutWhatsApp(){
   timer=setInterval(maybe, 60000); // reminder every minute until vehicle chosen
 })();
 
-.badge-compat{display:inline-block;background:#FEF3C7;color:#B45309;border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer}.badge-compat:hover{background:#FDE68A}
