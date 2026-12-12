@@ -211,7 +211,18 @@ function removeFromCart(id){
   saveCart(c);renderCartItems();
 }
 function renderCartBadge(){const el=document.getElementById('cart-count');if(el)el.textContent=getCart().length}
-function openCart(){document.getElementById('cart-drawer').classList.add('open');renderCartItems()}
+
+/* ===== shared cart drawer — injected on every page ===== */
+function ensureCartDrawer(){
+  if(document.getElementById('cart-drawer'))return;
+  const d=document.createElement('div');
+  d.id='cart-drawer';
+  d.innerHTML='<div class="cart-head"><h3><span data-i18n="cart">Panier</span><button onclick="closeCart()">\u2715</button></h3><div id="cart-items"></div><button onclick="checkoutWhatsApp()" data-i18n="order_wa">Commander via WhatsApp</button></div>';
+  document.body.appendChild(d);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensureCartDrawer);else ensureCartDrawer();
+
+function openCart(){ensureCartDrawer();document.getElementById('cart-drawer').classList.add('open');renderCartItems()}
 function closeCart(){document.getElementById('cart-drawer').classList.remove('open')}
 function fmtPrice(v){return new Intl.NumberFormat('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}).format(v)+' TND'}
 function esc(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;')}

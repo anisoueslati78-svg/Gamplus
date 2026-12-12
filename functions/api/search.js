@@ -285,9 +285,9 @@ export async function onRequestGet({ request }) {
           ref: it.reference || '',
           url: 'https://karhabtii.tn/products/' + (it.slug || ''),
           image: it.image ? 'https://karhabtii.tn' + it.image : '',
-          price: it.price ? Number(it.price).toFixed(3).replace('.', ',') + ' TND' : 'Prix sur demande',
-          priceNum: it.price ? Number(it.price) : 0,
-          stock: !!it.inStock,
+          price: 'Prix sur demande',
+          priceNum: 0,
+          stock: false,
           brand: (it.brand && it.brand.name) || extractBrand(it.title || '')
         });
       }
@@ -322,8 +322,8 @@ function parseVidange(html) {
       ref: decodeEntities(ref).trim(),
       url: link[1],
       image: img ? img[1] : '',
-      price: price ? price[1] + ' TND' : 'Prix sur demande',
-      priceNum,
+      price: 'Prix sur demande',
+      priceNum: 0,
       stock,
       brand: extractBrand(title || ref)
     });
