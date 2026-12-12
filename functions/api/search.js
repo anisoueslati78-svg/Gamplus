@@ -120,8 +120,8 @@ export async function onRequestGet({ request }) {
       for (const c of items) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande',
-          priceNum: c.p || 0, inStock: !!c.s, stock: !!c.s, brand: c.b, vehicles: c.v || '' });
+          price: 'Prix sur demande',
+          priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' });
       }
       return json({ results, sources, vehicle: veh });
     } catch (e) { /* fallthrough */ }
@@ -155,8 +155,8 @@ export async function onRequestGet({ request }) {
       for (const c of items) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande',
-          priceNum: c.p || 0, inStock: !!c.s, brand: c.b, vehicles: c.v || '' });
+          price: 'Prix sur demande',
+          priceNum: c.p || 0, inStock: false, brand: c.b, vehicles: c.v || '' });
       }
       return json({ results, sources, groupTotal: inG.length });
     } catch (e) { /* fallthrough */ }
@@ -180,7 +180,7 @@ export async function onRequestGet({ request }) {
         const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
         return json({ vehicle: '', total: items.length, groups });
       }
-      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande', priceNum: c.p || 0, inStock: !!c.s, stock: !!c.s, brand: c.b, vehicles: c.v || '' })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
+      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: 'Prix sur demande', priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
     } catch (e) { /* fallthrough */ }
   }
   if (!q) return json({ results: [], sources: [] });
@@ -210,10 +210,10 @@ export async function onRequestGet({ request }) {
             ref: c.o || c.r,
             url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''),
             image: '',
-            price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande',
+            price: 'Prix sur demande',
             priceNum: c.p || 0,
-            inStock: !!c.s,
-            stock: !!c.s,
+            inStock: false,
+            stock: false,
             brand: c.b, vehicles: c.v || ''
           });
         }
@@ -232,9 +232,9 @@ export async function onRequestGet({ request }) {
             ref: c.r,
             url: c.id ? 'https://karhabtii.tn/products/' + c.id : '',
             image: '',
-            price: c.p ? new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND' : 'Prix sur demande',
+            price: 'Prix sur demande',
             priceNum: c.p || 0,
-            inStock: !!c.s,
+            inStock: false,
             brand: c.b, vehicles: c.v || ''
           });
         }
