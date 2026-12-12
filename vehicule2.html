@@ -53,7 +53,11 @@ footer a{color:var(--orange);text-decoration:none}
     .dd-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 20px 2px}
     .dd-chips button{background:#F3F4F6;border:1px solid #D1D5DB;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.8rem;color:#1F2937;cursor:pointer}
     .dd-chips button:active{background:#1E3A8A;color:#fff}
-  </style>
+  
+body.embed header,body.embed footer{display:none}
+body.embed main{padding-top:10px}
+body.embed .embed-x{position:fixed;top:10px;right:12px;background:#fff;border:none;font-size:1.6rem;color:#1E3A8A;cursor:pointer;z-index:10001}
+</style>
 </head>
 <body>
 <header><div class="topbar">
@@ -192,6 +196,9 @@ function plateGo(){
 }
 document.getElementById('plate-go').onclick=plateGo;
 init();
+</script>
+<script>
+(function(){const q=new URLSearchParams(location.search);if(q.get('embed')==='1'){document.body.classList.add('embed');const x=document.createElement('button');x.className='embed-x';x.textContent='\u2715';x.onclick=()=>{try{window.parent.postMessage({gpvehclose:1},'*')}catch(e){}};document.body.appendChild(x);}})();
 </script>
 </body>
 </html>

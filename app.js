@@ -149,7 +149,7 @@ function liveCardHTML(r){
   const stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
   let veh='';
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
-  const compat=veh?'':'<a class="badge badge-compat" href="vehicule2.html" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
+  const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
   const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
   return `<div class="card">
     <span class="fam">${r.source||'live'}</span>
@@ -251,7 +251,7 @@ function checkoutWhatsApp(){
     function render(){
       let v=null;try{v=localStorage.getItem('gamplus_veh')}catch(e){}
       if(!v){
-        bar.innerHTML='<div class="vehcompat"><div class="vehcompat-txt">🚗 <b>Assurez la compatibilité des pièces</b> en identifiant votre véhicule.</div><a href="vehicule2.html" class="vehcompat-btn">Identifier mon véhicule</a></div>';
+        bar.innerHTML='<div class="vehcompat"><div class="vehcompat-txt">🚗 <b>Assurez la compatibilité des pièces</b> en identifiant votre véhicule.</div><a href="javascript:void(0)" onclick="gpVehModal()" class="vehcompat-btn">Identifier mon véhicule</a></div>';
       }else{
         bar.innerHTML='<div class="vehbar"><span>🚗 Votre véhicule : <b>'+v+'</b></span><a href="familles-veh.html?veh='+encodeURIComponent(v)+'">Voir les familles ›</a><a href="vehicule2.html">changer</a></div>';
       }
@@ -275,7 +275,7 @@ function checkoutWhatsApp(){
     el.innerHTML='<div style="font-size:1.6rem">🚗</div>'+
       '<div style="flex:1;font-size:.85rem;color:#1F2937;line-height:1.4">Assurez la compatibilité des pièces en identifiant votre véhicule.</div>'+
       '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:1.1rem;color:#92400E;cursor:pointer;padding:4px">✕</button>'+
-      '<a href="vehicule2.html" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon véhicule</a>';
+      '<a href="javascript:void(0)" onclick="gpVehModal()" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon véhicule</a>';
     el.style.paddingBottom='38px';
     document.body.insertBefore(el, document.body.firstChild);
     el.querySelector('#veh-nudge-x').onclick=()=>{ el.style.display='none'; };
