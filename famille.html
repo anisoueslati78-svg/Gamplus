@@ -63,9 +63,10 @@ function petiteLabel(title,fam){
   return fam+' — générique';
 }
 let GP_LABELS={};
-try{ const fm=await (await fetch('/api/fammap')).json(); GP_LABELS=(fm.labels&&fm.labels[cat])||{}; }catch(e){}
-function gpLabel(t){ return GP_LABELS[t]||null; }
 (async()=>{
+  try{ const fm=await (await fetch('/api/fammap')).json(); GP_LABELS=(fm.labels&&fm.labels[cat])||{}; }catch(e){}
+  function gpLabel(t){ return GP_LABELS[t]||null; }
+
   const el=document.getElementById('list');
   try{
     let d=null;
