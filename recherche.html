@@ -191,7 +191,7 @@ async function liveSearch(q){
     if(mine.length){
       wrap.innerHTML+='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">✅ Catalogue vérifié GAM+ ('+mine.length+') — 2 sources</h2><div class="grid">'+mine.map(cardHTML).join('')+'</div>';
     }
-    wrap.innerHTML='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">⚡ Résultats en direct ('+d.results.length+') — marque · prix · photo</h2>'+
+    wrap.innerHTML+='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">⚡ Résultats en direct ('+d.results.length+') — marque · prix · photo</h2>'+
       '<div class="grid">'+d.results.map(p=>cardLive(p)).join('')+'</div>';
     grid.prepend(wrap);
   }catch(e){const p2=document.getElementById('live-ph');if(p2)p2.querySelector('p').textContent='Recherche directe indisponible pour le moment — utilisez les sites ci-dessous.';}
