@@ -285,3 +285,15 @@ function checkoutWhatsApp(){
   timer=setInterval(maybe, 60000); // reminder every minute until vehicle chosen
 })();
 
+
+/* ===== VEHICLE MODAL (two-tab identification, overlay on any page) ===== */
+function gpVehModal(){
+  if(document.getElementById('gp-veh-modal'))return;
+  const ov=document.createElement('div');
+  ov.id='gp-veh-modal';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px';
+  ov.innerHTML='<div style="position:relative;width:100%;max-width:440px;height:78vh;max-height:640px;background:#fff;border-radius:16px;overflow:hidden"><iframe src="vehicule2.html?embed=1" style="width:100%;height:100%;border:none"></iframe></div>';
+  ov.onclick=(e)=>{ if(e.target===ov) ov.remove(); };
+  document.body.appendChild(ov);
+  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ ov.remove(); location.reload(); } });
+}
