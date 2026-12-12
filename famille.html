@@ -62,6 +62,9 @@ function petiteLabel(title,fam){
   for(const [re,tag] of RULES) if(re.test(title)) return fam+' — '+tag;
   return fam+' — générique';
 }
+let GP_LABELS={};
+try{ const fm=await (await fetch('/api/fammap')).json(); GP_LABELS=(fm.labels&&fm.labels[cat])||{}; }catch(e){}
+function gpLabel(t){ return GP_LABELS[t]||null; }
 (async()=>{
   const el=document.getElementById('list');
   try{
@@ -79,7 +82,8 @@ function petiteLabel(title,fam){
     }
     const groups={};
     for(const it of items){
-      const lab=petiteLabel(it.title||'',cat);
+      const t=it.title||'';
+      const lab=gpLabel(t)||petiteLabel(t,cat);
       (groups[lab]=groups[lab]||[]).push(it);
     }
     const order=Object.keys(groups).sort((a,b)=>{
