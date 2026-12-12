@@ -259,7 +259,7 @@ function checkoutWhatsApp(){
 
 /* ===== VEHICLE NUDGE (Oscaro-style, visual only) ===== */
 (function(){
-  const isBrowse = /moyennes|famille|catalogue|piece|recherche/.test(location.pathname);
+  const isBrowse = /moyennes|famille|catalogue|piece|recherche/.test(location.pathname) && !/grandes-veh|moyennes-veh/.test(location.pathname);
   if(!isBrowse) return;
   const hasVeh = () => { try { return !!localStorage.getItem('gamplus_veh'); } catch(e){ return true; } };
   let el=null, timer=null;
