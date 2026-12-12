@@ -135,8 +135,8 @@ export async function onRequestGet({ request }) {
       for (const c of items) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: new Intl.NumberFormat('fr-TN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(Number(c.p)) + ' TND',
-          priceNum: c.p, inStock: true, stock: true, brand: c.b, vehicles: c.v || '' });
+          price: 'Prix sur demande',
+          priceNum: 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' });
       }
       return json({ results, sources });
     } catch (e) { /* fallthrough */ }
