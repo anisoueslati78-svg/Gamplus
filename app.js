@@ -147,11 +147,15 @@ function cardHTML(p){
 function liveCardHTML(r){
   const price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
   const stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
+  let veh='';
+  try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
+  const compat=veh?'':'<a class="badge badge-compat" href="vehicule2.html" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
   const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
   return `<div class="card">
     <span class="fam">${r.source||'live'}</span>
     <h3>${r.title}</h3>
     ${stock}
+    ${compat}
     ${r.ref||r.reference?`<span class="ref">Réf : ${r.ref||r.reference}</span>`:''}
     <span class="veh">🏷 ${r.brand||''}</span>
     <span class="price">${price}</span>
@@ -280,3 +284,5 @@ function checkoutWhatsApp(){
   maybe();
   timer=setInterval(maybe, 60000); // reminder every minute until vehicle chosen
 })();
+
+.badge-compat{display:inline-block;background:#FEF3C7;color:#B45309;border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer}.badge-compat:hover{background:#FDE68A}
