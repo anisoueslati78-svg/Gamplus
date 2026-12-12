@@ -186,7 +186,7 @@ async function liveSearch(q){
       return;
     }
     // our verified catalogue matches first
-    const mine=(typeof PRODUCTS!=='undefined')?PRODUCTS.filter(p=>productMatches(p,q)):[];
+    const mine=(typeof PRODUCTS!=='undefined')?((MODE==='text')?PRODUCTS.filter(p=>productMatches(p,q)):PRODUCTS.filter(p=>norm(p.oem)===norm(q))):[];
     const wrap=document.createElement('div');wrap.style.gridColumn='1/-1';
     if(mine.length){
       wrap.innerHTML+='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">✅ Catalogue vérifié GAM+ ('+mine.length+') — 2 sources</h2><div class="grid">'+mine.map(cardHTML).join('')+'</div>';

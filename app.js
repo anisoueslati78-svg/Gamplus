@@ -193,7 +193,7 @@ function loadProducts(containerId,filter){
     fetchLive(filter,el);
     return;
   }
-  el.innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty-state">'+t('no_results')+'<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+WA+'">WhatsApp</a></div>';
+  el.innerHTML = list.length ? '<div class="empty-state"><b>★ Quelques références de notre catalogue — prix sur demande sur WhatsApp</b></div>'+list.map(cardHTML).join('') : '<div class="empty-state">'+t('no_results')+'<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+WA+'">WhatsApp</a></div>';
 }
 
 /* ---- cart ---- */
