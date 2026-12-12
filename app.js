@@ -29,10 +29,10 @@ const I18N = {
  partner_d:"Mécaniciens, magasins de pièces, garages, fournisseurs : vous voulez grandir avec nous ? Notre espace PRO (prix de gros) et nos contrats de partenariat vous attendent.",
  partner_cta:"Découvrir le partenariat",cart:"Panier",order_wa:"Commander via WhatsApp",
  cod_note:"Paiement à la livraison (COD) — confirmation par téléphone avant expédition.",
- add:"Ajouter au panier",ask_wa:"Demander sur WhatsApp",empty_cart:"Votre panier est vide.",
+ nav_familles:"Familles",nav_asiatiques:"Asiatiques",add:"Ajouter au panier",ask_wa:"Demander sur WhatsApp",empty_cart:"Votre panier est vide.",
  total:"Total",results:"Résultats",no_results:"Aucun résultat — envoyez votre demande sur WhatsApp, on la trouve pour vous.",
  more:"Plus de détails",catalogue_title:"Catalogue des pièces",matricule_btn:"Envoyer la photo sur WhatsApp",
- vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp"},
+ vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp",nav_search:"Recherche avancée",gate_title:"Identifiez votre véhicule — la bonne référence du premier coup",gate_sub:"Pièces auto origine & adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.",cta_veh:"Mon véhicule",cta_veh_sub:"سيارتي — باللائحة أو باللوحة",cta_fam:"Par famille de pièce",cta_fam_sub:"حسب عائلة القطعة",trust_ver:"✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue",trust_ship:"🚚 Grand Tunis 24h · Régions 48h",trust_wa:"💬 Réponse WhatsApp rapide",},
  ar:{nav_home:"الرئيسية",nav_catalogue:"الكتالوغ",nav_about:"من نحن",nav_pro:"فضاء المهنيين",nav_contact:"اتصل بنا",
  findus_title:"موقعنا",shop_addr:"📍 شارع فرنسا، بن عروس — GAM+",shop_hours:"الاثنين–السبت: 08:00–18:00 · الأحد: مغلق",shop_dir:"🧭 الاتجاهات",open_now:"🟢 مفتوح الآن",closed_now:"🔴 مغلق الآن",
  hero_title:"المرجع الصحيح من المرة الأولى — <em>بأرخص سعر متوفر</em>",
@@ -50,10 +50,10 @@ const I18N = {
  partner_d:"ميكانيكيون، محلات قطع، مرآبات، موردون: تريدون أن تكبروا معنا؟ فضاء PRO بأسعار الجملة وعقود الشراكة بانتظاركم.",
  partner_cta:"اكتشف الشراكة",cart:"السلة",order_wa:"اطلب عبر واتساب",
  cod_note:"الدفع عند الاستلام — تأكيد هاتفي قبل الشحن.",
- add:"أضف إلى السلة",ask_wa:"اطلب عبر واتساب",empty_cart:"سلتك فارغة.",
+ nav_familles:"العائلات",nav_asiatiques:"الآسيوية",add:"أضف إلى السلة",ask_wa:"اطلب عبر واتساب",empty_cart:"سلتك فارغة.",
  total:"المجموع",results:"النتائج",no_results:"لا نتائج — أرسل طلبك على واتساب وسنجده لك.",
  more:"تفاصيل أكثر",catalogue_title:"كتالوغ القطع",matricule_btn:"أرسل الصورة على واتساب",
- vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب"},
+ vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب",nav_search:"البحث المتقدم",gate_title:"حدّد سيارتك — المرجع الصحيح من المرة الأولى",gate_sub:"قطع غيار أصلية ومعتمدة، مُتحققة من مصدرين. تونس الكبرى 24 ساعة · الولايات 48 ساعة.",cta_veh:"سيارتي",cta_veh_sub:"بالبطاقة الرمادية أو باللوحة",cta_fam:"حسب عائلة القطعة",cta_fam_sub:"تصفح العائلات الكبرى",trust_ver:"✅ 4 264 مرجعًا مُتحقَّقًا من مصدرين · 171 249 في الكتالوغ",trust_ship:"🚚 تونس الكبرى 24 ساعة · الولايات 48 ساعة",trust_wa:"💬 رد سريع على واتساب",},
  en:{nav_home:"Home",nav_catalogue:"Catalogue",nav_about:"About us",nav_pro:"PRO area",nav_contact:"Contact",
  findus_title:"Find us",shop_addr:"📍 Rue de France, Ben Arous — GAM+",shop_hours:"Mon–Sat: 08:00–18:00 · Sun: Closed",shop_dir:"🧭 Directions",open_now:"🟢 Open now",closed_now:"🔴 Closed now",
  hero_title:"The right reference the first time — <em>at the best available price</em>",
@@ -71,10 +71,10 @@ const I18N = {
  partner_d:"Mechanics, parts shops, garages, suppliers: want to grow with us? Our PRO area (wholesale prices) and partnership contracts await you.",
  partner_cta:"Discover the partnership",cart:"Cart",order_wa:"Order via WhatsApp",
  cod_note:"Cash on delivery (COD) — phone confirmation before shipping.",
- add:"Add to cart",ask_wa:"Ask on WhatsApp",empty_cart:"Your cart is empty.",
+ nav_familles:"Families",nav_asiatiques:"Asian vehicles",add:"Add to cart",ask_wa:"Ask on WhatsApp",empty_cart:"Your cart is empty.",
  total:"Total",results:"Results",no_results:"No result — send your request on WhatsApp, we'll find it for you.",
  more:"More details",catalogue_title:"Parts catalogue",matricule_btn:"Send the photo on WhatsApp",
- vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp"}
+ vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp",nav_search:"Advanced search",gate_title:"Identify your vehicle \u2014 the right reference the first time",gate_sub:"Original & aftermarket parts, verified on 2 sources. Grand Tunis 24h \u00b7 Regions 48h.",cta_veh:"My vehicle",cta_veh_sub:"By registration card or plate",cta_fam:"By part family",cta_fam_sub:"Browse the main families",trust_ver:"\u2705 4,264 refs verified \u00d72 sources \u00b7 171,249 in catalogue",trust_ship:"\ud83d\ude9a Grand Tunis 24h \u00b7 Regions 48h",trust_wa:"\ud83d\udcac Fast WhatsApp reply"}
 };
 let LANG = localStorage.getItem('gamplus_lang') || 'fr';
 
