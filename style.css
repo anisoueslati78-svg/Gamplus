@@ -7,3 +7,8 @@
 #veh-bar .vehbar a{color:#F59E0B;text-decoration:none;font-weight:700}
 .badge-compat{display:inline-block;background:#FEF3C7;color:#B45309;border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:600;text-decoration:none;cursor:pointer}
 .badge-compat:hover{background:#FDE68A}
+
+.gp-card .brandline{font-size:1.08rem;font-weight:800;color:#0F172A;letter-spacing:.2px}
+.gp-card .brandline .refbig{color:#6B7280;font-weight:700}
+.gp-card h3{font-size:.88rem;color:#374151}
+.gp-card .price{font-weight:800;font-size:1.05rem;color:#1E3A8A}

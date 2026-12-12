@@ -151,13 +151,14 @@ function liveCardHTML(r){
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
   const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
   const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
-  return `<div class="card">
+  const BR=(r.brand||'').toUpperCase();
+  const RF=r.ref||r.reference||'';
+  return `<div class="card gp-card">
     <span class="fam">${r.source||'live'}</span>
+    ${BR||RF?`<div class="brandline">${BR?BR:'GAM+'}${RF?` <span class="refbig">- ref. ${RF}</span>`:''}</div>`:''}
     <h3>${r.title}</h3>
     ${stock}
     ${compat}
-    ${r.ref||r.reference?`<span class="ref">Réf : ${r.ref||r.reference}</span>`:''}
-    <span class="veh">🏷 ${r.brand||''}</span>
     <span class="price">${price}</span>
     <div class="actions">
       <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Voir</a>
