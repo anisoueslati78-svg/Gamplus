@@ -172,7 +172,7 @@ footer li a:hover{color:#F59E0B}
   </div>
 </header>
 <main>
-  <div class="hero">
+  <div class="hero" id="hero-gate">
     <h1>Identifiez votre véhicule — <em>la bonne référence du premier coup</em></h1>
     <p class="sub">Pièces auto origine &amp; adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.</p>
     <div class="veh-cta">
@@ -180,6 +180,17 @@ footer li a:hover{color:#F59E0B}
       <a href="familles.html"><span class="big">🧩</span>Par famille de pièce<small>حسب عائلة القطعة</small></a>
     </div>
   </div>
+  <script>
+  /* القمع ممنوع إذا اختار سيارته — يظهر اختياره فقط */
+  (function(){
+    let v='';
+    try{ v=localStorage.getItem('gamplus_veh')||''; }catch(e){}
+    if(v){
+      var g=document.getElementById('hero-gate');
+      if(g) g.style.display='none';
+    }
+  })();
+  </script>
 
 
   <div class="carousel" id="promo-carousel">
