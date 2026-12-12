@@ -256,3 +256,27 @@ function checkoutWhatsApp(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vehBarInit);else vehBarInit();
 })();
+
+/* ===== VEHICLE NUDGE (Oscaro-style, visual only) ===== */
+(function(){
+  const isBrowse = /moyennes|famille|catalogue|piece|recherche/.test(location.pathname);
+  if(!isBrowse) return;
+  const hasVeh = () => { try { return !!localStorage.getItem('gamplus_veh'); } catch(e){ return true; } };
+  let el=null, timer=null;
+  function build(){
+    if(el) return;
+    el=document.createElement('div');
+    el.id='veh-nudge';
+    el.style.cssText='position:relative;background:#FEF3C7;border-radius:12px;margin:12px;padding:14px;display:flex;gap:12px;align-items:center;font-family:inherit';
+    el.innerHTML='<div style="font-size:1.6rem">🚗</div>'+
+      '<div style="flex:1;font-size:.85rem;color:#1F2937;line-height:1.4">Assurez la compatibilité des pièces en identifiant votre véhicule.</div>'+
+      '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:1.1rem;color:#92400E;cursor:pointer;padding:4px">✕</button>'+
+      '<a href="vehicule2.html" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon véhicule</a>';
+    el.style.paddingBottom='38px';
+    document.body.insertBefore(el, document.body.firstChild);
+    el.querySelector('#veh-nudge-x').onclick=()=>{ el.style.display='none'; };
+  }
+  function maybe(){ if(!hasVeh()){ build(); el.style.display='flex'; } }
+  maybe();
+  timer=setInterval(maybe, 60000); // reminder every minute until vehicle chosen
+})();
