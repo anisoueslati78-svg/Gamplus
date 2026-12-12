@@ -182,7 +182,7 @@ function goSearch(){
   if(!BRAND||!TYPE)return;
   const veh=BRAND+' '+TYPE;
   localStorage.setItem('gamplus_veh',veh);
-  {const cat=new URLSearchParams(location.search).get('cat')||'';location.href=(cat?'moyennes-veh.html?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat):'grandes-veh.html?veh='+encodeURIComponent(veh));}
+  location.href='grandes-veh.html?veh='+encodeURIComponent(veh);
 }
 function plateGo(){
   const v=(document.getElementById('plate-input').value||'').trim();
