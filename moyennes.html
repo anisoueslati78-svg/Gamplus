@@ -71,7 +71,7 @@ document.title='Familles moyennes : '+cat+' — GAM+';
     for(const g of d.groups){
       if(g.g!==cat) continue;
       for(const f of g.fams){
-        const label=Object.keys(sm).find(k=>sm[k].includes(f.c))||f.c;
+        const label=Object.keys(sm).find(k=>sm[k].includes(f.c))||(Object.keys(sm).length?'Autres '+cat:f.c);
         byLabel[label]=(byLabel[label]||0)+f.n;
       }
     }
