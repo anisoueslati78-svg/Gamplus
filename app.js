@@ -263,11 +263,42 @@ document.addEventListener('click',function(e){
 });
 })();
 
+/* ===== CREAM MESSAGE (restored): small cream card at top of browse pages ===== */
+(function(){
+  const isBrowse = /moyennes|famille|catalogue|piece|recherche/.test(location.pathname) && !/grandes-veh|moyennes-veh/.test(location.pathname);
+  if(!isBrowse) return;
+  const hasVeh = () => { try { return !!localStorage.getItem('gamplus_veh'); } catch(e){ return true; } };
+  let el=null, timer=null;
+  function build(){
+    if(el) return;
+    el=document.createElement('div');
+    el.id='veh-nudge';
+    el.style.cssText='position:relative;background:#FEF3C7;border-radius:12px;margin:12px;padding:14px;display:flex;gap:12px;align-items:center;font-family:inherit';
+    el.innerHTML='<div style="font-size:1.6rem">\U0001F697</div>'+
+      '<div style="flex:1;font-size:.85rem;color:#1F2937;line-height:1.4">Assurez la compatibilit\u00e9 des pi\u00e8ces en identifiant votre v\u00e9hicule.</div>'+
+      '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:1.1rem;color:#92400E;cursor:pointer;padding:4px">\u2715</button>'+
+      '<a href="javascript:void(0)" onclick="gpVehModal()" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon v\u00e9hicule</a>';
+    el.style.paddingBottom='38px';
+    document.body.insertBefore(el, document.body.firstChild);
+    el.querySelector('#veh-nudge-x').onclick=()=>{ el.style.display='none'; };
+  }
+  function maybe(){ if(!hasVeh()){ build(); el.style.display='flex'; } }
+  maybe();
+  timer=setInterval(maybe, 60000);
+})();
 /* VEHICLE NUDGE removed — replaced by TIMED OVERLAY (10s / 60s / 10min) */
 
 
 /* ===== VEHICLE MODAL (two-tab identification, overlay on any page) ===== */
 
+
+
+/* Homepage visit = new visit: reset reminder state */
+(function(){
+  if(/index\.html$|\/$/.test(location.pathname)){
+    try{ sessionStorage.setItem('gp_remind_closes','0'); }catch(e){}
+  }
+})();
 
 /* ===== TIMED OVERLAY: full vehicle page after 10s; close#1 -> 60s, close#2+ -> 10min ===== */
 (function(){
