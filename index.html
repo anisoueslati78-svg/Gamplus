@@ -180,18 +180,25 @@ footer li a:hover{color:#F59E0B}
       <a href="familles.html"><span class="big">🧩</span><span data-i18n="cta_fam">Par famille de pièce</span><small data-i18n="cta_fam_sub">حسب عائلة القطعة</small></a>
     </div>
   </div>
-  <script>
-  /* القمع ممنوع إذا اختار سيارته — يظهر اختياره فقط */
-  (function(){
-    let v='';
-    try{ v=localStorage.getItem('gamplus_veh')||''; }catch(e){}
-    if(v){
-      var g=document.getElementById('hero-gate');
-      if(g) g.style.display='none';
-    }
-  })();
-  </script>
+  <div class="trust">
+    <span data-i18n="trust_ver">✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue</span>
+    <span data-i18n="trust_ship">🚚 Grand Tunis 24h · Régions 48h</span>
+    <span data-i18n="trust_wa">💬 Réponse WhatsApp rapide</span>
+  </div>
 
+  <div class="search-box">
+    <div class="search-tabs" id="search-tabs">
+      <button data-tab="model" class="active" data-i18n="tab_model">Modèle</button>
+      <button data-tab="oem" data-i18n="tab_oem">Réf. OEM</button>
+      <button data-tab="matricule" data-i18n="tab_matricule">Matricule / Carte grise</button>
+      <button data-tab="vin" data-i18n="tab_vin">VIN</button>
+    </div>
+    <form class="search-row" onsubmit="return doSearch(event)">
+      <input id="search-input" type="text" data-i18n-ph="search_ph" placeholder="Ex : 1610489680 ou plaquettes…">
+      <button type="submit" data-i18n="search_btn">Rechercher</button>
+    </form>
+    <div class="hint" id="search-hint" data-i18n="search_hint_model">Ex : Clio 4, 208, D-Max…</div>
+  </div>
 
   <div class="carousel" id="promo-carousel">
     <div class="track" id="car-track">
@@ -218,25 +225,7 @@ footer li a:hover{color:#F59E0B}
     carShow();reset();
   })();
   </script>
-  <div class="trust">
-    <span data-i18n="trust_ver">✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue</span>
-    <span data-i18n="trust_ship">🚚 Grand Tunis 24h · Régions 48h</span>
-    <span data-i18n="trust_wa">💬 Réponse WhatsApp rapide</span>
-  </div>
 
-  <div class="search-box">
-    <div class="search-tabs" id="search-tabs">
-      <button data-tab="model" class="active" data-i18n="tab_model">Modèle</button>
-      <button data-tab="oem" data-i18n="tab_oem">Réf. OEM</button>
-      <button data-tab="matricule" data-i18n="tab_matricule">Matricule / Carte grise</button>
-      <button data-tab="vin" data-i18n="tab_vin">VIN</button>
-    </div>
-    <form class="search-row" onsubmit="return doSearch(event)">
-      <input id="search-input" type="text" data-i18n-ph="search_ph" placeholder="Ex : 1610489680 ou plaquettes…">
-      <button type="submit" data-i18n="search_btn">Rechercher</button>
-    </form>
-    <div class="hint" id="search-hint" data-i18n="search_hint_model">Ex : Clio 4, 208, D-Max…</div>
-  </div>
 
   <h2 class="section-title">Toutes les familles de pièces</h2>
   <div class="fam-grid">
