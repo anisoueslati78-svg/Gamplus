@@ -81,6 +81,12 @@ body.embed .embed-x{position:fixed;top:10px;right:12px;background:#fff;border:no
 <h1>Identifiez votre véhicule</h1>
 <p class="sub">Choisissez votre marque, votre famille de modèle puis le type exact (motorisation & dates). Les pièces affichées ensuite seront compatibles avec votre véhicule.</p>
 <div class="tip">💡 <strong>Astuce :</strong> les marques les plus demandées en Tunisie s'affichent en premier — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…</div>
+<div class="tip">🔹 <strong>Privilégiez l’identification par plaque d’immatriculation</strong> — envoyez la photo de la carte grise sur WhatsApp pour des résultats plus précis.</div>
+
+<div id="garage-box" style="display:none;margin-bottom:12px">
+  <label style="font-size:.85rem;color:#6B7280;display:block;margin-bottom:6px">Ou — Mon garage (véhicules enregistrés) :</label>
+  <select id="garage-sel" style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:.95rem;background:#fff"></select>
+</div>
 <div class="tabs">
   <button id="tab-plate" onclick="switchTab('plate')">Immatriculation</button>
   <button id="tab-model" class="active" onclick="switchTab('model')">Modèle ou VIN</button>
@@ -186,6 +192,10 @@ function goSearch(){
   if(!BRAND||!TYPE)return;
   const veh=BRAND+' '+TYPE;
   localStorage.setItem('gamplus_veh',veh);
+  try{
+    const g=JSON.parse(localStorage.getItem('gamplus_garage')||'[]');
+    if(!g.includes(veh)){g.unshift(veh); if(g.length>5)g.length=5; localStorage.setItem('gamplus_garage',JSON.stringify(g));}
+  }catch(e){}
   location.href='grandes-veh.html?veh='+encodeURIComponent(veh);
 }
 function plateGo(){
@@ -195,6 +205,17 @@ function plateGo(){
   window.open(ask,'_blank');
 }
 document.getElementById('plate-go').onclick=plateGo;
+(function(){
+  let g=[];try{g=JSON.parse(localStorage.getItem('gamplus_garage')||'[]')}catch(e){}
+  const box=document.getElementById('garage-box');
+  if(box&&g.length){box.style.display='block';
+    const sel=document.getElementById('garage-sel');
+    sel.innerHTML='<option value="">\u2014 choisir \u2014</option>'+g.map(v=>'<option>'+v+'</option>').join('');
+    sel.onchange=function(){if(!sel.value)return;localStorage.setItem('gamplus_veh',sel.value);
+      try{window.parent.postMessage({gpvehset:sel.value},'*')}catch(e){}
+      location.href='grandes-veh.html?veh='+encodeURIComponent(sel.value);};
+  }
+})();
 init();
 </script>
 <script>

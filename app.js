@@ -299,6 +299,40 @@ document.addEventListener('click',function(e){
 
 
 /* ===== VEHICLE MODAL (two-tab identification, overlay on any page) ===== */
+
+/* ===== REMINDER BANNER: 10s after store open; close#1 -> 60s, close#2+ -> 10min ===== */
+(function(){
+  const onHome=/index\.html$|\/$/.test(location.pathname);
+  if(onHome)return;
+  const hasVeh=()=>{try{return !!localStorage.getItem('gamplus_veh')}catch(e){return true}};
+  let el=null,tt=null;
+  function build(){
+    if(el)return;
+    el=document.createElement('div');
+    el.id='gp-remind';
+    el.style.cssText='position:sticky;top:0;z-index:9999;background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:10px 14px;display:flex;gap:10px;align-items:center;font-family:inherit';
+    el.innerHTML='<div style="flex:1;font-size:.85rem;color:#1F2937">🚗 '+t('compat_t')+' '+t('compat_d')+'</div>'+
+      '<button id="gp-remind-go" style="background:#1E3A8A;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap">'+t('cta_ident')+'</button>'+
+      '<button id="gp-remind-x" aria-label="Fermer" style="background:none;border:none;font-size:1rem;color:#92400E;cursor:pointer;padding:2px">✕</button>';
+    document.body.insertBefore(el,document.body.firstChild);
+    document.getElementById('gp-remind-go').onclick=function(){ el.remove(); gpVehModal(); };
+    document.getElementById('gp-remind-x').onclick=function(){
+      try{
+        const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;
+        sessionStorage.setItem('gp_remind_closes',String(n));
+      }catch(e){}
+      el.remove(); schedule();
+    };
+  }
+  function schedule(){
+    if(tt)clearTimeout(tt);
+    let closes=0;try{closes=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){}
+    const delay=closes===0?10000:(closes===1?60000:600000);
+    tt=setTimeout(function(){ if(!hasVeh()) build(); }, delay);
+  }
+  schedule();
+})();
+
 function gpVehModal(){
   if(document.getElementById('gp-veh-modal'))return;
   const ov=document.createElement('div');
