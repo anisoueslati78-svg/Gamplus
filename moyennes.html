@@ -46,7 +46,7 @@ footer a{color:#fff;text-decoration:none}
 const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'🧽','Amortissement & Suspension':'🔧','Transmission, Embrayage & Direction':'🔩','Électricité & Éclairage':'💡','Carrosserie / Vitres / Peinture':'🚗','Climatisation':'❄️','Pneus & Roue':'🛞','Échappement':'💨','Joints et Étanchéité':'💧','Accessoires, Outillage & Entretien':'🧰','Autres pièces':'📦'};
 
 window.WA=window.WA||'https://wa.me/21698466656';
-let cat=(new URLSearchParams(location.search).get('cat')||'Freinage').trim();
+const cat=new URLSearchParams(location.search).get('cat')||'Freinage';
 document.getElementById('crumb-fam').textContent=cat;
 document.getElementById('h1').textContent=(ICONS[cat]||'🧰')+' '+cat+' — Familles moyennes';
 document.title='Familles moyennes : '+cat+' — GAM+';
@@ -92,6 +92,6 @@ document.title='Familles moyennes : '+cat+' — GAM+';
   }
 })();
 </script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

@@ -75,7 +75,7 @@ footer a{color:var(--orange);text-decoration:none}
 <div><a href="https://facebook.com/" target="_blank">Facebook</a> · <a href="https://instagram.com/" target="_blank">Instagram</a> · <a href="https://tiktok.com/" target="_blank">TikTok</a></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/21698466656">💬</a>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=12"></script>
 <script>
 
 let CAT='';
@@ -108,7 +108,7 @@ async function loadRefs(p=1){
 }
 function pick(c){CAT=c;loadRefs(1)}
 loadTree();
-  const ucat=(new URLSearchParams(location.search).get('cat')||'').trim();
+  const ucat=new URLSearchParams(location.search).get('cat');
   if(ucat){const t=setInterval(()=>{if(typeof pick==='function'&&document.getElementById('sel')){clearInterval(t);pick(ucat);}},300);setTimeout(()=>clearInterval(t),8000);}
 </script>
 </body>

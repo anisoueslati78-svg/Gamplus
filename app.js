@@ -145,10 +145,8 @@ function cardHTML(p){
   </div>`;
 }
 function liveCardHTML(r){
-  const pn=parseFloat(r.price);
-  const price=r.price&&!isNaN(pn)?fmtPrice(pn):'<small>Prix sur demande</small>';
-  const stock=r.price&&!isNaN(pn)?(r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>'):'<span class="badge">Prix sur demande</span>';
-  const addBtn=(r.price&&!isNaN(pn))?`<button class="btn btn-add" onclick="addToCartRef('${esc(r.ref||r.reference||'')}','${esc(r.title)}','${esc(r.brand)}',${pn})">${t('add')}</button>`:'';
+  const price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
+  const stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
   let veh='';
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
   const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
@@ -162,7 +160,7 @@ function liveCardHTML(r){
     ${stock}
     ${compat}
     <span class="price">${price}</span>
-    <div class="actions">'+addBtn+'
+    <div class="actions">
       <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Voir</a>
       <a class="btn btn-add" onclick="addToCartRef('${esc(r.ref||r.reference)}','${esc(r.title)}','${esc(r.brand)}',${r.priceNum||0},'${esc(String(r.vehicles||'').slice(0,60))}')">🛒 Panier</a>
       <a class="btn btn-wa" target="_blank" href="${WA}?text=${detail}">${t('ask_wa')}</a>
@@ -236,7 +234,7 @@ function renderCartItems(){
   box.innerHTML=c.map(x=>{
     if(typeof x==='object'){
       if(x.price)total+=x.price;
-      return `<div class="cart-item"><div><strong>${x.title}</strong><br><small>${x.brand} · réf. ${x.ref}${x.veh?' · '+x.veh:''}${x.price?' · <b>'+fmtPrice(x.price)+'</b>':''}</small></div><button onclick="removeFromCart('${esc(x.ref)}')">✕</button></div>`;
+      return `<div class="cart-item"><div><strong>${x.title}</strong><br><small>${x.brand} · réf. ${x.ref}${x.veh?' · '+x.veh:''}</small></div><button onclick="removeFromCart('${esc(x.ref)}')">✕</button></div>`;
     }
     const p=PRODUCTS.find(y=>y.id===x); if(!p)return '';
     return `<div class="cart-item"><div><strong>${p.fr}</strong><br><small>${p.oem} · ${p.veh}</small></div><button onclick="removeFromCart(${p.id})">✕</button></div>`;
