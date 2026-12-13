@@ -256,17 +256,7 @@ function checkoutWhatsApp(){
 }
 /* ===== vehicule bar + compatibility card (Oscaro-style) — injecté global ===== */
 (function(){
-  function vehBarInit(){
-    const onHome=/index\.html$|\/$/.test(location.pathname);
-    if(onHome)return; // homepage: no funnel, no top bar
-    let v=null;try{v=localStorage.getItem('gamplus_veh')}catch(e){}
-    if(v)return; // vehicle chosen: no top bar anywhere
-    const hdr=document.querySelector('header');
-    if(!hdr||document.getElementById('veh-bar'))return;
-    const bar=document.createElement('div');bar.id='veh-bar';hdr.insertAdjacentElement('afterend',bar);
-    bar.innerHTML='<div class="vehcompat"><div class="vehcompat-txt">🚗 <b>'+t('compat_t')+'</b> '+t('compat_d')+'</div><a href="javascript:void(0)" onclick="gpVehModal()" class="vehcompat-btn">'+t('cta_ident')+'</a></div>';
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',vehBarInit);else vehBarInit();
+  // veh-bar injection removed — replaced by timed reminder banner (gp-remind)
 document.addEventListener('click',function(e){
   const a=e.target.closest('a.logo-wrap');
   if(a){ try{localStorage.removeItem('gamplus_veh');}catch(err){} }
