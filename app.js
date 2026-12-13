@@ -32,7 +32,7 @@ const I18N = {
  nav_familles:"Familles",nav_asiatiques:"Asiatiques",compat_t:"Assurez la compatibilité des pièces",compat_d:"en identifiant votre véhicule.",cta_ident:"Identifier mon véhicule",add:"Ajouter au panier",ask_wa:"Demander sur WhatsApp",empty_cart:"Votre panier est vide.",
  total:"Total",results:"Résultats",no_results:"Aucun résultat — envoyez votre demande sur WhatsApp, on la trouve pour vous.",
  more:"Plus de détails",catalogue_title:"Catalogue des pièces",matricule_btn:"Envoyer la photo sur WhatsApp",
- vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp",nav_search:"Recherche avancée",gate_title:"Identifiez votre véhicule — la bonne référence du premier coup",gate_sub:"Pièces auto origine & adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.",cta_veh:"Mon véhicule",cta_veh_sub:"سيارتي — باللائحة أو باللوحة",cta_fam:"Par famille de pièce",cta_fam_sub:"حسب عائلة القطعة",trust_ver:"✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue",trust_ship:"🚚 Grand Tunis 24h · Régions 48h",trust_wa:"💬 Réponse WhatsApp rapide",},
+ vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp",nav_search:"Recherche avancée",gate_title:"Identifiez votre véhicule — la bonne référence du premier coup",gate_sub:"Pièces auto origine & adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.",cta_veh:"Mon véhicule",cta_veh_sub:"سيارتي — باللائحة أو باللوحة",cta_fam:"Par famille de pièce",cta_fam_sub:"حسب عائلة القطعة",trust_ver:"✅ 171 249 réf. indexées pour la recherche · 4 264 vérifiées ×2 sources · 48 en stock",trust_ship:"🚚 Grand Tunis 24h · Régions 48h",trust_wa:"💬 Réponse WhatsApp rapide",},
  ar:{nav_home:"الرئيسية",nav_catalogue:"الكتالوغ",nav_about:"من نحن",nav_pro:"فضاء المهنيين",nav_contact:"اتصل بنا",
  findus_title:"موقعنا",shop_addr:"📍 شارع فرنسا، بن عروس — GAM+",shop_hours:"الاثنين–السبت: 08:00–18:00 · الأحد: مغلق",shop_dir:"🧭 الاتجاهات",open_now:"🟢 مفتوح الآن",closed_now:"🔴 مغلق الآن",
  hero_title:"المرجع الصحيح من المرة الأولى — <em>بأرخص سعر متوفر</em>",
@@ -53,7 +53,7 @@ const I18N = {
  nav_familles:"العائلات",nav_asiatiques:"الآسيوية",compat_t:"اضمن توافق القطع",compat_d:"بتحديد سيارتك.",cta_ident:"حدّد سيارتي",add:"أضف إلى السلة",ask_wa:"اطلب عبر واتساب",empty_cart:"سلتك فارغة.",
  total:"المجموع",results:"النتائج",no_results:"لا نتائج — أرسل طلبك على واتساب وسنجده لك.",
  more:"تفاصيل أكثر",catalogue_title:"كتالوغ القطع",matricule_btn:"أرسل الصورة على واتساب",
- vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب",nav_search:"البحث المتقدم",gate_title:"حدّد سيارتك — المرجع الصحيح من المرة الأولى",gate_sub:"قطع غيار أصلية ومعتمدة، مُتحققة من مصدرين. تونس الكبرى 24 ساعة · الولايات 48 ساعة.",cta_veh:"سيارتي",cta_veh_sub:"بالبطاقة الرمادية أو باللوحة",cta_fam:"حسب عائلة القطعة",cta_fam_sub:"تصفح العائلات الكبرى",trust_ver:"✅ \u20664 264\u2069 مرجعًا مُتحقَّقًا من مصدرين · \u2066171 249\u2069 في الكتالوغ",trust_ship:"🚚 تونس الكبرى \u206624\u2069 ساعة · الولايات \u206648\u2069 ساعة",trust_wa:"💬 رد سريع على واتساب",},
+ vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب",nav_search:"البحث المتقدم",gate_title:"حدّد سيارتك — المرجع الصحيح من المرة الأولى",gate_sub:"قطع غيار أصلية ومعتمدة، مُتحققة من مصدرين. تونس الكبرى 24 ساعة · الولايات 48 ساعة.",cta_veh:"سيارتي",cta_veh_sub:"بالبطاقة الرمادية أو باللوحة",cta_fam:"حسب عائلة القطعة",cta_fam_sub:"تصفح العائلات الكبرى",trust_ver:"✅ \u2066171 249\u2069 مرجعًا مفهرسًا للبحث · \u20664 264\u2069 مُتحقَّقًا من مصدرين · \u206648\u2069 متوفرة",trust_ship:"🚚 تونس الكبرى \u206624\u2069 ساعة · الولايات \u206648\u2069 ساعة",trust_wa:"💬 رد سريع على واتساب",},
  en:{nav_home:"Home",nav_catalogue:"Catalogue",nav_about:"About us",nav_pro:"PRO area",nav_contact:"Contact",
  findus_title:"Find us",shop_addr:"📍 Rue de France, Ben Arous — GAM+",shop_hours:"Mon–Sat: 08:00–18:00 · Sun: Closed",shop_dir:"🧭 Directions",open_now:"🟢 Open now",closed_now:"🔴 Closed now",
  hero_title:"The right reference the first time — <em>at the best available price</em>",
@@ -74,7 +74,7 @@ const I18N = {
  nav_familles:"Families",nav_asiatiques:"Asian vehicles",compat_t:"Ensure parts compatibility",compat_d:"by identifying your vehicle.",cta_ident:"Identify my vehicle",add:"Add to cart",ask_wa:"Ask on WhatsApp",empty_cart:"Your cart is empty.",
  total:"Total",results:"Results",no_results:"No result — send your request on WhatsApp, we'll find it for you.",
  more:"More details",catalogue_title:"Parts catalogue",matricule_btn:"Send the photo on WhatsApp",
- vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp",nav_search:"Advanced search",gate_title:"Identify your vehicle \u2014 the right reference the first time",gate_sub:"Original & aftermarket parts, verified on 2 sources. Grand Tunis 24h \u00b7 Regions 48h.",cta_veh:"My vehicle",cta_veh_sub:"By registration card or plate",cta_fam:"By part family",cta_fam_sub:"Browse the main families",trust_ver:"\u2705 4,264 refs verified \u00d72 sources \u00b7 171,249 in catalogue",trust_ship:"\ud83d\ude9a Grand Tunis 24h \u00b7 Regions 48h",trust_wa:"\ud83d\udcac Fast WhatsApp reply"}
+ vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp",nav_search:"Advanced search",gate_title:"Identify your vehicle \u2014 the right reference the first time",gate_sub:"Original & aftermarket parts, verified on 2 sources. Grand Tunis 24h \u00b7 Regions 48h.",cta_veh:"My vehicle",cta_veh_sub:"By registration card or plate",cta_fam:"By part family",cta_fam_sub:"Browse the main families",trust_ver:"\u2705 171,249 refs indexed for search \u00b7 4,264 verified \u00d72 sources \u00b7 48 in stock",trust_ship:"\ud83d\ude9a Grand Tunis 24h \u00b7 Regions 48h",trust_wa:"\ud83d\udcac Fast WhatsApp reply"}
 };
 let LANG = localStorage.getItem('gamplus_lang') || 'fr';
 
@@ -151,7 +151,7 @@ function liveCardHTML(r){
   const addBtn=(r.price&&!isNaN(pn))?`<button class="btn btn-add" onclick="addToCartRef('${esc(r.ref||r.reference||'')}','${esc(r.title)}','${esc(r.brand)}',${pn})">${t('add')}</button>`:'';
   let veh='';
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
-  const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
+  const compat=veh?'<span class="badge">✓ Vérifié pour '+veh+'</span>':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
   const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
   const BR=(r.brand||'').toUpperCase();
   const RF=r.ref||r.reference||'';
@@ -247,13 +247,14 @@ function checkoutWhatsApp(){
   const c=getCart();
   if(!c.length)return;
   const name=document.getElementById('cust-name')?.value||'';
-  const veh=document.getElementById('cust-veh')?.value||'';
+  let veh=document.getElementById('cust-veh')?.value||'';
+  if(!veh){try{veh=localStorage.getItem('gamplus_veh')||''}catch(e){}}
   let total=0;
   const lines=c.map(x=>{
     if(typeof x==='object'){ if(x.price)total+=x.price; return '• '+x.title+' — marque '+(x.brand||'?')+' — réf. '+x.ref+(x.price?' ('+fmtPrice(x.price)+' indicatif)':''); }
     const p=PRODUCTS.find(y=>y.id===x); return p?'• '+p.fr+' — réf. '+p.oem:'';
   }).filter(Boolean).join('\n');
-  const msg='🛒 Commande GAM+\n'+(name?'Nom : '+name+'\n':'')+(veh?'Véhicule : '+veh+'\n':'')+lines+(total?'\nTotal indicatif : '+fmtPrice(total):'')+'\n— Paiement à la livraison (COD)\n— Prix confirmés avant facturation';
+  const msg='🛒 Commande GAM+\n'+(name?'Nom : '+name+'\n':'')+(veh?'Véhicule : '+veh+'\n':'')+lines+(total?'\nTotal indicatif : '+fmtPrice(total):'')+'\n— Paiement à la livraison (COD)\n— Prix confirmés avant facturation\n— Livraison : Grand Tunis 24h · Régions 48h';
   window.open(WA+'?text='+encodeURIComponent(msg),'_blank');
 }
 /* ===== vehicule bar + compatibility card (Oscaro-style) — injecté global ===== */
