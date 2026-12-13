@@ -145,15 +145,24 @@ function cardHTML(p){
   </div>`;
 }
 function liveCardHTML(r){
-  const price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
-  const stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
+  const RF0=r.ref||r.reference||'';
+  const av=(window.gpAvail||{})[RF0];
+  let price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
+  let stock=r.inStock?'<span class="badge">✓ Disponible</span>':'<span class="badge">Sur commande</span>';
+  let action='';
+  if(av&&av.tier==='local'){ stock='<span class="badge badge-avail-local">🟢 متوفر — تسليم 24h · Disponible — livraison 24h</span>'; action='buy'; }
+  else if(av&&av.tier==='supplier'){ stock='<span class="badge badge-avail-supplier">🟡 طلب الآن — تأكيد المورد خلال 24–48h، التسليم 48–72h · Sur commande — confirmation fournisseur sous 24–48h</span>'; price=(r.price&&!isNaN(parseFloat(r.price)))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>'; action='order'; }
+  else if(av&&av.tier==='ask'){ stock='<span class="badge">Prix sur demande</span>'; price='<small>Prix sur demande</small>'; action=''; }
   let veh='';
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
   const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
-  const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+'. Url : '+(r.url||''));
+  const waNote=(action==='order')?' ملاحظة: المورد لم يؤكد بعد — Note : fournisseur pas encore confirmé.':'';
+  const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+(waNote?waNote.trim()+' ':'')+'. Url : '+(r.url||''));
   const BR=(r.brand||'').toUpperCase();
   const RF=r.ref||r.reference||'';
-  return `<div class="card gp-card">
+  const buyBtn=(action==='buy')?`<a class="btn btn-add" onclick="addToCartRef('${esc(RF0)}','${esc(r.title)}','${esc(r.brand)}',${r.priceNum||0},'${esc(String(r.vehicles||'').slice(0,60))}')">🛒 Panier</a>`:'';
+  const orderBtn=(action==='order')?`<a class="btn btn-add" onclick="gpOrderConfirm('${esc(RF0)}','${esc(r.title)}','${esc(r.brand)}')">📋 Commander — تأكيد المورد</a>`:'';
+  return `<div class="card gp-card" data-ref="${esc(RF0)}">
     <span class="fam">${r.source||'live'}</span>
     ${BR||RF?`<div class="brandline">${BR?BR:'GAM+'}${RF?` <span class="refbig">- ref. ${RF}</span>`:''}</div>`:''}
     <h3>${r.title}</h3>
@@ -162,10 +171,15 @@ function liveCardHTML(r){
     <span class="price">${price}</span>
     <div class="actions">
       <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Voir</a>
-      <a class="btn btn-add" onclick="addToCartRef('${esc(r.ref||r.reference)}','${esc(r.title)}','${esc(r.brand)}',${r.priceNum||0},'${esc(String(r.vehicles||'').slice(0,60))}')">🛒 Panier</a>
+      ${buyBtn}${orderBtn}
       <a class="btn btn-wa" target="_blank" href="${WA}?text=${detail}">${t('ask_wa')}</a>
     </div>
   </div>`;
+}
+function gpOrderConfirm(ref,title,brand){
+  gpEvt(ref,'order_click',{});
+  const msg='Bonjour GAM+, طلب مع تأكيد المورد — Commande avec confirmation fournisseur : '+title+' — réf. '+ref+(brand?' ('+brand+')':'')+'. نأكد من المورد خلال 24–48 ساعة ثم نتواصل معك. Le fournisseur sera confirmé sous 24–48h puis nous vous contactons.';
+  window.open(WA+'?text='+encodeURIComponent(msg),'_blank');
 }
 function fetchLive(filter,el){
   const P=new URLSearchParams(location.search);
@@ -173,9 +187,8 @@ function fetchLive(filter,el){
   const cat=P.get('cat')||'';
   // when browsing inside a famille (cat present), the veh+cat call is authoritative — no generic live fetch
   if(cat)return;
-  fetch('/api/search?q='+encodeURIComponent(filter)+'&mode=ref'+(veh?'&veh='+encodeURIComponent(veh):''))
-    .then(r=>r.json())
-    .then(d=>{
+  Promise.all([fetch('/api/search?q='+encodeURIComponent(filter)+'&mode=ref'+(veh?'&veh='+encodeURIComponent(veh):'')).then(r=>r.json()),(window.gpAvailReady||Promise.resolve())])
+    .then(([d])=>{
       const res=(d.results||[]).slice(0,24);
       if(res.length){
         el.innerHTML='<div class="empty-state"><b>'+res.length+' résultat(s) en direct de nos sources — demande sur WhatsApp pour commander :</b></div>'+res.map(liveCardHTML).join('');
@@ -322,3 +335,34 @@ function gpVehModal(){
   document.body.appendChild(ov);
   window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} } ov.remove(); location.reload(); } });
 }
+
+/* ================= PHASE 0/1 : measurement pipeline + availability (single source: inventory sheet) ================= */
+(function(){
+  function gpSid(){ try{ let s=sessionStorage.getItem('gp_sid'); if(!s){ s=Date.now().toString(36)+Math.random().toString(36).slice(2,8); sessionStorage.setItem('gp_sid',s);} return s;}catch(e){return 'nosession'} }
+  window.gpEvt=function(ref,type,extra){
+    try{
+      const ev={event_id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),ref:ref||'',timestamp:new Date().toISOString(),session:gpSid(),event_type:type,supplier_id:(extra&&extra.supplier_id)||'',price:(extra&&extra.price)??null,lead_time:(extra&&extra.lead_time)??null,status:(extra&&extra.status)||'',order_id:(extra&&extra.order_id)||'',outcome:(extra&&extra.outcome)||''};
+      const q=JSON.parse(localStorage.getItem('gp_evt_q')||'[]'); q.push(ev); localStorage.setItem('gp_evt_q',JSON.stringify(q.slice(-200)));
+      gpFlush();
+    }catch(e){}
+  };
+  window.gpFlush=function(){
+    try{
+      const q=JSON.parse(localStorage.getItem('gp_evt_q')||'[]'); if(!q.length)return;
+      const body=JSON.stringify(q);
+      if(navigator.sendBeacon){ navigator.sendBeacon('/api/evt',new Blob([body],{type:'application/json'})); localStorage.setItem('gp_evt_q','[]'); }
+      else fetch('/api/evt',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).then(()=>localStorage.setItem('gp_evt_q','[]')).catch(()=>{});
+    }catch(e){}
+  };
+  window.addEventListener('beforeunload',gpFlush);
+  // client buffer note: server without KV/D1 binding answers stored:false — buffer stays local; a cron export path is prepared
+  document.addEventListener('click',function(e){
+    const card=e.target.closest&&e.target.closest('.gp-card'); const ref=card?card.getAttribute('data-ref'):'';
+    if(!ref)return;
+    if(e.target.closest&&e.target.closest('.btn-add')) gpEvt(ref,'buy_click',{});
+    if(e.target.closest&&e.target.closest('.btn-wa')) gpEvt(ref,'wa_click',{});
+    const v=e.target.closest&&e.target.closest('.gp-card'); if(v&&!card.dataset.viewed){ card.dataset.viewed='1'; gpEvt(ref,'card_view',{}); }
+  },true);
+  fetch('/api/availability').then(r=>r.json()).then(m=>{ window.gpAvail=m||{}; document.dispatchEvent(new Event('gp-avail')); }).catch(()=>{});
+  window.gpAvailReady=fetch('/api/availability').then(r=>r.json()).then(m=>{ window.gpAvail=m||{}; }).catch(()=>{});
+})();

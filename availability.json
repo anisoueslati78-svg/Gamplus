@@ -1,0 +1,9 @@
+{
+  "_doc": "GAM+ availability — المصدر الوحيد للحقيقة: ورقة الجرد، لا التوقع. لكل مرجع: tier = local|supplier|ask|pending (pending داخلي لا يُعرض)؛ confirmed_at تاريخ التأكيد؛ supplier اسم المورد؛ lead_time المدة/المنطقة. تُملأ فقط بعد تأكيد أنيس من ورقة الجرد inventaire_48.csv.",
+  "example-REF-DO-NOT-USE": {
+    "tier": "pending",
+    "confirmed_at": null,
+    "supplier": "",
+    "lead_time": ""
+  }
+}
