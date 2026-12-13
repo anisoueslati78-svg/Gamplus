@@ -38,7 +38,7 @@ footer a{color:#fff;text-decoration:none}
 <main>
   <div class="crumb"><a href="/">Accueil</a> › <span id="crumb-fam">…</span> › <span>Familles moyennes</span></div>
   <h1 id="h1">🧰 Familles moyennes</h1>
-  <div class="sub" id="sub">Aucun véhicule sélectionné — la compatibilité s\u2019affiche dans chaque pièce. <a href="vehicule2.html">Identifier mon véhicule ›</a></div>
+  <div class="sub" id="sub">Aucun véhicule sélectionné — la compatibilité s’affiche dans chaque pièce. <a href="vehicule2.html">Identifier mon véhicule ›</a></div>
   <div id="list"><div class="loading">⏳ Chargement des familles moyennes…</div></div>
 </main>
 <footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
@@ -60,7 +60,7 @@ document.title='Familles moyennes : '+cat+' — GAM+';
       if(!cfg||!d) await new Promise(r=>setTimeout(r,600*(a+1)));
     }
     if(!d||!d.groups||!d.groups.length){
-      el.innerHTML='<div class="loading">Aucune famille indexée pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
+      el.innerHTML='<div class="loading">Aucune famille indexée pour l’instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
       return;
     }
     const sm=(cfg&&cfg.sm&&cfg.sm[cat])||{};
@@ -92,6 +92,6 @@ document.title='Familles moyennes : '+cat+' — GAM+';
   }
 })();
 </script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

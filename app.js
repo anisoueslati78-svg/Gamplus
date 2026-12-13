@@ -290,46 +290,26 @@ document.addEventListener('click',function(e){
 
 /* ===== VEHICLE MODAL (two-tab identification, overlay on any page) ===== */
 
-/* ===== REMINDER BANNER: 10s after store open; close#1 -> 60s, close#2+ -> 10min ===== */
+
+/* ===== TIMED OVERLAY: full vehicle page after 10s; close#1 -> 60s, close#2+ -> 10min ===== */
 (function(){
   const onHome=/index\.html$|\/$/.test(location.pathname);
   if(onHome)return;
   const hasVeh=()=>{try{return !!localStorage.getItem('gamplus_veh')}catch(e){return true}};
-  let el=null,tt=null;
-  function build(){
-    if(el)return;
-    el=document.createElement('div');
-    el.id='gp-remind';
-    el.style.cssText='position:sticky;top:0;z-index:9999;background:#FEF3C7;border-bottom:1px solid #FDE68A;padding:10px 14px;display:flex;gap:10px;align-items:center;font-family:inherit';
-    el.innerHTML='<div style="flex:1;font-size:.85rem;color:#1F2937">🚗 '+t('compat_t')+' '+t('compat_d')+'</div>'+
-      '<button id="gp-remind-go" style="background:#1E3A8A;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap">'+t('cta_ident')+'</button>'+
-      '<button id="gp-remind-x" aria-label="Fermer" style="background:none;border:none;font-size:1rem;color:#92400E;cursor:pointer;padding:2px">✕</button>';
-    document.body.insertBefore(el,document.body.firstChild);
-    document.getElementById('gp-remind-go').onclick=function(){ el.remove(); gpVehModal(); };
-    document.getElementById('gp-remind-x').onclick=function(){
-      try{
-        const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;
-        sessionStorage.setItem('gp_remind_closes',String(n));
-      }catch(e){}
-      el.remove(); schedule();
-    };
-  }
-  function schedule(){
-    if(tt)clearTimeout(tt);
+  window.gpRemindSchedule=function(){
     let closes=0;try{closes=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){}
     const delay=closes===0?10000:(closes===1?60000:600000);
-    tt=setTimeout(function(){ if(!hasVeh()) build(); }, delay);
-  }
-  schedule();
+    setTimeout(function(){ if(!hasVeh()) gpVehModal(); }, delay);
+  };
+  window.gpRemindSchedule();
 })();
-
 function gpVehModal(){
   if(document.getElementById('gp-veh-modal'))return;
   const ov=document.createElement('div');
   ov.id='gp-veh-modal';
   ov.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px';
   ov.innerHTML='<div style="position:relative;width:100%;max-width:440px;height:78vh;max-height:640px;background:#fff;border-radius:16px;overflow:hidden"><iframe src="vehicule2.html?embed=1" style="width:100%;height:100%;border:none"></iframe></div>';
-  ov.onclick=(e)=>{ if(e.target===ov) ov.remove(); };
+  ov.onclick=(e)=>{ if(e.target===ov){ try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); } };
   document.body.appendChild(ov);
-  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ ov.remove(); location.reload(); } });
+  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} } ov.remove(); location.reload(); } });
 }
