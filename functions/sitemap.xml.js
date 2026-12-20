@@ -2,7 +2,7 @@
 import { IDX_B64 } from './catalogue_index.mjs';
 import { VTREE_B64 } from './vehicles_tree.mjs';
 import { gunzipSync } from 'zlib';
-const PAGES=['','catalogue.html','familles.html','asiatiques.html','vehicule2.html','recherche.html','browse.html','apropos.html','contact.html','partenariat.html','offres.html'];
+const PAGES=['','catalogue','familles','asiatiques','vehicule2','recherche','browse','apropos','contact','partenariat','offres'];
 export async function onRequestGet(){
   const B='https://gamplus.pages.dev/';
   let urls=PAGES.map(p=>`<url><loc>${B}${p}</loc></url>`);
@@ -15,10 +15,10 @@ export async function onRequestGet(){
     const fams=new Set();
     for(const c of cat){ if(c.c) fams.add(c.c); }
     for(const f of [...fams].slice(0,500))
-      urls.push(`<url><loc>${B}familles.html?cat=${encodeURIComponent(f)}</loc></url>`);
+      urls.push(`<url><loc>${B}familles?cat=${encodeURIComponent(f)}</loc></url>`);
     const priced=cat.filter(c=>c.p&&c.p>=8&&c.p<=900&&c.r&&c.t).slice(0,2000);
     for(const c of priced)
-      urls.push(`<url><loc>${B}piece.html?ref=${encodeURIComponent(c.r)}</loc><lastmod>2026-12-11</lastmod></url>`);
+      urls.push(`<url><loc>${B}piece?ref=${encodeURIComponent(c.r)}</loc><lastmod>2026-12-20</lastmod></url>`);
   }catch(e){}
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`,
     {headers:{'Content-Type':'application/xml'}});
