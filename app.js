@@ -32,7 +32,7 @@ const I18N = {
  nav_familles:"Familles",nav_asiatiques:"Asiatiques",compat_t:"Assurez la compatibilité des pièces",compat_d:"en identifiant votre véhicule.",cta_ident:"Identifier mon véhicule",add:"Ajouter au panier",ask_wa:"Demander sur WhatsApp",empty_cart:"Votre panier est vide.",
  total:"Total",results:"Résultats",no_results:"Aucun résultat — envoyez votre demande sur WhatsApp, on la trouve pour vous.",
  more:"Plus de détails",catalogue_title:"Catalogue des pièces",matricule_btn:"Envoyer la photo sur WhatsApp",
- vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp",nav_search:"Recherche avancée",gate_title:"Identifiez votre véhicule — la bonne référence du premier coup",gate_sub:"Pièces auto origine & adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.",cta_veh:"Mon véhicule",cta_veh_sub:"سيارتي — باللائحة أو باللوحة",cta_fam:"Par famille de pièce",cta_fam_sub:"حسب عائلة القطعة",trust_ver:"✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue",trust_ship:"🚚 Grand Tunis 24h · Régions 48h",trust_wa:"💬 Réponse WhatsApp rapide",},
+ vin_wa:"Envoyer le VIN sur WhatsApp",matricule_wa:"Envoyer le matricule sur WhatsApp",nav_search:"Recherche avancée",gate_title:"Identifiez votre véhicule — la bonne référence du premier coup",gate_sub:"Pièces auto origine & adaptable, vérifiées sur 2 sources. Grand Tunis 24h · Régions 48h.",cta_veh:"Mon véhicule",cta_veh_sub:"سيارتي — باللائحة أو باللوحة",cta_fam:"Par famille de pièce",cta_fam_sub:"حسب عائلة القطعة",trust_ver:"✅ 4 264 réf. vérifiées ×2 sources · 171 249 en catalogue",trust_ship:"🚚 Grand Tunis 24h · Régions 48h",trust_wa:"💬 Réponse WhatsApp rapide",addr:"Ben Arous, Tunisie — siège en cours d'ouverture",},
  ar:{nav_home:"الرئيسية",nav_catalogue:"الكتالوغ",nav_about:"من نحن",nav_pro:"فضاء المهنيين",nav_contact:"اتصل بنا",
  findus_title:"موقعنا",shop_addr:"📍 شارع فرنسا، بن عروس — GAM+",shop_hours:"الاثنين–السبت: 08:00–18:00 · الأحد: مغلق",shop_dir:"🧭 الاتجاهات",open_now:"🟢 مفتوح الآن",closed_now:"🔴 مغلق الآن",
  hero_title:"المرجع الصحيح من المرة الأولى — <em>بأرخص سعر متوفر</em>",
@@ -53,7 +53,7 @@ const I18N = {
  nav_familles:"العائلات",nav_asiatiques:"الآسيوية",compat_t:"اضمن توافق القطع",compat_d:"بتحديد سيارتك.",cta_ident:"حدّد سيارتي",add:"أضف إلى السلة",ask_wa:"اطلب عبر واتساب",empty_cart:"سلتك فارغة.",
  total:"المجموع",results:"النتائج",no_results:"لا نتائج — أرسل طلبك على واتساب وسنجده لك.",
  more:"تفاصيل أكثر",catalogue_title:"كتالوغ القطع",matricule_btn:"أرسل الصورة على واتساب",
- vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب",nav_search:"البحث المتقدم",gate_title:"حدّد سيارتك — المرجع الصحيح من المرة الأولى",gate_sub:"قطع غيار أصلية ومعتمدة، مُتحققة من مصدرين. تونس الكبرى 24 ساعة · الولايات 48 ساعة.",cta_veh:"سيارتي",cta_veh_sub:"بالبطاقة الرمادية أو باللوحة",cta_fam:"حسب عائلة القطعة",cta_fam_sub:"تصفح العائلات الكبرى",trust_ver:"✅ \u20664 264\u2069 مرجعًا مُتحقَّقًا من مصدرين · \u2066171 249\u2069 في الكتالوغ",trust_ship:"🚚 تونس الكبرى \u206624\u2069 ساعة · الولايات \u206648\u2069 ساعة",trust_wa:"💬 رد سريع على واتساب",},
+ vin_wa:"أرسل رقم الهيكل على واتساب",matricule_wa:"أرسل رقم اللوحة على واتساب",nav_search:"البحث المتقدم",gate_title:"حدّد سيارتك — المرجع الصحيح من المرة الأولى",gate_sub:"قطع غيار أصلية ومعتمدة، مُتحققة من مصدرين. تونس الكبرى 24 ساعة · الولايات 48 ساعة.",cta_veh:"سيارتي",cta_veh_sub:"بالبطاقة الرمادية أو باللوحة",cta_fam:"حسب عائلة القطعة",cta_fam_sub:"تصفح العائلات الكبرى",trust_ver:"✅ \u20664 264\u2069 مرجعًا مُتحقَّقًا من مصدرين · \u2066171 249\u2069 في الكتالوغ",trust_ship:"🚚 تونس الكبرى \u206624\u2069 ساعة · الولايات \u206648\u2069 ساعة",trust_wa:"💬 رد سريع على واتساب",addr:"بن عروس، تونس — المقر قيد الافتتاح",},
  en:{nav_home:"Home",nav_catalogue:"Catalogue",nav_about:"About us",nav_pro:"PRO area",nav_contact:"Contact",
  findus_title:"Find us",shop_addr:"📍 Rue de France, Ben Arous — GAM+",shop_hours:"Mon–Sat: 08:00–18:00 · Sun: Closed",shop_dir:"🧭 Directions",open_now:"🟢 Open now",closed_now:"🔴 Closed now",
  hero_title:"The right reference the first time — <em>at the best available price</em>",
@@ -74,16 +74,21 @@ const I18N = {
  nav_familles:"Families",nav_asiatiques:"Asian vehicles",compat_t:"Ensure parts compatibility",compat_d:"by identifying your vehicle.",cta_ident:"Identify my vehicle",add:"Add to cart",ask_wa:"Ask on WhatsApp",empty_cart:"Your cart is empty.",
  total:"Total",results:"Results",no_results:"No result — send your request on WhatsApp, we'll find it for you.",
  more:"More details",catalogue_title:"Parts catalogue",matricule_btn:"Send the photo on WhatsApp",
- vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp",nav_search:"Advanced search",gate_title:"Identify your vehicle \u2014 the right reference the first time",gate_sub:"Original & aftermarket parts, verified on 2 sources. Grand Tunis 24h \u00b7 Regions 48h.",cta_veh:"My vehicle",cta_veh_sub:"By registration card or plate",cta_fam:"By part family",cta_fam_sub:"Browse the main families",trust_ver:"\u2705 4,264 refs verified \u00d72 sources \u00b7 171,249 in catalogue",trust_ship:"\ud83d\ude9a Grand Tunis 24h \u00b7 Regions 48h",trust_wa:"\ud83d\udcac Fast WhatsApp reply"}
+ vin_wa:"Send the VIN on WhatsApp",matricule_wa:"Send the plate number on WhatsApp",nav_search:"Advanced search",gate_title:"Identify your vehicle \u2014 the right reference the first time",gate_sub:"Original & aftermarket parts, verified on 2 sources. Grand Tunis 24h \u00b7 Regions 48h.",cta_veh:"My vehicle",cta_veh_sub:"By registration card or plate",cta_fam:"By part family",cta_fam_sub:"Browse the main families",trust_ver:"\u2705 4,264 refs verified \u00d72 sources \u00b7 171,249 in catalogue",trust_ship:"\ud83d\ude9a Grand Tunis 24h \u00b7 Regions 48h",trust_wa:"\ud83d\udcac Fast WhatsApp reply",addr:"Ben Arous, Tunisia — opening address not yet published"}
 };
 let LANG = localStorage.getItem('gamplus_lang') || 'fr';
+let PAGE_MAP = null;
 
 function t(k){return (I18N[LANG] && I18N[LANG][k]) || I18N.fr[k] || k}
 function setLang(l){LANG=l;localStorage.setItem('gamplus_lang',l);applyI18n()}
 function applyI18n(){
   document.documentElement.lang = LANG;
   document.documentElement.dir = (LANG==='ar') ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    const pm=PAGE_MAP&&PAGE_MAP[k];
+    el.innerHTML=(pm&&((LANG==='ar'&&pm.ar)||pm.fr))||t(k);
+  });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
   document.querySelectorAll('.lang-sel button').forEach(b=>b.classList.remove('active'));
   const btn=document.getElementById('l-'+LANG); if(btn)btn.classList.add('active');

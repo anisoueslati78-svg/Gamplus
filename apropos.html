@@ -107,10 +107,8 @@ APP_PAGE_ABOUT = {
  partner_p:{fr:"Mécaniciens, magasins de pièces, garages, transporteurs, fournisseurs : GAM+ se construit avec ceux qui travaillent bien. Prix de gros réservés aux professionnels, contrats de fourniture, et une collaboration bâtie sur la confiance. Écrivez-nous — nous répondons vite.",ar:"ميكانيكيون، محلات قطع، مرآبات، ناقلون، موردون: تبني GAM+ نفسها مع من يعمل بإتقان. أسعار جملة للمهنيين، عقود توريد، وتعاون مبني على الثقة. راسلونا — نجيب بسرعة.",en:"Mechanics, shops, garages, carriers, suppliers: GAM+ is built with those who work well. Wholesale prices for professionals, supply contracts, and collaboration built on trust. Write to us — we answer fast."},
  partner_cta:{fr:"Découvrir l'espace PRO",ar:"اكتشف فضاء PRO",en:"Discover the PRO area"}
 };
-document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const k=el.dataset.i18n; if(APP_PAGE_ABOUT[k]) el.innerHTML = (LANG==='ar'&&APP_PAGE_ABOUT[k].ar)||APP_PAGE_ABOUT[k].fr;
-});
-initI18n();
+PAGE_MAP=APP_PAGE_ABOUT;
+applyI18n();
 </script>
 </body>
 </html>

@@ -116,8 +116,8 @@ APP_PAGE_CONTACT={
  c_social:{fr:"Même nom partout : pages en cours de lancement — suivez-nous dès l'ouverture.",ar:"الاسم نفسه في كل مكان: الصفحات قيد الإطلاق — تابعونا منذ الافتتاح.",en:"Same name everywhere: pages launching soon — follow us from day one."},
  c_cta:{fr:"💬 Écrire sur WhatsApp maintenant",ar:"💬 اكتب على واتساب الآن",en:"💬 Message on WhatsApp now"}
 };
-document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(APP_PAGE_CONTACT[k])el.innerHTML=(LANG==='ar'&&APP_PAGE_CONTACT[k].ar)||APP_PAGE_CONTACT[k].fr});
-initI18n();
+PAGE_MAP=APP_PAGE_CONTACT;
+applyI18n();
 </script>
 </body>
 </html>

@@ -112,7 +112,7 @@ APP_PAGE_PRO={
  pro_send:{fr:"Envoyer la demande via WhatsApp",ar:"أرسل الطلب عبر واتساب",en:"Send request via WhatsApp"},
  pro_note:{fr:"L'inscription est validée manuellement par le gérant — vous recevrez vos identifiants PRO sur WhatsApp.",ar:"يُوافق على التسجيل يدويًا من المسيّر — ستتلقى بيانات PRO على واتساب.",en:"Registration is manually validated by the manager — you'll receive your PRO credentials on WhatsApp."}
 };
-document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(APP_PAGE_PRO[k])el.innerHTML=(LANG==='ar'&&APP_PAGE_PRO[k].ar)||APP_PAGE_PRO[k].fr});
+PAGE_MAP=APP_PAGE_PRO;
 function proSubmit(e){
   e.preventDefault();
   const shop=document.getElementById('p-shop').value,phone=document.getElementById('p-phone').value;
