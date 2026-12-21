@@ -175,8 +175,11 @@ async function liveSearch(q){
   const grid=document.getElementById('site-grid');
   const ph=document.createElement('div');ph.className='site-card';ph.id='live-ph';ph.innerHTML='<h3>⚡ Recherche GAM+ en direct…</h3><p>Vidange.tn et autres sources tunisiennes — marques, prix, photos.</p>';
   grid.prepend(ph);
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(), 8000);
   try{
-    const r=await fetch('/api/search?mode='+MODE+'&q='+encodeURIComponent(q));
+    const r=await fetch('/api/search?mode='+MODE+'&q='+encodeURIComponent(q),{signal:ctrl.signal,cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
     const d=await r.json();
     const ph2=document.getElementById('live-ph'); if(ph2)ph2.remove();
     if(!d.results || !d.results.length){
@@ -194,7 +197,8 @@ async function liveSearch(q){
     wrap.innerHTML+='<h2 style="color:var(--navy);font-size:1rem;margin:6px 0">⚡ Résultats en direct ('+d.results.length+') — marque · prix · photo</h2>'+
       '<div class="grid">'+d.results.map(p=>cardLive(p)).join('')+'</div>';
     grid.prepend(wrap);
-  }catch(e){const p2=document.getElementById('live-ph');if(p2)p2.querySelector('p').textContent='Recherche directe indisponible pour le moment — utilisez les sites ci-dessous.';}
+  }catch(e){const p2=document.getElementById('live-ph');if(p2)p2.querySelector('p').textContent='Recherche directe indisponible (délai/réponse invalide) — utilisez les sites ci-dessous.';}
+  finally { clearTimeout(timer); }
 }
 function cardLive(p){
   const img=p.image?'<img src="'+p.image+'" alt="'+p.title+'" style="width:100%;height:130px;object-fit:contain;border-radius:8px;background:#fff">':'';
