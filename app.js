@@ -207,7 +207,7 @@ function loadProducts(containerId,filter){
   if(filter) fetchLive(filter,el); // live refs always: static demo cards never short-circuit the real catalogue
   if(!list.length && filter){
     const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, je cherche : '+filter+' — référence et prix svp. السلام عليكم، نبحث على: '+filter+' — المرجع والسعر من فضلكم.');
-    el.innerHTML='<div class="empty-state">'+t('no_results')+'<br><small>'+filter+'</small><br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">'+t('ask_wa')+'</a></div>';
+    el.innerHTML='<div class="empty-state">'+t('no_results')+'<br><small>'+escHtml(filter)+'</small><br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">'+t('ask_wa')+'</a></div>';
     fetchLive(filter,el);
     return;
   }
@@ -244,6 +244,7 @@ function openCart(){ensureCartDrawer();document.getElementById('cart-drawer').cl
 function closeCart(){document.getElementById('cart-drawer').classList.remove('open')}
 function fmtPrice(v){return new Intl.NumberFormat('fr-TN',{minimumFractionDigits:3,maximumFractionDigits:3}).format(v)+' TND'}
 function esc(s){return String(s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;')}
+function escHtml(s){return String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function renderCartItems(){
   const box=document.getElementById('cart-items');if(!box)return;
   const c=getCart();
