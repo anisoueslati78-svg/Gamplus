@@ -90,43 +90,43 @@ body.embed .embed-x{position:fixed;top:10px;right:12px;background:#fff;border:no
     </div>
   </div></header>
 <main>
-<h1>Identifiez votre véhicule</h1>
-<p class="sub">Choisissez votre marque, votre famille de modèle puis le type exact (motorisation & dates). Les pièces affichées ensuite seront compatibles avec votre véhicule.</p>
-<div class="tip">💡 <strong>Astuce :</strong> les marques les plus demandées en Tunisie s'affichent en premier — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…</div>
-<div class="tip">🔹 <strong>Privilégiez l’identification par plaque d’immatriculation</strong> — envoyez la photo de la carte grise sur WhatsApp pour des résultats plus précis.</div>
+<h1 data-i18n="veh_h1">Identifiez votre véhicule</h1>
+<p class="sub" data-i18n="veh_sub">Choisissez votre marque, votre famille de modèle puis le type exact (motorisation & dates). Les pièces affichées ensuite seront compatibles avec votre véhicule.</p>
+<div class="tip"><span data-i18n="veh_tip1">💡 <strong>Astuce :</strong> les marques les plus demandées en Tunisie s'affichent en premier — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…</span></div>
+<div class="tip"><span data-i18n="veh_tip2">🔹 <strong>Privilégiez l’identification par plaque d’immatriculation</strong> — envoyez la photo de la carte grise sur WhatsApp pour des résultats plus précis.</span></div>
 
 <div id="garage-box" style="display:none;margin-bottom:12px">
-  <label style="font-size:.85rem;color:#6B7280;display:block;margin-bottom:6px">Ou — Mon garage (véhicules enregistrés) :</label>
+  <label data-i18n="veh_garage" style="font-size:.85rem;color:#6B7280;display:block;margin-bottom:6px">Ou — Mon garage (véhicules enregistrés) :</label>
   <select id="garage-sel" style="width:100%;padding:12px;border:2px solid #E5E7EB;border-radius:12px;font-size:.95rem;background:#fff"></select>
 </div>
 <div class="tabs">
-  <button id="tab-plate" onclick="switchTab('plate')">Immatriculation</button>
-  <button id="tab-model" class="active" onclick="switchTab('model')">Modèle ou VIN</button>
+  <button id="tab-plate" data-i18n="veh_tab_plate" onclick="switchTab('plate')">Immatriculation</button>
+  <button id="tab-model" data-i18n="veh_tab_model" class="active" onclick="switchTab('model')">Modèle ou VIN</button>
 </div>
 <div id="panel-plate" style="display:none">
   <div class="tip">
-  <input class="searchrow" id="plate-input" placeholder="Ex. 123 TU 4567">
-  <button class="go2" id="plate-go" style="margin-top:10px">Trouver mes pièces →</button>
-  <p style="margin-top:8px;font-size:.85rem;color:#6B7280">En Tunisie, la plaque ne contient pas le modèle — envoyez-nous la carte grise sur WhatsApp et nous identifions votre véhicule exactement (réponse rapide).</p>
+  <input class="searchrow" id="plate-input" data-i18n-ph="veh_plate_input" placeholder="Ex. 123 TU 4567">
+  <button class="go2" id="plate-go" data-i18n="veh_plate_go" style="margin-top:10px">Trouver mes pièces →</button>
+  <p data-i18n="veh_plate_note" style="margin-top:8px;font-size:.85rem;color:#6B7280">En Tunisie, la plaque ne contient pas le modèle — envoyez-nous la carte grise sur WhatsApp et nous identifions votre véhicule exactement (réponse rapide).</p>
   </div>
 </div>
 <div id="panel-model">
   <div class="steps">
     <div class="row">
-      <button class="dd-trigger placeholder" id="sel-brand" onclick="openDD('brand')">Marque ▾</button>
+      <button class="dd-trigger placeholder" id="sel-brand" data-i18n="veh_brand" onclick="openDD('brand')">Marque ▾</button>
     </div>
     <div class="row">
-      <button class="dd-trigger placeholder" id="sel-fam" disabled onclick="openDD('fam')">Famille ▾</button>
+      <button class="dd-trigger placeholder" id="sel-fam" disabled data-i18n="veh_fam" onclick="openDD('fam')">Famille ▾</button>
       <button class="go" id="go" disabled onclick="goSearch()">→</button>
     </div>
     <div class="row">
-      <button class="dd-trigger placeholder" id="sel-type" disabled onclick="openDD('type')">Type ▾</button>
+      <button class="dd-trigger placeholder" id="sel-type" disabled data-i18n="veh_type" onclick="openDD('type')">Type ▾</button>
     </div>
-    <input class="searchrow" id="vin" placeholder="Ou collez votre VIN (17 caractères) — optionnel">
+    <input class="searchrow" id="vin" data-i18n-ph="veh_vin" placeholder="Ou collez votre VIN (17 caractères) — optionnel">
   </div>
   <div class="selected" id="selbox">
     <strong id="selline" style="color:var(--navy-dark)"></strong>
-    <button class="go2" onclick="goSearch()">Voir les pièces compatibles →</button>
+    <button class="go2" data-i18n="veh_view" onclick="goSearch()">Voir les pièces compatibles →</button>
   </div>
 </div>
 </main>
@@ -135,12 +135,12 @@ body.embed .embed-x{position:fixed;top:10px;right:12px;background:#fff;border:no
 </footer>
 <div class="dd" id="dd" onclick="if(event.target===this)closeDD()">
   <div class="dd-panel">
-    <h3 id="dd-title">Marque</h3>
-    <div id="dd-chips" class="dd-chips"></div>
-    <input id="dd-q" placeholder="Filtrer…" oninput="renderDD()">
-    <div class="dd-list" id="dd-list"></div>
-    <button class="dd-close" onclick="closeDD()">Fermer</button>
-  </div>
+      <h3 id="dd-title" data-i18n="veh_dd_title">Marque</h3>
+      <div id="dd-chips" class="dd-chips"></div>
+      <input id="dd-q" data-i18n-ph="veh_dd_q" placeholder="Filtrer…" oninput="renderDD()">
+      <div id="dd-list" class="dd-list"></div>
+      <button class="dd-close" data-i18n="veh_dd_close" onclick="closeDD()">Fermer</button>
+    </div>
 </div>
 <script src="app.js?v=13"></script>
 <script>
@@ -229,6 +229,28 @@ document.getElementById('plate-go').onclick=plateGo;
   }
 })();
 init();
+const APP_PAGE_VEHICULE={
+ veh_h1:{fr:"Identifiez votre véhicule",ar:"حدّد سيارتك",en:"Identify your vehicle"},
+ veh_sub:{fr:"Choisissez votre marque, votre famille de modèle puis le type exact (motorisation & dates). Les pièces affichées ensuite seront compatibles avec votre véhicule.",ar:"اختر مارستك والعائلة ثم النوع الدقيق (المحرك والتاريخ). القطع المعروضة لاحقًا ستكون متوافقة بمركبتك.",en:"Choose your brand, model family then exact type (engine & dates). Parts shown next will match your vehicle."},
+ veh_tip1:{fr:"💡 <strong>Astuce :</strong> les marques les plus demandées en Tunisie s'affichent en premier — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…",ar:"💡 <strong>نصيحة:</strong> علامات تونس الأكثر طلبًا تظهر أولًا — رينو، داسي، بيجو، سيتروين، هيونداي، كيا، تويوتا، إيزوزو، تشيري…",en:"💡 <strong>Tip:</strong> the most requested brands in Tunisia come first — Renault, Dacia, Peugeot, Citroën, Hyundai, Kia, Toyota, Isuzu, Chery…"},
+ veh_tip2:{fr:"🔹 <strong>Privilégiez l’identification par plaque d’immatriculation</strong> — envoyez la photo de la carte grise sur WhatsApp pour des résultats plus précis.",ar:"🔹 <strong>فضّل التحديد بواسطة رقم اللوحة</strong> — أرسل صورة البطاقة الرمادية على واتساب للحصول على نتائج أدق.",en:"🔹 <strong>Prefer plate number identification</strong> — send the registration card photo on WhatsApp for more accurate results."},
+ veh_garage:{fr:"Ou — Mon garage (véhicules enregistrés) :",ar:"أو — مرآتي (مركبات محفوظة) :",en:"Or — My garage (saved vehicles):"},
+ veh_tab_plate:{fr:"Immatriculation",ar:"اللوحة",en:"Plate"},
+ veh_tab_model:{fr:"Modèle ou VIN",ar:"الموديل أو الـ VIN",en:"Model or VIN"},
+ veh_plate_input:{fr:"Ex. 123 TU 4567",ar:"مثال: 123 TU 4567",en:"e.g. 123 TU 4567"},
+ veh_plate_go:{fr:"Trouver mes pièces →",ar:"ابحث عن قطعي →",en:"Find my parts →"},
+ veh_plate_note:{fr:"En Tunisie, la plaque ne contient pas le modèle — envoyez-nous la carte grise sur WhatsApp et nous identifions votre véhicule exactement (réponse rapide).",ar:"تونس: اللوحة لا تحتوي الموديل — أرسل لنا البطاقة الرمادية على واتساب ونحدد مركبتك بدقة (رد سريع).",en:"In Tunisia, the plate does not contain the model — send us the registration card on WhatsApp and we identify your vehicle exactly (quick reply)."},
+ veh_brand:{fr:"Marque",ar:"مارسة",en:"Brand"},
+ veh_fam:{fr:"Famille",ar:"عائلة",en:"Family"},
+ veh_type:{fr:"Type",ar:"نوع",en:"Type"},
+ veh_vin:{fr:"Ou collez votre VIN (17 caractères) — optionnel",ar:"أو الصق الـ VIN (17 حرفًا) — اختياري",en:"Or paste your VIN (17 characters) — optional"},
+ veh_view:{fr:"Voir les pièces compatibles →",ar:"اعرض القطع المتوافقة →",en:"View compatible parts →"},
+ veh_dd_title:{fr:"Marque",ar:"مارسة",en:"Brand"},
+ veh_dd_q:{fr:"Filtrer…",ar:"تصفية…",en:"Filter…"},
+ veh_dd_close:{fr:"Fermer",ar:"إغلاق",en:"Close"}
+};
+PAGE_MAP=APP_PAGE_VEHICULE;
+applyI18n();
 </script>
 <script>
 (function(){const q=new URLSearchParams(location.search);if(q.get('embed')==='1'){document.body.classList.add('embed');const x=document.createElement('button');x.className='embed-x';x.textContent='\u2715';x.onclick=()=>{try{window.parent.postMessage({gpvehclose:1},'*')}catch(e){}};document.body.appendChild(x);}})();
