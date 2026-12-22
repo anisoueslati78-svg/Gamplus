@@ -322,7 +322,9 @@ document.addEventListener('click',function(e){
 /* ===== TIMED OVERLAY: full vehicle page after 10s; close#1 -> 60s, close#2+ -> 10min ===== */
 (function(){
   const onHome=/index\.html$|\/$/.test(location.pathname);
-  if(onHome)return;
+  const onVehiclePath=/\/(vehicule|grandes-veh|moyennes-veh|familles-veh)\.html($|[?#])/.test(location.pathname);
+  const embedMode=new URLSearchParams(location.search).get('embed')==='1';
+  if(onHome||onVehiclePath||embedMode)return;
   const hasVeh=()=>{try{return !!localStorage.getItem('gamplus_veh')}catch(e){return true}};
   window.gpRemindSchedule=function(){
     let closes=0;try{closes=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){}
