@@ -341,7 +341,7 @@ function gpVehModal(){
   x.setAttribute('aria-label','إغلاق');
   x.style.cssText='position:absolute;top:8px;right:8px;width:24px;height:24px;border:none;border-radius:50%;background:#fff;color:#1E3A8A;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:20';
   ov.appendChild(x);
-  function closeModal(){ ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); }
+  function closeModal(){ try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); }
   ov.onclick=(e)=>{ if(e.target===ov) closeModal(); };
   x.onclick=closeModal;
   document.body.appendChild(ov);
