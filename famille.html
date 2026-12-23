@@ -28,9 +28,13 @@ h1{color:var(--navy-dark);font-size:1.25rem;margin-bottom:4px}
 .loading{text-align:center;padding:40px;color:#6B7280}
 footer{background:var(--navy-dark);color:#94A3B8;text-align:center;padding:16px;font-size:.85rem;margin-top:24px}
 footer a{color:#fff;text-decoration:none}
+body.embed header,body.embed footer{display:none}
+body.embed main{padding-top:10px;max-width:720px}
+body.embed .crumb a[href="/"],body.embed .crumb a[href="index.html"],body.embed .crumb a[href="vehicule2.html"]{display:none}
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
 <header><div class="topbar">
   <a class="logo-wrap" href="/"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></a>
   <nav><a style="color:#fff;text-decoration:none" href="catalogue.html">Catalogue</a></nav>
@@ -46,8 +50,11 @@ footer a{color:#fff;text-decoration:none}
 window.WA=window.WA||'https://wa.me/21698466656';
 const P=new URLSearchParams(location.search);
 const veh=P.get('veh')||'', cat=P.get('cat')||'';
+const EMBED=P.get('embed')==='1';
 document.getElementById('vehline').textContent=(veh?'🚗 '+veh+' — ':'')+cat;
-document.getElementById('crumb-back').href=veh?('familles-veh.html?veh='+encodeURIComponent(veh)):'moyennes.html?cat='+encodeURIComponent(cat);
+let backHref=veh?('familles-veh.html?veh='+encodeURIComponent(veh)):'moyennes.html?cat='+encodeURIComponent(cat);
+if(veh&&EMBED) backHref+='&embed=1';
+document.getElementById('crumb-back').href=backHref;
 document.title='Petites familles : '+cat+' — GAM+';
 // petite-famille rules: positional words split the moyenne family
 const RULES=[
@@ -95,7 +102,7 @@ let GP_LABELS={};
     el.innerHTML=order.map((lab,i)=>{
       const g=groups[lab];
       const q=lab.includes('— avant')?'avant':lab.includes('— arrière')?'arrière':lab.includes('— gauche')?'gauche':lab.includes('— droite')?'droite':lab.includes('— frein à main')?'frein à main':'';
-      const href='catalogue.html?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat)+(q?'&q='+encodeURIComponent(q):'');
+      const href='catalogue.html?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat)+(q?'&q='+encodeURIComponent(q):'')+(EMBED&&veh?'&embed=1':'');
       const hide=i>=LIMIT?' style="display:none" class="pf-more"':'';
       return '<div class="pf"'+(i>=LIMIT?' data-more="1"':'')+'><b><a href="'+href+'">'+lab+'</a></b><span class="n">'+g.length+' réf.</span><span class="go">›</span></div>';
     }).join('')+(order.length>LIMIT?'<div class="voirplus" id="voirplus" style="text-align:center;margin:14px 0"><button onclick="document.querySelectorAll(\'.pf[data-more]\').forEach(e=>e.style.display=\'flex\');this.parentNode.remove()" style="background:#fff;border:1px solid #D1D5DB;border-radius:10px;padding:11px 22px;font-weight:800;color:#1E3A8A;cursor:pointer;font-size:.95rem">› Voir plus ('+(order.length-LIMIT)+')</button></div>':'');
@@ -105,6 +112,6 @@ let GP_LABELS={};
   }
 })();
 </script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

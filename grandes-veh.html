@@ -33,6 +33,7 @@ footer{background:var(--navy-dark);color:#94A3B8;text-align:center;padding:16px;
 footer a{color:#fff;text-decoration:none}
 body.embed header,body.embed footer{display:none}
 body.embed main{padding-top:10px;max-width:720px}
+body.embed .crumb a[href="/"],body.embed .crumb a[href="index.html"],body.embed .crumb a[href="vehicule2.html"]{display:none}
 </style>
 </head>
 <body>
@@ -53,6 +54,7 @@ const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'�
 const ORDER=['Freinage','Pièces moteur','Filtres et huile','Amortissement & Suspension','Transmission, Embrayage & Direction','Électricité & Éclairage','Carrosserie / Vitres / Peinture','Climatisation','Pneus & Roue','Échappement','Joints et Étanchéité','Accessoires, Outillage & Entretien','Autres pièces'];
 (async()=>{
   const veh=new URLSearchParams(location.search).get('veh')||'';
+  const EMBED=new URLSearchParams(location.search).get('embed')==='1';
   document.getElementById('vehline').textContent='🚗 '+veh;
   if(!veh){document.getElementById('grid').innerHTML='<div class="loading">Aucun véhicule — revenez à <a href="vehicule2.html">Mon véhicule</a>.</div>';return;}
   let d=null;
@@ -68,12 +70,12 @@ const ORDER=['Freinage','Pièces moteur','Filtres et huile','Amortissement & Sus
   if(!total){el.innerHTML='<div class="loading">Aucune pièce indexée pour ce véhicule pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';return;}
   el.innerHTML=ORDER.map(g=>{
     const n=by[g]||0;
-    return `<a class="gcard${n?'':' zero'}" href="moyennes-veh.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(g)}">
+    return `<a class="gcard${n?'':' zero'}" href="moyennes-veh.html?veh=${encodeURIComponent(veh)}&cat=${encodeURIComponent(g)}${EMBED?'&embed=1':''}">
       <div class="ic">${ICONS[g]||'🔩'}</div><h3>${g}</h3>
       <div class="n">${n} réf.</div><span class="go">Voir les familles ›</span></a>`;
   }).join('');
 })();
 </script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

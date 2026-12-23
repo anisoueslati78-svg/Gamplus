@@ -55,9 +55,14 @@ footer{background:var(--navy-dark);color:#9CA3AF;padding:28px 16px;margin-top:40
 footer a{color:var(--orange);text-decoration:none}
 .wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:99}
 @media(max-width:640px){.topbar{justify-content:center}h1{font-size:1.05rem}.top{padding:14px}}
+body.embed header,body.embed footer{display:none}
+body.embed main{padding-top:10px;max-width:720px}
+body.embed .wa-float{display:none}
+body.embed .crumbs a[href="/"],body.embed .crumbs a[href="index.html"],body.embed .crumbs a[href="vehicule2.html"]{display:none}
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
 <header><div class="topbar">
     <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
     <nav>
@@ -82,7 +87,7 @@ footer a{color:var(--orange);text-decoration:none}
 <strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous, Tunisie — Rue de France · 📞 <a href="https://wa.me/21698466656">98 466 656</a>
 </div></footer>
 <a class="wa-float" href="https://wa.me/21698466656">💬</a>
-<script src="app.js?v=13">
+<script src="app.js?v=14">
 function printFiche(PD){
   const h = PD.hit;
   const wa = 'https://wa.me/21698466656';
@@ -103,8 +108,11 @@ function d1(off){return ddate(off)}
 function d2(off){return ddate(off)}
 function ddate(off){const x=new Date();x.setDate(x.getDate()+off);return x.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})}
 function rowEq(c){
+  const P0=new URLSearchParams(location.search);
+  const veh0=P0.get('veh')||'';
+  const emb0=P0.get('embed')==='1'?'&embed=1':'';
   const wa=PWA+'?text='+encodeURIComponent('Bonjour GAM+, je demande : '+c.t+' — réf. '+(c.r||'')+' ('+c.b+')');
-  const link=c.nref?('piece.html?ref='+encodeURIComponent(c.nref)):'';
+  const link=c.nref?('piece.html?ref='+encodeURIComponent(c.nref)+(veh0?'&veh='+encodeURIComponent(veh0):'')+emb0):'';
   const tag=c.origin==='origine'?'<span class="badge" style="padding:2px 8px;font-size:.68rem">OEM / Origine</span>':'<span class="badge" style="padding:2px 8px;font-size:.68rem;background:#EFF6FF;color:#1E3A8A">Adaptable</span>';
   return `<div class="eqrow"><div style="flex:1"><div class="t">${link?`<a style="color:var(--navy);text-decoration:none" href="${link}">${c.t}</a>`:c.t}</div><div class="m">${c.b} · Réf : ${c.r||'—'} · ${c.s?'🟢 Disponible':'Sur commande'} ${tag}</div></div><div>${c.p?`<span class="p">${fmtP(c.p)}<small style="display:block;color:#9CA3AF;font-size:.62rem">indicatif</small></span>`:'<small>Prix sur demande</small>'}</div><a class="wa" style="padding:8px 14px;font-size:.8rem;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;background:#25D366" target="_blank" href="${wa}">Commander</a></div>`;
 }
@@ -134,14 +142,24 @@ function rowEq(c){
   const crumbBrand=(h.b||'').replace(/\s*OEM\s*$/i,'');
   const P=new URLSearchParams(location.search);
   const pveh=P.get('veh')||'';
+  const EMBED=P.get('embed')==='1';
   const famGr=(window.__FAMMAP&&window.__FAMMAP[h.c])||null;
-  const gLink=famGr?` › <a href="familles.html?cat=${encodeURIComponent(famGr)}">${famGr}</a>`:'';
-  const mLink=h.c?` › <a href="${pveh?'famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c):'catalogue.html?cat='+encodeURIComponent(h.c)}">${h.c}</a>`:'';
-  const buildCrumb=(famGr)=>`<div class="crumbs"><a href="/">🏠 Accueil</a>${famGr?` › <a href="familles.html?cat=${encodeURIComponent(famGr)}">${famGr}</a>`:''}${h.c?` › <a href="${pveh?'famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c):'catalogue.html?cat='+encodeURIComponent(h.c)}">${h.c}</a>`:''} › ${h.t}</div>`;
-  const crumb=buildCrumb(famGr);
+  const crumbHTML=(fg)=>{
+    const g=fg||famGr;
+    const gl=(EMBED&&pveh&&g)?
+      ` › <a href="moyennes-veh.html?veh=${encodeURIComponent(pveh)}&cat=${encodeURIComponent(g)}&embed=1">${g}</a>` :
+      (g?` › <a href="familles.html?cat=${encodeURIComponent(g)}">${g}</a>`:'');
+    let mb;
+    if(EMBED&&pveh) mb='famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c)+'&embed=1';
+    else if(pveh) mb='famille.html?veh='+encodeURIComponent(pveh)+'&cat='+encodeURIComponent(h.c);
+    else mb='catalogue.html?cat='+encodeURIComponent(h.c);
+    const ml=h.c?` › <a href="${mb}">${h.c}</a>`:'';
+    return `<div class="crumbs"><a href="/">🏠 Accueil</a>${gl}${ml} › ${h.t}</div>`;
+  };
+  const crumb=crumbHTML(famGr);
   if(window.__FAMMAP_P&&!famGr) window.__FAMMAP_P.then(()=>{
     const fg=(window.__FAMMAP&&window.__FAMMAP[h.c])||null;
-    if(fg){ const el=document.querySelector('.crumbs'); if(el) el.outerHTML=buildCrumb(fg); }
+    if(fg){ const el=document.querySelector('.crumbs'); if(el) el.outerHTML=crumbHTML(fg); }
   });
   m.innerHTML=`
   ${crumb}

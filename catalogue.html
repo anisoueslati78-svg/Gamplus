@@ -70,9 +70,14 @@ footer a{color:#F59E0B;text-decoration:none}
 .empty-state{text-align:center;padding:40px;color:#6B7280}
 [dir=rtl]{text-align:right}
 @media(max-width:640px){.topbar{justify-content:center}}
+body.embed header,body.embed footer{display:none}
+body.embed main{padding-top:10px;max-width:720px}
+body.embed .wa-float{display:none}
+body.embed .crumb a[href="index.html"],body.embed .crumb a[href="vehicule2.html"]{display:none}
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
 <header>
   <div class="topbar">
     <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>
@@ -120,7 +125,7 @@ footer a{color:#F59E0B;text-decoration:none}
     </div>
   </div>
 </div>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script>
 (function(){
   const q=new URLSearchParams(location.search);
@@ -182,9 +187,10 @@ function filterCatalogue(){loadProducts('products',document.getElementById('filt
 (function(){
   const veh=new URLSearchParams(location.search).get('veh');
   const cat=new URLSearchParams(location.search).get('cat');
+  const EMBED=new URLSearchParams(location.search).get('embed')==='1';
   if(!veh)return;
   const el=document.getElementById('products');
-  el.innerHTML='<div class="empty-state"><b>🚗 '+escHtml(veh)+(cat?' — '+escHtml(cat):'')+'</b>'+(cat?' <a style="color:var(--navy);font-weight:700" href="familles-veh.html?veh='+encodeURIComponent(veh)+'">← toutes les familles</a>':'')+'</div><div id="veh-live"></div>';
+  el.innerHTML='<div class="empty-state"><b>🚗 '+escHtml(veh)+(cat?' — '+escHtml(cat):'')+'</b>'+(cat?' <a style="color:var(--navy);font-weight:700" href="familles-veh.html?veh='+encodeURIComponent(veh)+(EMBED?'&embed=1':'')+'">← toutes les familles</a>':'')+'</div><div id="veh-live"></div>';
   fetch('/api/search?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat||'')+'&q=')
     .then(r=>r.json()).then(d=>{
       const res=(d.results||[]).slice(0,48);

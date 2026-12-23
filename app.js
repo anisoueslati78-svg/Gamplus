@@ -150,6 +150,9 @@ function cardHTML(p){
   </div>`;
 }
 function liveCardHTML(r){
+  const P=new URLSearchParams(location.search);
+  const cardVeh=P.get('veh')||'';
+  const cardEmb=P.get('embed')==='1'?'&embed=1':'';
   const RF0=r.ref||r.reference||'';
   const av=(window.gpAvail||{})[RF0];
   let price=r.price&&!isNaN(parseFloat(r.price))?parseFloat(r.price)+' TND':'<small>Prix sur demande</small>';
@@ -175,7 +178,7 @@ function liveCardHTML(r){
     ${compat}
     <span class="price">${price}</span>
     <div class="actions">
-      <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}">Voir</a>
+      <a class="btn" href="piece.html?ref=${encodeURIComponent(r.ref||r.reference||'')}${cardVeh?'&veh='+encodeURIComponent(cardVeh):''}${cardEmb}">Voir</a>
       ${buyBtn}${orderBtn}
       <a class="btn btn-wa" target="_blank" href="${WA}?text=${detail}">${t('ask_wa')}</a>
     </div>
