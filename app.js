@@ -310,7 +310,30 @@ function checkoutWhatsApp(){
 })();
 
 function gpStartVehiclePage(){
-  window.location.href='vehicule2.html';
+  const box=document.getElementById('veh-nudge');
+  if(!box || document.getElementById('veh-inline')) return;
+  const trigger=box.querySelector('a[onclick*="gpStartVehiclePage"]');
+  if(trigger) trigger.style.display='none';
+  const wrap=document.createElement('div');
+  wrap.id='veh-inline';
+  wrap.style.cssText='flex:1 1 100%;margin-top:10px;min-width:0';
+  const iframe=document.createElement('iframe');
+  iframe.src='vehicule2.html?embed=1';
+  iframe.style.cssText='width:100%;height:520px;border:1px solid #cbd5e1;border-radius:10px;background:#fff';
+  iframe.title='اختيار السيارة';
+  const close=document.createElement('button');
+  close.type='button';
+  close.textContent='إغلاق اختيار السيارة';
+  close.style.cssText='margin-top:6px;padding:8px 10px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;cursor:pointer;font:inherit';
+  close.onclick=function(){
+    wrap.remove();
+    if(trigger) trigger.style.display='';
+  };
+  wrap.appendChild(iframe);
+  wrap.appendChild(close);
+  box.appendChild(wrap);
+  box.style.flexWrap='wrap';
+  box.style.alignItems='flex-start';
 }
 /* VEHICLE NUDGE removed — replaced by TIMED OVERLAY (10s / 60s / 10min) */
 
@@ -335,7 +358,10 @@ function gpStartVehiclePage(){
   window.gpRemindSchedule=function(){
     let closes=0;try{closes=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){}
     const delay=closes===0?10000:(closes===1?60000:600000);
-    setTimeout(function(){ gpVehModal(); }, delay);
+    setTimeout(function(){
+      if(document.getElementById('veh-inline')) return; // the user is already selecting inside the cream message
+      gpVehModal();
+    }, delay);
   };
   window.gpRemindSchedule();
 })();
