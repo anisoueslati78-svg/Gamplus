@@ -276,10 +276,6 @@ function checkoutWhatsApp(){
 /* ===== vehicule bar + compatibility card (Oscaro-style) — injecté global ===== */
 (function(){
   // veh-bar injection removed — replaced by timed reminder banner (gp-remind)
-document.addEventListener('click',function(e){
-  const a=e.target.closest('a.logo-wrap');
-  if(a){ try{localStorage.removeItem('gamplus_veh');}catch(err){} }
-});
 })();
 
 /* ===== CREAM MESSAGE (restored): small cream card at top of browse pages ===== */
@@ -301,7 +297,7 @@ document.addEventListener('click',function(e){
     document.body.insertBefore(el, document.body.firstChild);
     el.querySelector('#veh-nudge-x').onclick=()=>{ el.style.display='none'; };
   }
-  function maybe(){ if(!hasVeh()){ build(); el.style.display='flex'; } }
+  function maybe(){ build(); el.style.display='flex'; }
   maybe();
   timer=setInterval(maybe, 60000);
 })();
@@ -325,11 +321,10 @@ document.addEventListener('click',function(e){
   const onVehiclePath=/\/(vehicule2|vehicule|grandes-veh|moyennes-veh|familles-veh)(?:\.html)?\/?$/.test(location.pathname);
   const embedMode=new URLSearchParams(location.search).get('embed')==='1';
   if(onHome||onVehiclePath||embedMode)return;
-  const hasVeh=()=>{try{return !!localStorage.getItem('gamplus_veh')}catch(e){return true}};
   window.gpRemindSchedule=function(){
     let closes=0;try{closes=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){}
     const delay=closes===0?10000:(closes===1?60000:600000);
-    setTimeout(function(){ if(!hasVeh()) gpVehModal(); }, delay);
+    setTimeout(function(){ gpVehModal(); }, delay);
   };
   window.gpRemindSchedule();
 })();
@@ -341,8 +336,45 @@ function gpVehModal(){
   ov.innerHTML='<div style="position:relative;width:100%;max-width:440px;height:78vh;max-height:640px;background:#fff;border-radius:16px;overflow:hidden"><iframe src="vehicule2.html?embed=1" style="width:100%;height:100%;border:none"></iframe></div>';
   ov.onclick=(e)=>{ if(e.target===ov){ try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); } };
   document.body.appendChild(ov);
-  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} } ov.remove(); location.reload(); } });
+  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){const n=0} sessionStorage.setItem('gp_remind_closes',String(n)); } ov.remove(); location.reload(); } });
 }
+
+/* ===== Homepage return: offer last vehicle, never preselect it ===== */
+(function(){
+  if(!/^(\/|index\.html?)$/.test(location.pathname)) return;
+  try{
+    const last=localStorage.getItem('gamplus_veh')||'';
+    if(!last) return;
+    const main=document.querySelector('main');
+    if(!main || document.getElementById('veh-return')) return;
+    const box=document.createElement('div');
+    box.id='veh-return';
+    box.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#EEF2FF;border:1px solid #C7D2FE;border-radius:12px;padding:14px;margin:12px 0;font-family:inherit';
+    const text=document.createElement('div');
+    text.style.cssText='font-size:.9rem;color:#1E3A8A;line-height:1.4';
+    const strong=document.createElement('strong');
+    strong.textContent='سيارتك السابقة: ';
+    text.appendChild(strong);
+    text.appendChild(document.createTextNode(last));
+    const actions=document.createElement('div');
+    actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+    const resume=document.createElement('button');
+    resume.type='button';
+    resume.textContent='استمر بسيارتك';
+    resume.style.cssText='background:#1E3A8A;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer';
+    resume.onclick=function(){ location.href='grandes-veh.html?veh='+encodeURIComponent(last); };
+    const fresh=document.createElement('button');
+    fresh.type='button';
+    fresh.textContent='اختيار سيارة جديدة';
+    fresh.style.cssText='background:#fff;color:#1E3A8A;border:1px solid #1E3A8A;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer';
+    fresh.onclick=function(){ location.href='vehicule2.html'; };
+    actions.appendChild(resume);
+    actions.appendChild(fresh);
+    box.appendChild(text);
+    box.appendChild(actions);
+    main.prepend(box);
+  }catch(e){}
+})();
 
 /* ================= PHASE 0/1 : measurement pipeline + availability (single source: inventory sheet) ================= */
 (function(){
