@@ -291,7 +291,7 @@ function checkoutWhatsApp(){
     el.style.cssText='position:relative;background:#FEF3C7;border-radius:12px;margin:12px;padding:14px;display:flex;gap:12px;align-items:center;font-family:inherit';
     el.innerHTML='<div style="font-size:1.6rem">🚗</div>'+
       '<div style="flex:1;font-size:.85rem;color:#1F2937;line-height:1.4">Assurez la compatibilit\u00e9 des pi\u00e8ces en identifiant votre v\u00e9hicule.</div>'+
-      '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:1.1rem;color:#92400E;cursor:pointer;padding:4px">\u2715</button>'+
+      '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:.9rem;width:24px;height:24px;display:grid;place-items:center;color:#92400E;cursor:pointer;padding:0;line-height:1">\u2715</button>'+
       '<a href="javascript:void(0)" onclick="gpVehModal()" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon v\u00e9hicule</a>';
     el.style.paddingBottom='38px';
     document.body.insertBefore(el, document.body.firstChild);
@@ -334,9 +334,18 @@ function gpVehModal(){
   ov.id='gp-veh-modal';
   ov.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px';
   ov.innerHTML='<div style="position:relative;width:100%;max-width:440px;height:78vh;max-height:640px;background:#fff;border-radius:16px;overflow:hidden"><iframe src="vehicule2.html?embed=1" style="width:100%;height:100%;border:none"></iframe></div>';
-  ov.onclick=(e)=>{ if(e.target===ov){ try{const n=(parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0)+1;sessionStorage.setItem('gp_remind_closes',String(n));}catch(e){} ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); } };
+  const x=document.createElement('button');
+  x.type='button';
+  x.className='gp-x';
+  x.textContent='✕';
+  x.setAttribute('aria-label','إغلاق');
+  x.style.cssText='position:absolute;top:8px;right:8px;width:24px;height:24px;border:none;border-radius:50%;background:#fff;color:#1E3A8A;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:20';
+  ov.appendChild(x);
+  function closeModal(){ ov.remove(); window.gpRemindSchedule&&window.gpRemindSchedule(); }
+  ov.onclick=(e)=>{ if(e.target===ov) closeModal(); };
+  x.onclick=closeModal;
   document.body.appendChild(ov);
-  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){const n=0} sessionStorage.setItem('gp_remind_closes',String(n)); } ov.remove(); location.reload(); } });
+  window.addEventListener('message',(ev)=>{ if(ev.data&&ev.data.gpvehclose){ if(!ev.data.gpvehset){try{const n=parseInt(sessionStorage.getItem('gp_remind_closes')||'0',10)||0}catch(e){const n=0} sessionStorage.setItem('gp_remind_closes',String(n)); } closeModal(); } });
 }
 
 /* ===== Homepage return: offer last vehicle, never preselect it ===== */
