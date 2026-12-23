@@ -292,7 +292,7 @@ function checkoutWhatsApp(){
     el.innerHTML='<div style="font-size:1.6rem">🚗</div>'+
       '<div style="flex:1;font-size:.85rem;color:#1F2937;line-height:1.4">Assurez la compatibilit\u00e9 des pi\u00e8ces en identifiant votre v\u00e9hicule.</div>'+
       '<button id="veh-nudge-x" aria-label="Fermer" style="background:none;border:none;font-size:.9rem;width:24px;height:24px;display:grid;place-items:center;color:#92400E;cursor:pointer;padding:0;line-height:1">\u2715</button>'+
-            '<a href="javascript:void(0)" onclick="gpStartVehicleInline(this)" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon vehicule</a>';
+            '<a href="javascript:void(0)" onclick="gpStartVehiclePage()" style="position:absolute;left:88px;bottom:10px;background:#1E3A8A;color:#fff;border-radius:8px;padding:7px 14px;font-size:.8rem;font-weight:700;text-decoration:none">Identifier mon vehicule</a>';
     el.style.paddingBottom='38px';
     document.body.insertBefore(el, document.body.firstChild);
     el.querySelector('#veh-nudge-x').onclick=()=>{ el.style.display='none'; };
@@ -302,25 +302,8 @@ function checkoutWhatsApp(){
   timer=setInterval(maybe, 60000);
 })();
 
-function gpStartVehicleInline(btn){
-  const box=document.getElementById('veh-nudge');
-  if(!box || document.getElementById('veh-inline')) return;
-  const wrap=document.createElement('div');
-  wrap.id='veh-inline';
-  wrap.style.cssText='flex:1 1 100%;margin-top:10px;min-width:0';
-  const iframe=document.createElement('iframe');
-  iframe.src='vehicule2.html?embed=1';
-  iframe.style.cssText='width:100%;height:420px;border:1px solid #cbd5e1;border-radius:10px;background:#fff';
-  const close=document.createElement('button');
-  close.type='button';
-  close.textContent='إغلاق اختيار السيارة';
-  close.style.cssText='margin-top:6px;padding:8px 10px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;cursor:pointer';
-  close.onclick=function(){ wrap.remove(); };
-  wrap.appendChild(iframe);
-  wrap.appendChild(close);
-  box.appendChild(wrap);
-  box.style.flexWrap='wrap';
-  box.style.alignItems='flex-start';
+function gpStartVehiclePage(){
+  window.location.href='vehicule2.html';
 }
 /* VEHICLE NUDGE removed — replaced by TIMED OVERLAY (10s / 60s / 10min) */
 
