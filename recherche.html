@@ -59,9 +59,13 @@ footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-
 footer a{color:#F59E0B;text-decoration:none}
 [dir=rtl]{text-align:right}
 @media(max-width:640px){.topbar{justify-content:center}}
+body.embed header,body.embed footer{display:none}
+body.embed main{padding-top:10px;max-width:720px}
+body.embed .wa-float{display:none}
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
 <header>
   <div class="topbar">
     <div class="logo-wrap"><img src="assets/logo_dark.jpg" alt="GAM+"><div class="brand" dir="ltr">GAM<span>+</span></div></div>

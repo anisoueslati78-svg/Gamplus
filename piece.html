@@ -161,6 +161,10 @@ function rowEq(c){
     const fg=(window.__FAMMAP&&window.__FAMMAP[h.c])||null;
     if(fg){ const el=document.querySelector('.crumbs'); if(el) el.outerHTML=crumbHTML(fg); }
   });
+  const famLink=(EMBED&&pveh)
+    ? `catalogue.html?veh=${encodeURIComponent(pveh)}&cat=${encodeURIComponent(h.c)}&embed=1`
+    : `catalogue.html?q=${encodeURIComponent(h.c)}`;
+  const compLink=`recherche.html?q=${encodeURIComponent(h.ref||'')}${EMBED?'&embed=1':''}`;
   m.innerHTML=`
   ${crumb}
   <div class="card"><div class="top">
@@ -176,12 +180,12 @@ function rowEq(c){
       <div class="price">${h.p?fmtP(h.p)+'<small style="display:block;color:#9CA3AF;font-size:.7rem;font-weight:400">Prix indicatif — confirmé avant facturation</small>':'<span style="font-size:1rem;color:#6B7280">Prix sur demande — confirmé avant facturation</span>'}</div>
       <div class="stock">${h.s?'🟢 Disponible':'🟡 Sur commande'}</div>
       ${h.v?`<div class="veh"><b>🚗 Compatibilité — véhicules concernés :</b>${h.v}</div>`:''}
-      <div class="meta">Réf : <b>${h.ref||'—'}</b>${h.oem?' · OEM : <b>'+h.oem+'</b>':''}${h.c?` · Famille : <a style='color:var(--navy);font-weight:700' href="catalogue.html?q=${encodeURIComponent(h.c)}">${h.c}</a>${PD.famCount?` <small>(${PD.famCount} réf.)</small>`:''}`:''}</div>
+      <div class="meta">Réf : <b>${h.ref||'—'}</b>${h.oem?' · OEM : <b>'+h.oem+'</b>':''}${h.c?` · Famille : <a style='color:var(--navy);font-weight:700' href="${famLink}">${h.c}</a>${PD.famCount?` <small>(${PD.famCount} réf.)</small>`:''}`:''}</div>
       <div class="delivery">📅 Livraison Grand Tunis ${d1(1)} · Régions ${d2(2)} · ✅ Compatibilité confirmée avant facturation</div>
       <div class="actions">
         <a class="wa" target="_blank" href="${wa}">Commander sur WhatsApp</a>
         <a class="search" onclick="addToCartRef('${(h.ref||ref||'').replace(/'/g,"")}','${(h.t||'').replace(/'/g,"")}','${(h.b||'').replace(/'/g,"")}',${h.p||0},'${(h.v||'').slice(0,60).replace(/'/g,"")}')">🛒 Ajouter au panier</a>
-        <a class="search" href="recherche.html?q=${encodeURIComponent(h.ref||'')}">Comparer la référence</a>
+        <a class="search" href="${compLink}">Comparer la référence</a>
       </div>
     </div>
   </div></div>
