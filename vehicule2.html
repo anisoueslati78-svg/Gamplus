@@ -202,13 +202,14 @@ async function pickDD(v){
 function closeDD(){document.getElementById('dd').classList.remove('open')}
 function goSearch(){
   if(!BRAND||!TYPE)return;
-  const veh=BRAND+' '+TYPE;
+  const veh=BRAND+' '+FAM+' '+TYPE;
   localStorage.setItem('gamplus_veh',veh);
   try{
     const g=JSON.parse(localStorage.getItem('gamplus_garage')||'[]');
     if(!g.includes(veh)){g.unshift(veh); if(g.length>5)g.length=5; localStorage.setItem('gamplus_garage',JSON.stringify(g));}
   }catch(e){}
-  location.href='grandes-veh.html?veh='+encodeURIComponent(veh);
+  const embed=/[?&]embed=1/.test(location.search)?'&embed=1':'';
+  location.href='grandes-veh.html?veh='+encodeURIComponent(veh)+embed;
 }
 function plateGo(){
   const v=(document.getElementById('plate-input').value||'').trim();
