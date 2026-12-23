@@ -163,7 +163,9 @@ function openDD(mode){
   const chips=document.getElementById('dd-chips');
   chips.style.display=mode==='brand'?'flex':'none';
   chips.innerHTML=mode==='brand'?POPULAR.filter(b=>BRANDS.includes(b)).map(b=>'<button onclick="pickDD(\''+b+'\')">'+b+'</button>').join(''):'';
-  document.getElementById('dd-title').textContent=mode==='brand'?'Marques les plus populaires':mode==='fam'?(BRAND+' — Familles'):(FAM+' — Types');
+  const pm = mode==='brand' && PAGE_MAP && PAGE_MAP.veh_dd_popular;
+  const brandTitle = pm ? ((LANG==='ar'&&pm.ar)||pm.fr) : 'Marques les plus populaires';
+  document.getElementById('dd-title').textContent=mode==='brand'?brandTitle:mode==='fam'?(BRAND+' — Familles'):(FAM+' — Types');
   DD_ITEMS=mode==='brand'?BRANDS:mode==='fam'?FAMS:TYPES;
   document.getElementById('dd-q').value='';
   renderDD();
@@ -247,7 +249,8 @@ const APP_PAGE_VEHICULE={
  veh_vin:{fr:"Ou collez votre VIN (17 caractères) — optionnel",ar:"أو الصق الـ VIN (17 حرفًا) — اختياري",en:"Or paste your VIN (17 characters) — optional"},
  veh_view:{fr:"Voir les pièces compatibles →",ar:"اعرض القطع المتوافقة →",en:"View compatible parts →"},
  veh_dd_title:{fr:"Marque",ar:"مارسة",en:"Brand"},
- veh_dd_q:{fr:"Filtrer…",ar:"تصفية…",en:"Filter…"},
+       veh_dd_popular:{fr:"Marques les plus populaires",ar:"العلامات التجارية الأكثر شيوعًا",en:"Most popular brands"},
+       veh_dd_q:{fr:"Filtrer…",ar:"تصفية…",en:"Filter…"},
  veh_dd_close:{fr:"Fermer",ar:"إغلاق",en:"Close"}
 };
 PAGE_MAP=APP_PAGE_VEHICULE;

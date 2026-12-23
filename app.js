@@ -89,7 +89,11 @@ function applyI18n(){
     const pm=PAGE_MAP&&PAGE_MAP[k];
     el.innerHTML=(pm&&((LANG==='ar'&&pm.ar)||pm.fr))||t(k);
   });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+      const k=el.dataset.i18nPh;
+      const pm=PAGE_MAP&&PAGE_MAP[k];
+      el.placeholder=(pm&&((LANG==='ar'&&pm.ar)||pm.fr))||t(k);
+    });
   document.querySelectorAll('.lang-sel button').forEach(b=>b.classList.remove('active'));
   const btn=document.getElementById('l-'+LANG); if(btn)btn.classList.add('active');
   const tabs=document.getElementById('search-tabs'); if(tabs) switchHint(tabs.querySelector('.active')?.dataset.tab||'oem');
