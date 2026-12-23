@@ -78,6 +78,9 @@ const I18N = {
 };
 let LANG = localStorage.getItem('gamplus_lang') || 'fr';
 let PAGE_MAP = null;
+/* FUNNEL DISABLED 2026-12-25: full vehicle-identification funnel is off for now.
+   Re-enable only after site/hierarchy/database work, via GP_FUNNEL_ENABLED. */
+const GP_FUNNEL_ENABLED = false;
 
 function t(k){return (I18N[LANG] && I18N[LANG][k]) || I18N.fr[k] || k}
 function setLang(l){LANG=l;localStorage.setItem('gamplus_lang',l);applyI18n()}
@@ -167,7 +170,7 @@ function liveCardHTML(r){
   else if(av&&av.tier==='ask'){ stock='<span class="badge">Prix sur demande</span>'; price='<small>Prix sur demande</small>'; action=''; }
   let veh='';
   try{ veh=localStorage.getItem('gamplus_veh')||''; }catch(e){}
-  const compat=veh?'':'<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>';
+  const compat = (GP_FUNNEL_ENABLED && !veh) ? '<a class="badge badge-compat" href="javascript:void(0)" onclick="gpVehModal()" title="Identifiez votre véhicule">⚠ Compatibilité à confirmer</a>' : '';
   const waNote=(action==='order')?' ملاحظة: المورد لم يؤكد بعد — Note : fournisseur pas encore confirmé.':'';
   const detail=encodeURIComponent('Bonjour GAM+, je demande : '+r.title+' — réf. '+(r.ref||r.reference||'—')+(r.brand?' ('+r.brand+')':'')+(waNote?waNote.trim()+' ':'')+'. Url : '+(r.url||''));
   const BR=(r.brand||'').toUpperCase();
@@ -287,6 +290,7 @@ function checkoutWhatsApp(){
 
 /* ===== CREAM MESSAGE (restored): small cream card at top of browse pages ===== */
 (function(){
+  if(!GP_FUNNEL_ENABLED) return;
   const isBrowse = /moyennes|famille|catalogue|piece|recherche/.test(location.pathname) && !/grandes-veh|moyennes-veh/.test(location.pathname);
   if(!isBrowse) return;
   const hasVeh = () => { try { return !!localStorage.getItem('gamplus_veh'); } catch(e){ return true; } };
@@ -351,6 +355,7 @@ function gpStartVehiclePage(){
 
 /* ===== TIMED OVERLAY: full vehicle page after 10s; close#1 -> 60s, close#2+ -> 10min ===== */
 (function(){
+  if(!GP_FUNNEL_ENABLED) return;
   const onHome=/index\.html$|\/$/.test(location.pathname);
   const onVehiclePath=/\/(vehicule2|vehicule|grandes-veh|moyennes-veh|familles-veh)(?:\.html)?\/?$/.test(location.pathname);
   const embedMode=new URLSearchParams(location.search).get('embed')==='1';
@@ -387,6 +392,7 @@ function gpVehModal(){
 
 /* ===== Homepage return: offer last vehicle, never preselect it ===== */
 (function(){
+  if(!GP_FUNNEL_ENABLED) return;
   if(!/^(\/|index\.html?)$/.test(location.pathname)) return;
   try{
     const last=localStorage.getItem('gamplus_veh')||'';
