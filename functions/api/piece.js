@@ -26,6 +26,22 @@ async function getShard(env, i) {
 }
 async function findHit(env, nq) {
   if (env && env.GP_CATALOG) {
+    try {
+      const idxRaw = await env.GP_CATALOG.get('gp_ref_index');
+      if (idxRaw) {
+        const idx = JSON.parse(idxRaw);
+        if (idx && idx.complete && idx.map) {
+          const si = idx.map[nq];
+          if (si == null) return null; // complete ref index has no hit: avoid loading embedded/13 shards
+          const shard = await getShard(env, si);
+          if (shard && shard.items) {
+            const hit = shard.items.find(c => hitMatches(c, nq));
+            if (hit) return { hit, shard };
+          }
+        }
+      }
+    } catch (e) { /* fall back to full scan */ }
+
     let complete = true;
     for (let i = 0; i < 13; i++) {
       const shard = await getShard(env, i);
@@ -33,7 +49,7 @@ async function findHit(env, nq) {
       const hit = shard.items.find(c => hitMatches(c, nq));
       if (hit) return { hit, shard };
     }
-    if (complete) return null; // KV is authoritative and has no hit: do not load the embedded 45MB fallback
+    if (complete) return null;
   }
   const cat = loadEmbedded();
   const hit = cat.find(c => hitMatches(c, nq));
@@ -67,6 +83,10 @@ export async function onRequestGet({ request, env }) {
   if (!found) return Response.json({ hit: null, matches: [], equivalences: [] });
   const { hit, shard } = found;
   const eq = await equivalencesFor(env, hit, shard);
+  const matches = [{
+    r: hit.o || hit.r, nref: hit.r, t: hit.t, b: hit.b, p: hit.p || null, s: !!hit.s,
+    c: hit.c || '', v: hit.v || ''
+  }];
   const img = hit.id ? ('https://karhabtii.tn/uploads/piecesautos/' + hit.id + '.jpg') : '';
   const famCount = shard && shard.items ? shard.items.filter(c => c.c === hit.c).length : (hit.c ? loadEmbedded().filter(c => c.c === hit.c).length : 0);
   return Response.json({
@@ -76,6 +96,7 @@ export async function onRequestGet({ request, env }) {
       p: hit.p || null, s: !!hit.s, c: hit.c || '', v: hit.v || '', g: hit.g || null,
       img, u: hit.u || (hit.id ? 'https://karhabtii.tn/products/' + hit.id : '')
     },
+    matches,
     equivalences: eq
   });
 }

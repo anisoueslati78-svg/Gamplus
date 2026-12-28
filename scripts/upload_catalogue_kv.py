@@ -28,6 +28,10 @@ DEFAULT_KEY_PREFIX = "gp_cat:"
 DEFAULT_AUTRES = "Autres pièces"
 
 
+def norm_ref(s):
+    return "".join(ch for ch in str(s or "").upper() if ch.isalnum())
+
+
 def _export_b64(text: str, name: str) -> str:
     m = re.search(rf"export const {name}\s*=\s*\"([^\"]+)\"", text)
     if not m:
@@ -59,15 +63,35 @@ def build_payloads(index_path: str, meta_path: str, key_prefix: str):
 
     payloads = []
     total = 0
+    ref_index = {}
     for i, grande in enumerate(order):
         items = buckets.get(grande, [])
         total += len(items)
+        for c in items:
+            for k in ("r", "o", "e", "id"):
+                v = c.get(k)
+                if v:
+                    ref_index[norm_ref(v)] = i
         payload = {"grande": grande, "order": i, "count": len(items), "items": items}
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         payloads.append((f"{key_prefix}{i}", payload, data))
 
     if total != len(index):
         raise RuntimeError(f"shard total {total} != index {len(index)}")
+
+    # 3 pre-aggregated shards for list/search APIs (keeps KV reads low per request).
+    all_items = []
+    for i, grande in enumerate(order):
+        all_items.extend(buckets.get(grande, []))
+    n = len(all_items)
+    thirds = [all_items[0:n // 3], all_items[n // 3:2 * n // 3], all_items[2 * n // 3:]]
+    for i, arr in enumerate(thirds):
+        data = json.dumps(arr, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        payloads.append((f"gp_all:{i}", {"count": len(arr)}, data))
+
+    index_payload = {"version": 1, "complete": True, "count": len(ref_index), "map": ref_index}
+    index_data = json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    payloads.append(("gp_ref_index", index_payload, index_data))
     return payloads, len(index), missing
 
 

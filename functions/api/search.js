@@ -5,31 +5,16 @@ import { gunzipSync } from 'zlib';
 import { IDX_B64, FAMS } from '../catalogue_index.mjs';
 import { COMPAT_B64 } from '../compat_map.mjs';
 import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
+import { normRef, normVehicleModel } from './catalogue_kv.mjs';
+import { loadCatalogueKV } from './catalogue_kv.mjs';
 
 let CAT = null; // our catalogue index: array of {r,t,b,s,id}
 async function ensureCatalogue(env) {
   if (CAT) return CAT;
-  let items = [];
-  let complete = true;
-  try {
-    if (env && env.GP_CATALOG) {
-      const parts = [];
-      for (let i = 0; i < 13; i++) {
-        const raw = await env.GP_CATALOG.get(`gp_cat:${i}`);
-        if (!raw) { complete = false; break; }
-        const obj = JSON.parse(raw);
-        const arr = Array.isArray(obj) ? obj : (obj.items || []);
-        if (arr.length) parts.push(...arr);
-      }
-      if (complete && parts.length > 1000) items = parts;
-    }
-  } catch (e) { items = []; complete = false; }
-  if (!items.length) {
-    try { CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8')); }
-    catch (e) { CAT = []; }
-  } else {
-    CAT = items;
-  }
+  const kv = await loadCatalogueKV(env);
+  if (kv) { CAT = kv; return CAT; }
+  try { CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8')); }
+  catch (e) { CAT = []; }
   return CAT;
 }
 function loadCatalogue() { if (!CAT) CAT = []; return CAT; }
@@ -39,7 +24,6 @@ function vehicleText(c) {
   if (v && typeof v === 'object') return JSON.stringify(v);
   return String(v || '');
 }
-function normRef(s) { return (s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 let COMPAT = null;
 let BYREF = null;
 function loadCompat() {
@@ -69,21 +53,21 @@ export async function onRequestGet({ request, env }) {
       const words = q ? q.toLowerCase().split(/[^a-z0-9\u00c0-\u017f]+/).filter(w => w.length >= 3).map(w => { w = w.replace(/s$/, ''); return SYNONYMS[w] || w; }) : [];
       const stem = w => w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w);
       // veh is a full type e.g. "RENAULT CLIO IV (BH_) 1.2 16V"; compat stored as model e.g. "RENAULT CLIO IV (BH_)"
-      const vn = veh.toUpperCase().replace(/\s+/g, ' ').trim();
+      const vn = normVehicleModel(veh);
       const codes = (vn.match(/\(([^()]+)\)/g) || []).map(x => x.replace(/[()]/g, '').trim());
       const modelKey = vn.includes('(') ? vn.split(' (')[0].trim() : vn;
-      const modelN = modelKey;
+      const modelN = normVehicleModel(modelKey);
       let items = cat.filter(c => {
-        const v = vehicleText(c).toUpperCase().replace(/\s+/g, ' ');
+        const v = normVehicleModel(vehicleText(c));
         if (!v.includes(modelN)) return false;
         return codes.every(cd => v.includes(cd));
       });
       if (!items.length && modelN.includes(' ')) {
         // fallback: drop the brand token — "MAHINDRA BOLERO" -> match "BOLERO"
-        const rest = modelN.split(' ').slice(1).join(' ').trim();
+        const rest = normVehicleModel(modelN.split(' ').slice(1).join(' ').trim());
         if (rest.length >= 4) {
           items = cat.filter(c => {
-            const v = vehicleText(c).toUpperCase().replace(/\s+/g, ' ');
+            const v = normVehicleModel(vehicleText(c));
             if (!v.includes(rest)) return false;
             return codes.every(cd => v.includes(cd));
           });
@@ -99,25 +83,37 @@ export async function onRequestGet({ request, env }) {
       // enrich via compat_map: refs whose verified compat includes the base model
       // (gated: skip when index already returned 48 — saves CPU on the 503 guard)
       try {
-        if (items.length >= 48) { }
-        else {
-        const comp = loadCompat();
-        const baseKey = modelN.toUpperCase().replace(/\s+/g, ' ').trim();
-        if (comp && Object.keys(comp).length) {
-          const seenR = new Set(items.map(c => c.r));
-          const extra = [];
-          for (const nr in comp) {
-            if (seenR.has(nr)) continue;
-            if (comp[nr].some(mo => { const M = mo.toUpperCase(); return baseKey === M || baseKey.endsWith(' ' + M) || M.endsWith(' ' + baseKey); })) extra.push(nr);
-            if (extra.length >= 200) break;
+        if (items.length < 48) {
+          const comp = loadCompat();
+          const baseKey = normVehicleModel(modelN);
+          if (comp && Object.keys(comp).length) {
+            const seenR = new Set(items.map(c => c.r));
+            const extra = [];
+            for (const nr in comp) {
+              if (seenR.has(nr)) continue;
+              if (comp[nr].some(mo => {
+                const M = normVehicleModel(mo);
+                return baseKey === M || baseKey.endsWith(' ' + M) || M.endsWith(' ' + baseKey);
+              })) extra.push(nr);
+              if (extra.length >= 200) break;
+            }
+            if (!BYREF) BYREF = new Map(cat.map(c => [normRef(c.r), c]));
+            const byRef = BYREF;
+            const extraItems = extra.map(r => byRef.get(r)).filter(Boolean);
+            const catOk = c => {
+              if (vcat) {
+                if (sources) return sources.includes(c.c || '');
+                return (c.c || '') === vcat || (c.cgrp || '') === vcat;
+              }
+              return true;
+            };
+            for (const c of extraItems) {
+              if (!catOk(c)) continue;
+              if (words.length && !words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '')).toLowerCase().includes(stem(w)))) continue;
+              items.push(c);
+            }
+            if (extraItems.length) sources.push('Compat vérifiée (+' + extraItems.length + ' réf)');
           }
-          if (!BYREF) BYREF = new Map(cat.map(c => [normRef(c.r), c]));
-      const byRef = BYREF;
-          const extraItems = extra.map(r => byRef.get(r)).filter(Boolean);
-          const catOk = c => sources ? sources.includes(c.c || '') : (vcat ? ((c.c || '') === vcat || (c.cgrp || '') === vcat) : true);
-          for (const c of extraItems) { if (!catOk(c)) continue; if (words.length && !words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '')).toLowerCase().includes(stem(w)))) continue; items.push(c); }
-          if (extraItems.length) sources.push('Compat vérifiée (+' + extraItems.length + ' réf)');
-        }
         }
       } catch (e) { /* compat skip */ }
       if (wantGroups) {
