@@ -1,37 +1,81 @@
 // Cloudflare Pages Function — full piece page data
 // /api/piece?ref=XXXX
-import { IDX_B64, FAMS } from '../catalogue_index.mjs';
+import { IDX_B64 } from '../catalogue_index.mjs';
 import { gunzipSync } from 'zlib';
+import { loadFamMeta, famOrder } from '../famille_meta.mjs';
 
-let CAT=null;
-function load(){ if(CAT) return CAT;
-  try{ CAT=JSON.parse(gunzipSync(Buffer.from(IDX_B64,'base64')).toString('utf8')); }catch(e){ CAT=[]; }
-  return CAT; }
-const norm=s=>(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let CAT = null;
+function loadEmbedded() {
+  if (CAT) return CAT;
+  try { CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8')); }
+  catch (e) { CAT = []; }
+  return CAT;
+}
+const norm = s => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function hitMatches(c, nq) {
+  return c.r === nq || norm(c.o) === nq || norm(c.e) === nq || norm(c.id) === nq;
+}
+async function getShard(env, i) {
+  if (!env || !env.GP_CATALOG) return null;
+  try {
+    const raw = await env.GP_CATALOG.get(`gp_cat:${i}`);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    return Array.isArray(obj) ? { items: obj, grande: '' } : obj;
+  } catch (e) { return null; }
+}
+async function findHit(env, nq) {
+  if (env && env.GP_CATALOG) {
+    let complete = true;
+    for (let i = 0; i < 13; i++) {
+      const shard = await getShard(env, i);
+      if (!shard || !shard.items) { complete = false; break; }
+      const hit = shard.items.find(c => hitMatches(c, nq));
+      if (hit) return { hit, shard };
+    }
+    if (complete) return null; // KV is authoritative and has no hit: do not load the embedded 45MB fallback
+  }
+  const cat = loadEmbedded();
+  const hit = cat.find(c => hitMatches(c, nq));
+  return hit ? { hit, shard: null } : null;
+}
+async function equivalencesFor(env, hit, shard) {
+  let items = shard && shard.items ? shard.items : null;
+  if (!items && env && env.GP_CATALOG) {
+    const g = loadFamMeta()[hit.c] || 'Autres pièces';
+    const idx = famOrder().indexOf(g);
+    if (idx >= 0) {
+      const shard2 = await getShard(env, idx);
+      if (shard2 && shard2.items) items = shard2.items;
+    }
+  }
+  if (!items) items = loadEmbedded();
+  let eq = items.filter(c => c.c === hit.c && c.r !== hit.r && c.b !== hit.b);
+  eq.sort((a, b) => (b.s ? 1 : 0) - (a.s ? 1 : 0) || (b.p ? 1 : 0) - (a.p ? 1 : 0));
+  return eq.slice(0, 12).map(c => {
+    const B = (c.b || '').toUpperCase();
+    const origin = (B.includes('OEM') || B.includes('ORIGINE')) ? 'origine' : 'adaptable';
+    return { r: c.o || c.r, nref: c.r, t: c.t, b: c.b, p: c.p || null, s: !!c.s, u: c.u || '', c: c.c || '', origin };
+  });
+}
 
-export async function onRequestGet({ request }){
-  const url=new URL(request.url);
-  const q=(url.searchParams.get('ref')||'').trim();
-  const nq=norm(q);
-  const cat=load();
-  const hit=cat.find(c=>c.r===nq) || cat.find(c=>norm(c.o)===nq) || cat.find(c=>norm(c.e)===nq);
-  if(!hit) return Response.json({hit:null,matches:[],equivalences:[]});
-  // equivalences: same category, different brand — stock first (adaptable/offre cross-view)
-  let eq=[];
-  if(hit.c) eq=cat.filter(c=>c.c===hit.c && c.r!==hit.r && c.b!==hit.b);
-  eq.sort((a,b)=>(b.s?1:0)-(a.s?1:0)||(b.p?1:0)-(a.p?1:0));
-  eq=eq.slice(0,12).map(c=>{
-  const B=(c.b||'').toUpperCase();
-  const origin=(B.includes('OEM')||B.includes('ORIGINE'))?'origine':'adaptable';
-  return {r:c.o||c.r,nref:c.r,t:c.t,b:c.b,p:c.p||null,s:!!c.s,u:c.u||'',c:c.c||'',origin};
-});
-  // image: karhabtii uploads by id
-  const img=hit.id?('https://karhabtii.tn/uploads/piecesautos/'+hit.id+'.jpg'):'';
-  const famCount=hit.c?cat.filter(c=>c.c===hit.c).length:0;
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const q = (url.searchParams.get('ref') || '').trim();
+  const nq = norm(q);
+  const found = await findHit(env, nq);
+  if (!found) return Response.json({ hit: null, matches: [], equivalences: [] });
+  const { hit, shard } = found;
+  const eq = await equivalencesFor(env, hit, shard);
+  const img = hit.id ? ('https://karhabtii.tn/uploads/piecesautos/' + hit.id + '.jpg') : '';
+  const famCount = shard && shard.items ? shard.items.filter(c => c.c === hit.c).length : (hit.c ? loadEmbedded().filter(c => c.c === hit.c).length : 0);
   return Response.json({
     famCount,
-    hit:{ref:hit.o||hit.r,nref:hit.r,oem:hit.e||null,t:hit.t,b:hit.b,p:hit.p||null,s:!!hit.s,
-         c:hit.c||'',v:hit.v||'',g:hit.g||null,img, u:hit.u||(hit.id?'https://karhabtii.tn/products/'+hit.id:'')},
-    equivalences:eq
+    hit: {
+      ref: hit.o || hit.r, nref: hit.r, oem: hit.e || null, t: hit.t, b: hit.b,
+      p: hit.p || null, s: !!hit.s, c: hit.c || '', v: hit.v || '', g: hit.g || null,
+      img, u: hit.u || (hit.id ? 'https://karhabtii.tn/products/' + hit.id : '')
+    },
+    equivalences: eq
   });
 }
