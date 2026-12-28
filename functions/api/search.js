@@ -7,12 +7,37 @@ import { COMPAT_B64 } from '../compat_map.mjs';
 import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
 
 let CAT = null; // our catalogue index: array of {r,t,b,s,id}
-function loadCatalogue() {
+async function ensureCatalogue(env) {
   if (CAT) return CAT;
+  let items = [];
+  let complete = true;
   try {
-    CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8'));
-  } catch (e) { CAT = []; }
+    if (env && env.GP_CATALOG) {
+      const parts = [];
+      for (let i = 0; i < 13; i++) {
+        const raw = await env.GP_CATALOG.get(`gp_cat:${i}`);
+        if (!raw) { complete = false; break; }
+        const obj = JSON.parse(raw);
+        const arr = Array.isArray(obj) ? obj : (obj.items || []);
+        if (arr.length) parts.push(...arr);
+      }
+      if (complete && parts.length > 1000) items = parts;
+    }
+  } catch (e) { items = []; complete = false; }
+  if (!items.length) {
+    try { CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8')); }
+    catch (e) { CAT = []; }
+  } else {
+    CAT = items;
+  }
   return CAT;
+}
+function loadCatalogue() { if (!CAT) CAT = []; return CAT; }
+function vehicleText(c) {
+  const v = c && c.v;
+  if (Array.isArray(v)) return v.join(' · ');
+  if (v && typeof v === 'object') return JSON.stringify(v);
+  return String(v || '');
 }
 function normRef(s) { return (s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 let COMPAT = null;
@@ -25,7 +50,8 @@ function loadCompat() {
 
 const SYNONYMS = { patin: 'plaquette', patins: 'plaquette', plaquettes: 'plaquette' };
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
+  await ensureCatalogue(env);
   const url = new URL(request.url);
   const q = (url.searchParams.get('q') || '').trim();
   const group = (url.searchParams.get('group') || '').trim().toLowerCase();
@@ -48,7 +74,7 @@ export async function onRequestGet({ request }) {
       const modelKey = vn.includes('(') ? vn.split(' (')[0].trim() : vn;
       const modelN = modelKey;
       let items = cat.filter(c => {
-        const v = (c.v || '').toUpperCase().replace(/\s+/g, ' ');
+        const v = vehicleText(c).toUpperCase().replace(/\s+/g, ' ');
         if (!v.includes(modelN)) return false;
         return codes.every(cd => v.includes(cd));
       });
@@ -57,7 +83,7 @@ export async function onRequestGet({ request }) {
         const rest = modelN.split(' ').slice(1).join(' ').trim();
         if (rest.length >= 4) {
           items = cat.filter(c => {
-            const v = (c.v || '').toUpperCase().replace(/\s+/g, ' ');
+            const v = vehicleText(c).toUpperCase().replace(/\s+/g, ' ');
             if (!v.includes(rest)) return false;
             return codes.every(cd => v.includes(cd));
           });
@@ -121,7 +147,7 @@ export async function onRequestGet({ request }) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
           price: 'Prix sur demande',
-          priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' });
+          priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) });
       }
       return json({ results, sources, vehicle: veh });
     } catch (e) { /* fallthrough */ }
@@ -136,7 +162,7 @@ export async function onRequestGet({ request }) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
           price: 'Prix sur demande',
-          priceNum: 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' });
+          priceNum: 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) });
       }
       return json({ results, sources });
     } catch (e) { /* fallthrough */ }
@@ -149,14 +175,14 @@ export async function onRequestGet({ request }) {
       const gq = q.toLowerCase();
       const gWords = gq.split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 2);
       let items = gWords.length
-        ? inG.filter(c => { const h = (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.v || '')).toLowerCase(); return gWords.every(w => h.includes(w)); }).slice(0, 48)
+        ? inG.filter(c => { const h = (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + vehicleText(c)).toLowerCase(); return gWords.every(w => h.includes(w)); }).slice(0, 48)
         : inG.slice(0, 48);
       sources.push('GAM+ Catalogue Asiatique (' + inG.length + ' réf)');
       for (const c of items) {
         results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
           url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
           price: 'Prix sur demande',
-          priceNum: c.p || 0, inStock: false, brand: c.b, vehicles: c.v || '' });
+          priceNum: c.p || 0, inStock: false, brand: c.b, vehicles: vehicleText(c) });
       }
       return json({ results, sources, groupTotal: inG.length });
     } catch (e) { /* fallthrough */ }
@@ -180,7 +206,7 @@ export async function onRequestGet({ request }) {
         const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
         return json({ vehicle: '', total: items.length, groups });
       }
-      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: 'Prix sur demande', priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: c.v || '' })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
+      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: 'Prix sur demande', priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
     } catch (e) { /* fallthrough */ }
   }
   if (!q) return json({ results: [], sources: [] });
@@ -197,7 +223,7 @@ export async function onRequestGet({ request }) {
         const stem = w => w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w);
         // strict: every query word must match (no loose fallback — garbage otherwise)
         textHits = cat.filter(c => {
-          const hay = (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '') + ' ' + (c.v || '')).toLowerCase();
+          const hay = (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase();
           return words.every(w => hay.includes(stem(w)));
         }).slice(0, 24);
       }
@@ -214,7 +240,7 @@ export async function onRequestGet({ request }) {
             priceNum: c.p || 0,
             inStock: false,
             stock: false,
-            brand: c.b, vehicles: c.v || ''
+            brand: c.b, vehicles: vehicleText(c)
           });
         }
       }
@@ -235,7 +261,7 @@ export async function onRequestGet({ request }) {
             price: 'Prix sur demande',
             priceNum: c.p || 0,
             inStock: false,
-            brand: c.b, vehicles: c.v || ''
+            brand: c.b, vehicles: vehicleText(c)
           });
         }
       }
