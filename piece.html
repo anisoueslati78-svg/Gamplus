@@ -117,8 +117,21 @@ function rowEq(c){
   return `<div class="eqrow"><div style="flex:1"><div class="t">${link?`<a style="color:var(--navy);text-decoration:none" href="${link}">${c.t}</a>`:c.t}</div><div class="m">${c.b} · Réf : ${c.r||'—'} · ${c.s?'🟢 Disponible':'Sur commande'} ${tag}</div></div><div>${c.p?`<span class="p">${fmtP(c.p)}<small style="display:block;color:#9CA3AF;font-size:.62rem">indicatif</small></span>`:'<small>Prix sur demande</small>'}</div><a class="wa" style="padding:8px 14px;font-size:.8rem;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;background:#25D366" target="_blank" href="${wa}">Commander</a></div>`;
 }
 (async()=>{
-  const PD=await (await fetch('/api/piece?ref='+encodeURIComponent(ref))).json(); window.PD=PD;
   const m=document.getElementById('main');
+  let PD=null, ok=false;
+  for(let i=0;i<3;i++){
+    try{
+      const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),12000);
+      const r=await fetch('/api/piece?ref='+encodeURIComponent(ref),{signal:ctrl.signal});
+      clearTimeout(tm);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const d=await r.json();
+      if(d){ PD=d; ok=true; break; }
+    }catch(e){ /* retry */ }
+    await new Promise(r=>setTimeout(r,800*(i+1)));
+  }
+  window.PD=PD||{hit:null,matches:[],equivalences:[]};
+  if(!ok){m.innerHTML='<div class="empty"><p>Données temporairement indisponibles (service lent ou indisponible).</p><p><button onclick="location.reload()">Réessayer</button> · WhatsApp <a href="https://wa.me/21698466656">98 466 656</a></p></div>';return;}
   if(!PD.hit){m.innerHTML='<div class="empty">Référence introuvable — <a href="recherche.html">essayez la recherche</a> ou WhatsApp 98 466 656</div>';return;}
   const h=PD.hit;
   document.title=h.t+' — Réf '+(h.ref||'')+' — GAM+';

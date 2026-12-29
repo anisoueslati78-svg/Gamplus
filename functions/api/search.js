@@ -1,298 +1,299 @@
-// Netlify Function — GAM+ multi-site live search (phase 2)
-// Sources: our catalogue (bundled karhabtii slim index) + vidange.tn. Query-on-demand only, light caching.
-import { readFileSync } from 'fs';
-import { gunzipSync } from 'zlib';
-import { IDX_B64, FAMS } from '../catalogue_index.mjs';
-import { COMPAT_B64 } from '../compat_map.mjs';
+// Cloudflare Pages Function — GAM+ multi-site live search (phase 2)
+// Sources: our catalogue (KV shards) + vidange.tn / karhabtii.tn.
+//
+// P0: the old version loaded gp_all:0..2 (~44 MB) or the 9 MB embedded IDX_B64,
+// then filtered/concatenated the whole 171k catalogue in memory. That produced
+// 1102 under concurrency. This version streams shards through forEachShard(),
+// retains only the requested page (≤48), and has no embedded-index fallback.
+import { forEachShard, json, json503, normRef, normVehicleModel } from './catalogue_kv.mjs';
 import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
-import { normRef, normVehicleModel } from './catalogue_kv.mjs';
-import { loadCatalogueKV } from './catalogue_kv.mjs';
 
-let CAT = null; // our catalogue index: array of {r,t,b,s,id}
-async function ensureCatalogue(env) {
-  if (CAT) return CAT;
-  const kv = await loadCatalogueKV(env);
-  if (kv) { CAT = kv; return CAT; }
-  try { CAT = JSON.parse(gunzipSync(Buffer.from(IDX_B64, 'base64')).toString('utf8')); }
-  catch (e) { CAT = []; }
-  return CAT;
-}
-function loadCatalogue() { if (!CAT) CAT = []; return CAT; }
+const SYNONYMS = { patin: 'plaquette', patins: 'plaquette', plaquettes: 'plaquette' };
+const QBRANDS = ['PEUGEOT','RENAULT','CITROEN','MERCEDES','BMW','VOLKSWAGEN','OPEL','AUDI','DACIA','FIAT','SEAT','SKF','FORD','TOYOTA','NISSAN','HYUNDAI','KIA','SUZUKI','MITSUBISHI','ISUZU','MAZDA','HONDA','SSANGYONG','TATA','MAHINDRA','CHERY','GEELY','BYD','CHANGAN','DFSK','BAIC','JAC','HAVAL','JETOUR','GAC'];
+
 function vehicleText(c) {
   const v = c && c.v;
   if (Array.isArray(v)) return v.join(' · ');
   if (v && typeof v === 'object') return JSON.stringify(v);
   return String(v || '');
 }
-let COMPAT = null;
-let BYREF = null;
-function loadCompat() {
-  if (COMPAT) return COMPAT;
-  try { COMPAT = JSON.parse(gunzipSync(Buffer.from(COMPAT_B64, 'base64')).toString('utf8')); } catch (e) { COMPAT = {}; }
-  return COMPAT;
+function stem(w) { return w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w); }
+function textWords(q) {
+  return q ? q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3).map(w => SYNONYMS[w.replace(/s$/, '')] || w.replace(/s$/, '')) : [];
+}
+function matchesWords(c, words) {
+  if (!words.length) return true;
+  const hay = (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase();
+  return words.every(w => hay.includes(stem(w)));
 }
 
-const SYNONYMS = { patin: 'plaquette', patins: 'plaquette', plaquettes: 'plaquette' };
+async function scanLimit(env, predicate, limit = 48) {
+  const out = [];
+  let total = 0;
+  const missing = await forEachShard(env, (shard) => {
+    for (const c of shard.items) {
+      if (!predicate(c)) continue;
+      total++;
+      if (out.length < limit) out.push(c);
+    }
+  }, { concurrency: 2 });
+  return { items: out, total, missing };
+}
+
+async function scanCatalogue(env, { words, nq, textLimit = 24, refLimit = 12 }) {
+  const textHits = [], exact = [], partial = [];
+  const missing = await forEachShard(env, (shard) => {
+    for (const c of shard.items) {
+      if (textHits.length < textLimit && words.length && matchesWords(c, words)) textHits.push(c);
+      if (exact.length < refLimit && c.r === nq) exact.push(c);
+      else if (partial.length < refLimit && nq.length >= 7 && c.r.includes(nq)) partial.push(c);
+    }
+  }, { concurrency: 2 });
+  return { textHits, exact: exact.length ? exact : partial, missing };
+}
+
+function vehicleContext(veh, vcat, modelOverride) {
+  const vn = normVehicleModel(modelOverride || veh);
+  const codes = (vn.match(/\(([^()]+)\)/g) || []).map(x => x.replace(/[()]/g, '').trim());
+  const modelKey = vn.includes('(') ? vn.split(' (')[0].trim() : vn;
+  const modelN = normVehicleModel(modelKey);
+  let catFilter = () => true;
+  let brandReq = '';
+  if (vcat) {
+    const { sm } = famSmallCfg();
+    const bigKey = Object.keys(sm).find(k => k === vcat);
+    const moyKey = bigKey ? null : Object.keys(sm).find(k => Object.keys(sm[k]).includes(vcat));
+    const sources = moyKey ? sm[moyKey][vcat] : null;
+    const bigFM = bigKey ? loadFamMeta() : null;
+    catFilter = c => bigFM
+      ? ((bigFM[c.c || ''] || 'Autres pièces') === vcat) || (c.c || '') === vcat || (c.cgrp || '') === vcat
+      : sources
+        ? sources.includes(c.c || '') || (c.c || '') === vcat || (c.cgrp || '') === vcat
+        : ((c.c || '') === vcat || (c.cgrp || '') === vcat);
+  }
+  const vw = modelN.split(' ');
+  if (vw.length > 1) brandReq = normVehicleModel(vw[0] || '');
+  return { vn, codes, modelN, catFilter, brandReq };
+}
+
+function vehicleMatch(c, ctx) {
+  const v = normVehicleModel(vehicleText(c));
+  if (!v.includes(ctx.modelN)) return false;
+  if (ctx.brandReq && !String(c.b || '').toUpperCase().includes(ctx.brandReq) && !v.toUpperCase().includes(ctx.brandReq)) return false;
+  return ctx.codes.every(cd => v.includes(cd)) && ctx.catFilter(c);
+}
+
+async function scanVehicle(env, ctx, words = [], limit = 48) {
+  return scanLimit(env, c => vehicleMatch(c, ctx) && matchesWords(c, words), limit);
+}
+
+async function scanGroups(env, predicate) {
+  const FM = loadFamMeta();
+  const { sm, smOrder } = famSmallCfg();
+  const ord = famOrder();
+  const counts = new Map();
+  let total = 0;
+  const missing = await forEachShard(env, (shard) => {
+    for (const c of shard.items) {
+      if (!predicate(c)) continue;
+      total++;
+      const m = FM[c.c || ''] || 'Autres pièces';
+      if (!counts.has(m)) counts.set(m, new Map());
+      const f = c.c || 'Autres';
+      counts.get(m).set(f, (counts.get(m).get(f) || 0) + 1);
+    }
+  }, { concurrency: 2 });
+  if (missing.length) return { groups: null, total: 0, missing };
+  const groups = [...counts.entries()].map(([g, mm]) => {
+    const byLabel = {};
+    for (const [f, n] of mm.entries()) {
+      const label = (sm && sm[g]) ? Object.keys(sm[g]).find(k => sm[g][k].includes(f)) || f : f;
+      byLabel[label] = (byLabel[label] || 0) + n;
+    }
+    const so = (smOrder && smOrder[g]) || [];
+    const sidx = f => { const i = so.indexOf(f); return i < 0 ? 999 : i; };
+    const fams = Object.entries(byLabel).map(([c, n]) => ({ c, n })).sort((a, b) => sidx(a.c) - sidx(b.c) || b.n - a.n);
+    return { g, total: fams.reduce((a, f) => a + f.n, 0), fams };
+  }).sort((a, b) => {
+    const oi = ord.indexOf(a.g), oj = ord.indexOf(b.g);
+    return (oi < 0 ? 999 : oi) - (oj < 0 ? 999 : oj) || b.total - a.total;
+  });
+  return { groups, total, missing };
+}
+
+function addCheapest(out, c, limit) {
+  if (out.length < limit) {
+    out.push(c);
+    if (out.length === limit) out.sort((a, b) => (a.p || 0) - (b.p || 0));
+    return;
+  }
+  if ((c.p || 0) < (out[limit - 1].p || 0)) {
+    out[limit - 1] = c;
+    out.sort((a, b) => (a.p || 0) - (b.p || 0));
+  }
+}
+
+function catalogueResult(c) {
+  return {
+    source: 'GAM+ Catalogue',
+    title: c.t,
+    ref: c.o || c.r,
+    url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''),
+    image: '',
+    price: 'Prix sur demande',
+    priceNum: c.p || 0,
+    inStock: false,
+    stock: false,
+    brand: c.b,
+    vehicles: vehicleText(c)
+  };
+}
+
+async function fetchJson(url, ms = 1800) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { headers: { 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (GAM+ comparison; 1 req/user query)' }, signal: ctrl.signal });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 export async function onRequestGet({ request, env }) {
-  await ensureCatalogue(env);
-  const url = new URL(request.url);
-  const q = (url.searchParams.get('q') || '').trim();
-  const group = (url.searchParams.get('group') || '').trim().toLowerCase();
-  const veh = (url.searchParams.get('veh') || '').trim();
-  const vcat = (url.searchParams.get('cat') || '').trim();
-  const wantGroups = url.searchParams.get('groups') === '1';
-  const mode0 = url.searchParams.get('mode') || 'ref';
-  const results = [];
-  const sources = [];
-  // --- vehicle-scoped search: catalogue refs whose compat matches the selected type ---
-  if (veh) {
-    try {
-      const cat = loadCatalogue();
-      const vl = veh.toLowerCase();
-      const words = q ? q.toLowerCase().split(/[^a-z0-9\u00c0-\u017f]+/).filter(w => w.length >= 3).map(w => { w = w.replace(/s$/, ''); return SYNONYMS[w] || w; }) : [];
-      const stem = w => w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w);
-      // veh is a full type e.g. "RENAULT CLIO IV (BH_) 1.2 16V"; compat stored as model e.g. "RENAULT CLIO IV (BH_)"
-      const vn = normVehicleModel(veh);
-      const codes = (vn.match(/\(([^()]+)\)/g) || []).map(x => x.replace(/[()]/g, '').trim());
-      const modelKey = vn.includes('(') ? vn.split(' (')[0].trim() : vn;
-      const modelN = normVehicleModel(modelKey);
-      let items = cat.filter(c => {
-        const v = normVehicleModel(vehicleText(c));
-        if (!v.includes(modelN)) return false;
-        return codes.every(cd => v.includes(cd));
-      });
-      if (!items.length && modelN.includes(' ')) {
-        // fallback: drop the brand token — "MAHINDRA BOLERO" -> match "BOLERO"
-        const rest = normVehicleModel(modelN.split(' ').slice(1).join(' ').trim());
-        if (rest.length >= 4) {
-          items = cat.filter(c => {
-            const v = normVehicleModel(vehicleText(c));
-            if (!v.includes(rest)) return false;
-            return codes.every(cd => v.includes(cd));
-          });
-        }
-      }
-      if (vcat) {
-        const { sm } = famSmallCfg();
-        const moySources = sm && sm[Object.keys(sm).find(k => Object.keys(sm[k]).includes(vcat))];
-        const sources = moySources ? moySources[vcat] : null;
-        items = items.filter(c => sources ? sources.includes(c.c || '') : ((c.c || '') === vcat || (c.cgrp || '') === vcat));
-      }
-      if (words.length) items = items.filter(c => words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase().includes(stem(w))));
-      // enrich via compat_map: refs whose verified compat includes the base model
-      // (gated: skip when index already returned 48 — saves CPU on the 503 guard)
-      try {
-        if (items.length < 48) {
-          const comp = loadCompat();
-          const baseKey = normVehicleModel(modelN);
-          if (comp && Object.keys(comp).length) {
-            const seenR = new Set(items.map(c => c.r));
-            const extra = [];
-            for (const nr in comp) {
-              if (seenR.has(nr)) continue;
-              if (comp[nr].some(mo => {
-                const M = normVehicleModel(mo);
-                return baseKey === M || baseKey.endsWith(' ' + M) || M.endsWith(' ' + baseKey);
-              })) extra.push(nr);
-              if (extra.length >= 200) break;
-            }
-            if (!BYREF) BYREF = new Map(cat.map(c => [normRef(c.r), c]));
-            const byRef = BYREF;
-            const extraItems = extra.map(r => byRef.get(r)).filter(Boolean);
-            const catOk = c => {
-              if (vcat) {
-                if (sources) return sources.includes(c.c || '');
-                return (c.c || '') === vcat || (c.cgrp || '') === vcat;
-              }
-              return true;
-            };
-            for (const c of extraItems) {
-              if (!catOk(c)) continue;
-              if (words.length && !words.every(w => (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + (c.cgrp || '')).toLowerCase().includes(stem(w)))) continue;
-              items.push(c);
-            }
-            if (extraItems.length) sources.push('Compat vérifiée (+' + extraItems.length + ' réf)');
-          }
-        }
-      } catch (e) { /* compat skip */ }
+  const t0 = Date.now();
+  try {
+    const url = new URL(request.url);
+    const q = (url.searchParams.get('q') || '').trim();
+    const group = (url.searchParams.get('group') || '').trim().toLowerCase();
+    const veh = (url.searchParams.get('veh') || '').trim();
+    const vcat = (url.searchParams.get('cat') || '').trim();
+    const wantGroups = url.searchParams.get('groups') === '1';
+    const mode0 = url.searchParams.get('mode') || 'ref';
+    const results = [];
+    const sources = [];
+
+    // --- vehicle-scoped search: catalogue refs compatible with the selected type
+    if (veh) {
+      const ctx = vehicleContext(veh, vcat);
+      const words = textWords(q);
       if (wantGroups) {
-        // GAM+ taxonomy: big family <- small famille <- piece (user doctrine). Use FAM_META map.
-        const FM = loadFamMeta();
-        let famsMeta = {};
-        for (const c of items) { const m = FM[c.c || ''] || 'Autres pièces'; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
-        const ord = famOrder();
-        const oidx = g => { const i = ord.indexOf(g); return i < 0 ? 999 : i; };
-        const { sm, smOrder } = famSmallCfg();
-        const groups = Object.entries(famsMeta).map(([g, mm]) => {
-          const byLabel = {};
-          for (const [f, n] of mm.entries()) {
-            const label = (sm && sm[g]) ? Object.keys(sm[g]).find(k => sm[g][k].includes(f)) || f : f;
-            byLabel[label] = (byLabel[label] || 0) + n;
-          }
-          const so = (smOrder && smOrder[g]) || [];
-          const sidx = f => { const i = so.indexOf(f); return i < 0 ? 999 : i; };
-          const fams = Object.entries(byLabel).map(([c, n]) => ({ c, n })).sort((a, b) => sidx(a.c) - sidx(b.c) || b.n - a.n);
-          return { g, total: fams.reduce((a, f) => a + f.n, 0), fams };
-        }).sort((a, b) => oidx(a.g) - oidx(b.g) || b.total - a.total);
-        return json({ vehicle: veh, total: items.length, groups });
+        const g = await scanGroups(env, c => vehicleMatch(c, ctx));
+        if (!g.groups) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+        return json({ vehicle: veh, total: g.total, groups: g.groups }, t0, { 'x-gp-route': 'search' });
       }
-      items = items.slice(0, 48);
-      sources.push('GAM+ Catalogue — véhicule (' + items.length + ' réf compatibles)');
-      for (const c of items) {
-        results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r,
-          url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: 'Prix sur demande',
-          priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) });
+      let scan = await scanVehicle(env, ctx, words, 48);
+      let used = ctx;
+      if (!scan.items.length && ctx.modelN.includes(' ')) {
+        const rest = normVehicleModel(ctx.modelN.split(' ').slice(1).join(' ').trim());
+        if (rest.length >= 4) {
+          used = vehicleContext(veh, vcat, rest);
+          scan = await scanVehicle(env, used, words, 48);
+        }
       }
-      return json({ results, sources, vehicle: veh });
-    } catch (e) { /* fallthrough */ }
-  }
-  // --- featured browse: real priced refs for the catalogue landing grid ---
-  if (!q && !veh && !group && mode0 === 'featured') {
-    try {
-      const cat = loadCatalogue();
-      const items = cat.filter(c => c.p && c.s && c.p >= 8 && c.p <= 800).sort((a, b) => a.p - b.p).slice(0, 48);
-      sources.push('GAM+ Catalogue (' + items.length + ' réf prixées)');
-      for (const c of items) {
-        results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
-          url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: 'Prix sur demande',
-          priceNum: 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) });
-      }
-      return json({ results, sources });
-    } catch (e) { /* fallthrough */ }
-  }
-  // --- Asian group browse: catalogue entries tagged g=<group> ---
-  if (group) {
-    try {
-      const cat = loadCatalogue();
-      const inG = cat.filter(c => c.g === group);
+      if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+      const total = scan.total;
+      const capped = total > 48;
+      sources.push('GAM+ Catalogue — véhicule (' + scan.items.length + (capped ? '/' + total : '') + ' réf compatibles)');
+      for (const c of scan.items) results.push(catalogueResult(c));
+      return json({ results, sources, vehicle: veh, total, hasMore: capped }, t0, { 'x-gp-route': 'search' });
+    }
+
+    // --- featured browse: real priced refs for the catalogue landing grid
+    if (!q && !veh && !group && mode0 === 'featured') {
+      const out = [];
+      const missing = await forEachShard(env, (shard) => {
+        for (const c of shard.items) {
+          if (c.p && c.s && c.p >= 8 && c.p <= 800) addCheapest(out, c, 48);
+        }
+      }, { concurrency: 2 });
+      if (missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+      sources.push('GAM+ Catalogue (' + out.length + ' réf prixées)');
+      for (const c of out) results.push(catalogueResult(c));
+      return json({ results, sources }, t0, { 'x-gp-route': 'search' });
+    }
+
+    // --- Asian group browse: catalogue entries tagged g=<group>
+    if (group) {
       const gq = q.toLowerCase();
       const gWords = gq.split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 2);
-      let items = gWords.length
-        ? inG.filter(c => { const h = (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + vehicleText(c)).toLowerCase(); return gWords.every(w => h.includes(w)); }).slice(0, 48)
-        : inG.slice(0, 48);
-      sources.push('GAM+ Catalogue Asiatique (' + inG.length + ' réf)');
-      for (const c of items) {
-        results.push({ source: 'GAM+ Catalogue', title: c.t, ref: c.r,
-          url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '',
-          price: 'Prix sur demande',
-          priceNum: c.p || 0, inStock: false, brand: c.b, vehicles: vehicleText(c) });
-      }
-      return json({ results, sources, groupTotal: inG.length });
-    } catch (e) { /* fallthrough */ }
-  }
-  // cat-only browse (no veh, no q): index refs of a big family or moyenne — powers moyennes.html
-  if (!q && vcat) {
-    try {
-      const cat = loadCatalogue();
+      const scan = await scanLimit(env, c => {
+        if (c.g !== group) return false;
+        if (!gWords.length) return true;
+        const h = (c.t + ' ' + c.b + ' ' + (c.c || '') + ' ' + vehicleText(c)).toLowerCase();
+        return gWords.every(w => h.includes(w));
+      }, 48);
+      if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+      sources.push('GAM+ Catalogue Asiatique (' + scan.total + ' réf)');
+      for (const c of scan.items) results.push(catalogueResult(c));
+      return json({ results, sources, groupTotal: scan.total }, t0, { 'x-gp-route': 'search' });
+    }
+
+    // cat-only browse (no veh, no q): powers moyennes.html
+    if (!q && vcat) {
       const { sm } = famSmallCfg();
       const bigKey = Object.keys(sm).find(k => k === vcat);
       const moyKey = bigKey ? null : Object.keys(sm).find(k => Object.keys(sm[k]).includes(vcat));
-      const sources = moyKey ? sm[moyKey][vcat] : null;
-      const items = cat.filter(c => bigKey ? (FM2()[c.c || ''] || 'Autres pièces') === vcat : sources ? sources.includes(c.c || '') : ((c.c || '') === vcat || (c.cgrp || '') === vcat));
-      function FM2() { return loadFamMeta(); }
+      const sourcesList = moyKey ? sm[moyKey][vcat] : null;
+      const predicate = c => bigKey
+        ? (loadFamMeta()[c.c || ''] || 'Autres pièces') === vcat
+        : sourcesList
+          ? sourcesList.includes(c.c || '')
+          : ((c.c || '') === vcat || (c.cgrp || '') === vcat);
+
       if (wantGroups) {
-        const FM = FM2();
-        const famsMeta = {};
-        for (const c of items) { const m = FM[c.c || ''] || 'Autres pièces'; famsMeta[m] = famsMeta[m] || new Map(); const f = c.c || 'Autres'; famsMeta[m].set(f, (famsMeta[m].get(f) || 0) + 1); }
-        const ord = famOrder();
-        const oidx = g => { const i = ord.indexOf(g); return i < 0 ? 999 : i; };
-        const groups = Object.entries(famsMeta).map(([g, mm]) => ({ g, total: [...mm.values()].reduce((a,b)=>a+b,0), fams: [...mm.entries()].map(([c,n]) => ({ c, n })).sort((a,b)=>b.n-a.n) })).sort((a,b)=>oidx(a.g)-oidx(b.g) || b.total-a.total);
-        return json({ vehicle: '', total: items.length, groups });
+        const g = await scanGroups(env, predicate);
+        if (!g.groups) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+        return json({ vehicle: '', total: g.total, groups: g.groups }, t0, { 'x-gp-route': 'search' });
       }
-      return json({ results: items.slice(0, 48).map(c => ({ source: 'GAM+ Catalogue', title: c.t, ref: c.o || c.r, url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''), image: '', price: 'Prix sur demande', priceNum: c.p || 0, inStock: false, stock: false, brand: c.b, vehicles: vehicleText(c) })), sources: ['GAM+ Catalogue'], vehicle: '', total: items.length });
-    } catch (e) { /* fallthrough */ }
-  }
-  if (!q) return json({ results: [], sources: [] });
-  const mode = url.searchParams.get('mode') || 'ref';
-  // --- our catalogue (bundled, 170k+ refs) — exact/norm-ref match first ---
-  try {
-    const cat = loadCatalogue();
+      const scan = await scanLimit(env, predicate, 48);
+      if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+      return json({
+        results: scan.items.map(catalogueResult),
+        sources: ['GAM+ Catalogue'],
+        vehicle: '',
+        total: scan.total
+      }, t0, { 'x-gp-route': 'search' });
+    }
+
+    if (!q) return json({ results: [], sources: [] }, t0, { 'x-gp-route': 'search' });
+
+    // --- our catalogue (KV shards): text hits then exact/normalized ref match
+    const words = textWords(q);
     const nq = normRef(q);
-    // full-text: match query words in title/brand/category — fixes relevance + surfaces our prices
-    if (cat.length) {
-      const words = q ? q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3).map(w => w.replace(/s$/, '')) : [];
-      let textHits = [];
-      if (words.length) {
-        const stem = w => w.length >= 6 ? w.slice(0, w.length - 2) : (w.length >= 5 ? w.slice(0, w.length - 1) : w);
-        // strict: every query word must match (no loose fallback — garbage otherwise)
-        textHits = cat.filter(c => {
-          const hay = (c.t + ' ' + c.b + ' ' + (c.c || '')).toLowerCase();
-          return words.every(w => hay.includes(stem(w)));
-        }).slice(0, 24);
-      }
-      if (textHits.length) {
-        sources.push('GAM+ Catalogue (' + textHits.length + ' réf)');
-        for (const c of textHits) {
-          results.push({
-            source: 'GAM+ Catalogue',
-            title: c.t,
-            ref: c.o || c.r,
-            url: c.u || (c.id ? 'https://karhabtii.tn/products/' + c.id : ''),
-            image: '',
-            price: 'Prix sur demande',
-            priceNum: c.p || 0,
-            inStock: false,
-            stock: false,
-            brand: c.b, vehicles: vehicleText(c)
-          });
-        }
-      }
-    }
-    if (nq && cat.length) {
-      const exact = cat.filter(c => c.r === nq).slice(0, 12);
-      const partial = exact.length ? [] : cat.filter(c => nq.length >= 7 && c.r.includes(nq)).slice(0, 12);
-      const hits = exact.length ? exact : partial;
-      if (hits.length) {
-        sources.push('GAM+ Catalogue (' + hits.length + ' réf)');
-        for (const c of hits) {
-          results.push({
-            source: 'GAM+ Catalogue',
-            title: c.t,
-            ref: c.r,
-            url: c.id ? 'https://karhabtii.tn/products/' + c.id : '',
-            image: '',
-            price: 'Prix sur demande',
-            priceNum: c.p || 0,
-            inStock: false,
-            brand: c.b, vehicles: vehicleText(c)
-          });
-        }
-      }
-    }
-  } catch (e) { /* catalogue skip */ }
-  // --- vidange.tn --- ladder: original → normalized (no dots/dashes/spaces) → first token
-  const variants = [q, q.replace(/[.\-\s\u066c]/g, ''), q.replace(/[.\-\s\u066c].*$/, '')].filter(Boolean);
-  const seenVar = new Set();
-  try {
+    const scan = await scanCatalogue(env, { words, nq });
+    if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
+    for (const c of scan.textHits) results.push(catalogueResult(c));
+    for (const c of scan.exact) results.push(catalogueResult(c));
+
+    // --- vidange.tn: ladder original → normalized (no dots/dashes/spaces) → first token
+    const variants = [q, q.replace(/[.\-\s\u066c]/g, ''), q.replace(/[.\-\s\u066c].*$/, '')].filter(Boolean);
+    const seenVar = new Set();
     for (const v of variants) {
       if (!v || seenVar.has(v)) continue; seenVar.add(v);
-      const url = 'https://vidange.tn/recherche?controller=search&s=' + encodeURIComponent(v) + '&results_per_page=48';
-      const r = await fetch(url, { headers: { 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (GAM+ comparison; 1 req/user query)' } });
-      if (r.ok) {
-        const data = await r.json();
-        const html = (data.rendered_products || '') + (data.rendered_products_top || '');
-        let found = parseVidange(html);
-        const vWords = q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3);
-        if (vWords.length) {
-          const rel = found.filter(x => { const h=(x.title + ' ' + x.brand); return vWords.some(w => wordHit(h.toLowerCase(), w.toLowerCase())) && brandOK(q.split(/\s+/), h); });
-          if (rel.length) found = rel; else found = [];
-        }
-        if (found.length) { results.push(...found); sources.push('vidange.tn (' + v + ')'); break; }
+      const data = await fetchJson('https://vidange.tn/recherche?controller=search&s=' + encodeURIComponent(v) + '&results_per_page=48');
+      if (!data) continue;
+      const html = (data.rendered_products || '') + (data.rendered_products_top || '');
+      let found = parseVidange(html);
+      const vWords = q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3);
+      if (vWords.length) {
+        const rel = found.filter(x => {
+          const h = (x.title + ' ' + x.brand);
+          return vWords.some(w => wordHit(h.toLowerCase(), w.toLowerCase())) && brandOK(q.split(/\s+/), h);
+        });
+        if (rel.length) found = rel; else found = [];
       }
+      if (found.length) { results.push(...found); sources.push('vidange.tn (' + v + ')'); break; }
     }
-  } catch (e) { /* source down — skip */ }
-  // --- karhabtii.tn (official JSON API) ---
-  try {
-    const ku = 'https://karhabtii.tn/api/products?q=' + encodeURIComponent(q) + '&pageSize=48';
-    const kr = await fetch(ku, { headers: { 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (GAM+ comparison; 1 req/user query)' } });
-    if (kr.ok) {
-      const kd = await kr.json();
+
+    // --- karhabtii.tn (official JSON API)
+    const kd = await fetchJson('https://karhabtii.tn/api/products?q=' + encodeURIComponent(q) + '&pageSize=48');
+    if (kd) {
       const qWords = q.toLowerCase().split(/[^a-z0-9àâçéèêëîïôûùüÿñ]+/).filter(w => w.length >= 3);
       let items = (kd.items || []).slice(0, 48);
-      // relevance filter: keep only karhabtii items sharing a query word (title or brand)
       if (qWords.length) {
         const rel = items.filter(it => {
           const hay = ((it.title || '') + ' ' + ((it.brand && it.brand.name) || ''));
@@ -315,20 +316,21 @@ export async function onRequestGet({ request, env }) {
       }
       if (items.length) sources.push('karhabtii.tn');
     }
-  } catch (e) { /* source down — skip */ }
-  // sort: in-stock first, then price
-  results.sort((a, b) => (a.stock === b.stock) ? (a.priceNum - b.priceNum) : (a.stock ? -1 : 1));
-  return json({ query: q, mode, results: results.slice(0, 48), sources });
+
+    results.sort((a, b) => (a.stock === b.stock) ? (a.priceNum - b.priceNum) : (a.stock ? -1 : 1));
+    return json({ query: q, mode: mode0, results: results.slice(0, 48), sources }, t0, { 'x-gp-route': 'search' });
+  } catch (e) {
+    return json503(e, t0, { route: 'search' });
+  }
 }
 
 function parseVidange(html) {
   const out = [];
-  // split into product blocks
   const blocks = html.split(/<div class="product-container|<article/);
   for (const b of blocks) {
     const link = b.match(/href="(https:\/\/vidange\.tn\/[^"]+\.html)"[^>]*>([^<]{6,90})</);
     if (!link) continue;
-    const img = b.match(/<img[^>]+src="(https:\/\/vidange\.tn\/[^"]+)"[^>]*alt="([^"]*)"/);
+    const img = b.match(/<img[^>]+src="(https:\/\/vidange\.tn\/[^"]+)"[^>]+alt="([^"]*)"/);
     const linkText = decodeEntities(link[2]).replace(/^Ref:\s*/i, '').trim();
     const altText = img ? decodeEntities(img[2]) : '';
     const title = (altText.length > linkText.length + 2 ? altText : (linkText.length > 5 ? linkText : altText)) || '';
@@ -350,7 +352,6 @@ function parseVidange(html) {
       brand: extractBrand(title || ref)
     });
   }
-  // dedupe by url
   const seen = new Set();
   return out.filter(x => !seen.has(x.url) && seen.add(x.url));
 }
@@ -359,7 +360,6 @@ function extractBrand(t) {
   const brands = ['BOSCH','VALEO','VARTA','TRW','ATE','ELRING','SKF','GATES','DAYCO','PURFLUX','MAHLE','MANN','NGK','BREMBO','FERODO','JURID','REMSA','MEYLE','RIDEX','STARK','NTY','KAMOKA','SACHS','LUK','INA','DENCKERMANN','MAGNETI MARELLI','FEBI','SWAG','CORTECO','AJUSA','GOETZE','PIERBURG','HENGST','FRAM','CHAMPION','BOSAL','DELPHI','DENSO','TOYOTA','NISSAN','HYUNDAI','KIA','MERCEDES-BENZ','MERCEDES','BMW','VOLKSWAGEN','OPEL','RENAULT','CITROEN','PEUGEOT','EUROREPAR'];
   const up = (t || '').toUpperCase();
   for (const b of brands) if (up.includes(b)) return b.charAt(0) + b.slice(1).toLowerCase();
-  // fallback: first all-caps word of the title (common brand naming)
   const first = (t || '').trim().split(/[\s,–—-]+/)[0] || '';
   if (/^[A-ZÀ-Ý0-9][A-ZÀ-Ý0-9&'-]{2,}$/.test(first)) return first;
   return '';
@@ -369,18 +369,15 @@ function decodeEntities(s) {
   return (s || '').replace(/&amp;/g, '&').replace(/&#039;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').trim();
 }
 
-
 function wordHit(hay, w) {
-  if (/^\d+$/.test(w)) return new RegExp('\\b' + w + '\\b').test(hay); // numbers: word-boundary only
+  if (/^\d+$/.test(w)) return new RegExp('\\b' + w + '\\b').test(hay);
   return hay.includes(w.length >= 6 ? w.slice(0, w.length - 2) : w);
 }
 
-const QBRANDS = ['PEUGEOT','RENAULT','CITROEN','MERCEDES','BMW','VOLKSWAGEN','OPEL','AUDI','DACIA','FIAT','SEAT','SKF','FORD','TOYOTA','NISSAN','HYUNDAI','KIA','SUZUKI','MITSUBISHI','ISUZU','MAZDA','HONDA','SSANGYONG','TATA','MAHINDRA','CHERY','GEELY','BYD','CHANGAN','DFSK','BAIC','JAC','HAVAL','JETOUR','GAC'];
 function brandOK(qWords, itemText) {
   const up = itemText.toUpperCase();
-  const qBrand = QBRANDS.find(b => qWords.some(w => w.toUpperCase() === b || (w.length>=4 && b.startsWith(w.toUpperCase()))));
-  if (!qBrand) return true; // no brand in query
+  const qBrand = QBRANDS.find(b => qWords.some(w => w.toUpperCase() === b || (w.length >= 4 && b.startsWith(w.toUpperCase()))));
+  if (!qBrand) return true;
   const other = QBRANDS.find(b => b !== qBrand && up.includes(b));
   return !other;
 }
-function json(o){return Response.json(o)}
