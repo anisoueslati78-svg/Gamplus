@@ -4,7 +4,7 @@
 // P0: the old version loaded gp_all:0..2 (~44 MB) or the 9 MB embedded IDX_B64,
 // then filtered/concatenated the whole 171k catalogue in memory. That produced
 // 1102 under concurrency. This version streams shards through forEachShard(),
-// retains only the requested page (≤48), and has no embedded-index fallback.
+// retains the requested page (default 48, max 100), and has no embedded-index fallback.
 import { forEachShard, json, json503, normRef, normVehicleModel } from './catalogue_kv.mjs';
 import { loadFamMeta, famOrder, famSmallCfg } from '../famille_meta.mjs';
 
@@ -34,6 +34,21 @@ async function scanLimit(env, predicate, limit = 48) {
     for (const c of shard.items) {
       if (!predicate(c)) continue;
       total++;
+      if (out.length < limit) out.push(c);
+    }
+  }, { concurrency: 2 });
+  return { items: out, total, missing };
+}
+
+async function scanPage(env, predicate, limit = 48, offset = 0) {
+  const out = [];
+  let total = 0;
+  let skipped = 0;
+  const missing = await forEachShard(env, (shard) => {
+    for (const c of shard.items) {
+      if (!predicate(c)) continue;
+      total++;
+      if (skipped < offset) { skipped++; continue; }
       if (out.length < limit) out.push(c);
     }
   }, { concurrency: 2 });
@@ -175,6 +190,9 @@ export async function onRequestGet({ request, env }) {
     const mode0 = url.searchParams.get('mode') || 'ref';
     const results = [];
     const sources = [];
+    const page = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '48', 10) || 48));
+    const offset = (page - 1) * limit;
 
     // --- vehicle-scoped search: catalogue refs compatible with the selected type
     if (veh) {
@@ -185,21 +203,21 @@ export async function onRequestGet({ request, env }) {
         if (!g.groups) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
         return json({ vehicle: veh, total: g.total, groups: g.groups }, t0, { 'x-gp-route': 'search' });
       }
-      let scan = await scanVehicle(env, ctx, words, 48);
+      let scan = await scanPage(env, c => vehicleMatch(c, ctx) && matchesWords(c, words), limit, offset);
       let used = ctx;
       if (!scan.items.length && ctx.modelN.includes(' ')) {
         const rest = normVehicleModel(ctx.modelN.split(' ').slice(1).join(' ').trim());
         if (rest.length >= 4) {
           used = vehicleContext(veh, vcat, rest);
-          scan = await scanVehicle(env, used, words, 48);
+          scan = await scanPage(env, c => vehicleMatch(c, used) && matchesWords(c, words), limit, offset);
         }
       }
       if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
       const total = scan.total;
-      const capped = total > 48;
+      const capped = page * limit < total;
       sources.push('GAM+ Catalogue — véhicule (' + scan.items.length + (capped ? '/' + total : '') + ' réf compatibles)');
       for (const c of scan.items) results.push(catalogueResult(c));
-      return json({ results, sources, vehicle: veh, total, hasMore: capped }, t0, { 'x-gp-route': 'search' });
+      return json({ results, sources, vehicle: veh, total, page, limit, hasMore: capped }, t0, { 'x-gp-route': 'search' });
     }
 
     // --- featured browse: real priced refs for the catalogue landing grid
@@ -249,13 +267,16 @@ export async function onRequestGet({ request, env }) {
         if (!g.groups) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
         return json({ vehicle: '', total: g.total, groups: g.groups }, t0, { 'x-gp-route': 'search' });
       }
-      const scan = await scanLimit(env, predicate, 48);
+      const scan = await scanPage(env, predicate, limit, offset);
       if (scan.missing.length) return json503('kv_or_shard_unavailable', t0, { route: 'search' });
       return json({
         results: scan.items.map(catalogueResult),
         sources: ['GAM+ Catalogue'],
         vehicle: '',
-        total: scan.total
+        total: scan.total,
+        page,
+        limit,
+        hasMore: page * limit < scan.total
       }, t0, { 'x-gp-route': 'search' });
     }
 
