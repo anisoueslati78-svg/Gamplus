@@ -60,10 +60,15 @@ const foot=`</main><footer><strong style="color:#fff">GAM+ — Général Auto Mo
 <a class="wa-float" href="https://wa.me/21698466656">💬</a></body></html>`;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
 export async function onRequestGet({params}){
-  const brand=decodeURIComponent(params.brand||'').toUpperCase();
+  const rawBrand=decodeURIComponent(params.brand||'');
+  const brandKey=norm(rawBrand);
   const T=tree();
-  const models=T[brand];
+  const key=Object.keys(T).find(b=>norm(b)===brandKey);
+  const brand=key||rawBrand.toUpperCase();
+  const models=key?T[key]:null;
   if(!models){
     return new Response(head+`<div class="hero"><h1>Marque introuvable</h1><p>Voir toutes les marques sur la <a style="color:var(--orange)" href="/browse.html">liste des marques</a>.</p></div>`+foot,{status:404,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   }

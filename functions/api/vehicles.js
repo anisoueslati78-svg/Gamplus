@@ -9,7 +9,7 @@ let T = null;
 function load(){ if (T) return T;
   try { T = JSON.parse(gunzipSync(Buffer.from(VTREE_B64,'base64')).toString('utf8')); } catch(e){ T = {}; }
   return T; }
-const norm = s => (s||'').toUpperCase().replace(/[^A-Z0-9Ë]/g,'');
+const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
 // Tunisian fleet priority: most common model families per brand, in market order
 // (public fleet + taxis + utilities). Fallback = alphabetical.
