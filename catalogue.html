@@ -191,14 +191,31 @@ function filterCatalogue(){loadProducts('products',document.getElementById('filt
   if(!veh)return;
   const el=document.getElementById('products');
   el.innerHTML='<div class="empty-state"><b>🚗 '+escHtml(veh)+(cat?' — '+escHtml(cat):'')+'</b>'+(cat?' <a style="color:var(--navy);font-weight:700" href="familles-veh.html?veh='+encodeURIComponent(veh)+(EMBED?'&embed=1':'')+'">← toutes les familles</a>':'')+'</div><div id="veh-live"></div>';
-  fetch('/api/search?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat||'')+'&q=')
-    .then(r=>r.json()).then(d=>{
-      const res=(d.results||[]).slice(0,48);
-      const box=document.getElementById('veh-live');
-      if(res.length){ box.innerHTML='<div class="empty-state">'+res.length+' référence(s) compatible(s) documentée(s)</div>'+res.map(liveCardHTML).join(''); }
-      else { const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces pour : '+veh);
-        box.innerHTML='<div class="empty-state">Aucune référence documentée pour ce type pour le moment — demandez-nous, on la trouve :<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">Demander sur WhatsApp</a></div>'; }
-    }).catch(()=>{});
+  (async function(){
+    const box=document.getElementById('veh-live');
+    let page=1, total=0, hasMore=false;
+    async function loadCataloguePage(p, append){
+      const rr=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&cat='+encodeURIComponent(cat||'')+'&q=&page='+p+'&limit=48');
+      if(!rr.ok) throw new Error('HTTP '+rr.status);
+      const dd=await rr.json();
+      page=p; total=dd.total||0; hasMore=!!dd.hasMore;
+      const res=dd.results||[];
+      if(!append) box.innerHTML='';
+      if(!res.length && !append){
+        const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces pour : '+veh);
+        box.innerHTML='<div class="empty-state">Aucune référence documentée pour ce type pour le moment — demandez-nous, on la trouve :<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">Demander sur WhatsApp</a></div>';
+        return;
+      }
+      const title='<div class="empty-state">'+(append?'Suite — page '+page+'/'+Math.ceil(total/48)+' ('+res.length+' nouvelles) : '+total+' réf. documentées':'Documenté pour ce type : '+res.length+' réf. / '+total+' compatible(s)' )+'</div>';
+      const more=hasMore?'<button id="load-more" class="btn btn-add" style="display:block;margin:12px auto">Voir la suite</button>':'';
+      box.innerHTML=box.innerHTML+title+res.map(liveCardHTML).join('')+more;
+      if(hasMore) document.getElementById('load-more').onclick=()=>loadCataloguePage(page+1,true);
+    }
+    loadCataloguePage(1,false).catch(()=>{
+      const ask=WA+'?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces pour : '+veh);
+      box.innerHTML='<div class="empty-state">La recherche catalogue est indisponible pour le moment — demandez-nous :<br><a class="btn btn-wa" style="margin-top:10px" target="_blank" href="'+ask+'">Demander sur WhatsApp</a></div>';
+    });
+  })();
 })();
 </script>
 
