@@ -202,9 +202,15 @@ async function pickDD(v){
   else box.style.display='none';
 }
 function closeDD(){document.getElementById('dd').classList.remove('open')}
+function cleanVeh(v){
+  return String(v||'').replace(/\b([A-Z0-9][A-Z0-9\-/]*)\s+\1\b/gi, '$1').trim();
+}
+function buildVehicle(brand, fam, type){
+  return cleanVeh([brand, fam, type].filter(Boolean).join(' '));
+}
 function goSearch(){
   if(!BRAND||!TYPE)return;
-  const veh=BRAND+' '+FAM+' '+TYPE;
+  const veh=buildVehicle(BRAND,FAM,TYPE);
   localStorage.setItem('gamplus_veh',veh);
   try{
     const g=JSON.parse(localStorage.getItem('gamplus_garage')||'[]');

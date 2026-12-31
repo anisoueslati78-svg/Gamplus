@@ -24,6 +24,10 @@ h1{color:var(--navy-dark);font-size:1.25rem;margin-bottom:4px}
 .fam .n{color:#6B7280;font-size:.85rem;margin-right:10px}
 .fam .go{color:var(--orange);font-weight:800}
 .loading{text-align:center;padding:40px;color:#6B7280}
+.empty{text-align:center;padding:30px 16px;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.empty strong{display:block;color:var(--navy-dark);font-size:1rem;margin-bottom:8px}
+.empty p{color:#6B7280;font-size:.9rem;margin:0 auto 14px;max-width:520px;line-height:1.5}
+.btn-wa{display:inline-block;background:#25D366;color:#fff;padding:11px 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:.9rem}
 footer{background:var(--navy-dark);color:#94A3B8;text-align:center;padding:16px;font-size:.85rem;margin-top:24px}
 footer a{color:#fff;text-decoration:none}
 body.embed header,body.embed footer{display:none}
@@ -46,9 +50,12 @@ body.embed .crumb a[href="/"],body.embed .crumb a[href="index.html"],body.embed 
 <footer><p><strong style="color:#fff">GAM+ — Général Auto Moderne Plus</strong> · Ben Arous · <a href="https://wa.me/21698466656">📞 98 466 656</a></p></footer>
 <script>
 const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'🧽','Amortissement & Suspension':'🔧','Transmission, Embrayage & Direction':'🔩','Électricité & Éclairage':'💡','Carrosserie / Vitres / Peinture':'🚗','Climatisation':'❄️','Pneus & Roue':'🛞','Échappement':'💨','Joints et Étanchéité':'💧','Accessoires, Outillage & Entretien':'🧰','Autres pièces':'📦'};
+function cleanVeh(v){
+  return String(v||'').replace(/\b([A-Z0-9][A-Z0-9\-/]*)\s+\1\b/gi, '$1').trim();
+}
 (async()=>{
   const P=new URLSearchParams(location.search);
-  const veh=P.get('veh')||'';
+  const veh=cleanVeh(P.get('veh')||'');
   const cat=P.get('cat')||'Freinage';
   const EMBED=P.get('embed')==='1';
   document.getElementById('vehline').textContent='🚗 '+veh;
@@ -66,7 +73,7 @@ const ICONS={'Freinage':'🛑','Pièces moteur':'⚙️','Filtres et huile':'�
   }
   const grp=(d&&d.groups||[]).find(g=>g.g===cat);
   if(!grp||!grp.fams||!grp.fams.length){
-    el.innerHTML='<div class="loading">Aucune pièce « '+cat+' » indexée pour ce véhicule pour l\u2019instant — <a href="https://wa.me/21698466656">demandez sur WhatsApp</a>, on la trouve pour vous.</div>';
+    el.innerHTML='<div class="empty"><strong>Aucune pièce « '+cat+' » indexée pour ce véhicule.</strong><p>La sélection exacte n’est pas encore référencée dans ce groupe. Envoyez-nous la demande sur WhatsApp : nous vérifions la compatibilité et on vous répond.</p><a class="btn-wa" target="_blank" href="https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces « '+cat+' » pour : '+veh)+'">Demander sur WhatsApp</a></div>';
     return;
   }
   el.innerHTML=grp.fams.map(f=>`<div class="fam">
