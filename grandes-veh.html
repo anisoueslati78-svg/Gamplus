@@ -72,8 +72,21 @@ function cleanVeh(v){
   }
   const el=document.getElementById('grid');
   const by={};
-  (d&&d.groups||[]).forEach(g=>{by[g.g]=g.total;});
-  const total=d&&d.total||0;
+  const addGroups=(groups)=>{(groups||[]).forEach(g=>{by[g.g]=g.total;});};
+  if (d && d.groups) addGroups(d.groups);
+  if (!d || !d.total) {
+    for (let p=1; p<=12; p++) {
+      try {
+        const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&page='+p+'&limit=100');
+        if(!r.ok) break;
+        const j=await r.json();
+        (j.results||[]).forEach(x=>{const g=x.group||'Autres pièces'; by[g]=(by[g]||0)+1;});
+        if (j.total) d=j;
+        if (!(j.results||[]).length || p*100 >= (j.total||0)) break;
+      } catch(e) { break; }
+    }
+  }
+  const total=(d&&d.total)||0;
   if(!total){el.innerHTML='<div class="empty"><strong>Aucune pièce indexée pour ce véhicule.</strong><p>La sélection exacte n’est pas encore référencée dans le catalogue. Envoyez-nous la demande sur WhatsApp : nous vérifions la compatibilité et on vous répond.</p><a class="btn-wa" target="_blank" href="https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces pour : '+veh)+'">Demander sur WhatsApp</a></div>';return;}
   el.innerHTML=ORDER.map(g=>{
     const n=by[g]||0;

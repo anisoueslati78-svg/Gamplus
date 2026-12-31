@@ -160,7 +160,9 @@ function catalogueResult(c) {
     inStock: false,
     stock: false,
     brand: c.b,
-    vehicles: vehicleText(c)
+    vehicles: vehicleText(c),
+    fam: c.c || '',
+    group: loadFamMeta()[c.c || ''] || 'Autres pièces'
   };
 }
 
