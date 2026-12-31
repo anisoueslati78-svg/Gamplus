@@ -67,7 +67,7 @@ function cleanVeh(v){
   if(!veh){el.innerHTML='<div class="loading">Aucun véhicule — revenez à <a href="vehicule2.html">Mon véhicule</a>.</div>';return;}
   let d=null;
   for(let a=0;a<3&&!d;a++){
-    try{ const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&groups=1');
+    try{ const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&groups=1',{cache:'no-store'});
       if(r.ok) d=await r.json(); }catch(e){}
     if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
   }
@@ -76,7 +76,7 @@ function cleanVeh(v){
     const by={};
     for (let p=1; p<=12; p++) {
       try {
-        const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&page='+p+'&limit=100');
+        const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&page='+p+'&limit=100',{cache:'no-store'});
         if(!r.ok) break;
         const j=await r.json();
         (j.results||[]).forEach(x=>{
