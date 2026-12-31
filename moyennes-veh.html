@@ -71,6 +71,26 @@ function cleanVeh(v){
       if(r.ok) d=await r.json(); }catch(e){}
     if(!d) await new Promise(r=>setTimeout(r,600*(a+1)));
   }
+  if (!d || !d.total) {
+    d = d || { groups: [] };
+    const by={};
+    for (let p=1; p<=12; p++) {
+      try {
+        const r=await fetch('/api/search?veh='+encodeURIComponent(veh)+'&page='+p+'&limit=100');
+        if(!r.ok) break;
+        const j=await r.json();
+        (j.results||[]).forEach(x=>{
+          const g=x.group||'Autres pièces';
+          if(!by[g]) by[g]={};
+          const f=x.fam||'Autres';
+          by[g][f]=(by[g][f]||0)+1;
+        });
+        if (j.total) d=j;
+        if (!(j.results||[]).length || p*100 >= (j.total||0)) break;
+      } catch(e) { break; }
+    }
+    d.groups = Object.entries(by).map(([g,mm])=>({g,total:Object.values(mm).reduce((a,b)=>a+b,0),fams:Object.entries(mm).map(([c,n])=>({c,n}))}));
+  }
   const grp=(d&&d.groups||[]).find(g=>g.g===cat);
   if(!grp||!grp.fams||!grp.fams.length){
     el.innerHTML='<div class="empty"><strong>Aucune pièce « '+cat+' » indexée pour ce véhicule.</strong><p>La sélection exacte n’est pas encore référencée dans ce groupe. Envoyez-nous la demande sur WhatsApp : nous vérifions la compatibilité et on vous répond.</p><a class="btn-wa" target="_blank" href="https://wa.me/21698466656?text='+encodeURIComponent('Bonjour GAM+, je cherche des pièces « '+cat+' » pour : '+veh)+'">Demander sur WhatsApp</a></div>';
